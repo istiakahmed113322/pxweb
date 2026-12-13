@@ -68,7 +68,14 @@ body{padding-bottom:110px}
 .qs{display:flex;align-items:center;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--in)}
 .qs button{width:46px;height:46px;border:0;background:none;color:var(--tx);font-size:22px;cursor:pointer}.qs button:last-child{color:#a78bfa}
 .qs input{width:54px;text-align:center;border:0;border-left:1px solid var(--bd);border-right:1px solid var(--bd);margin:0;border-radius:0;background:none;font-weight:800;font-size:18px;padding:10px 0}
-.adm nav,.adm .bn,.adm .fab,.adm footer,.adm #snow{display:none!important}.adm{padding-bottom:0}</style></head><body>
+.ud{position:fixed;inset:0 auto 0 0;width:300px;max-width:86%;background:var(--bg);border-right:1px solid var(--bd);z-index:70;transform:translateX(-100%);transition:transform .22s;display:flex;flex-direction:column;overflow:auto}.ud.o{transform:none}
+.udo{position:fixed;inset:0;background:#0009;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:65;display:none}.udo.o{display:block}
+.ud .uh{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid var(--bd)}.ud .uh small{color:#a78bfa;letter-spacing:.2em;font-weight:700;font-size:12px;display:block}.ud .uh b{font-size:24px}
+.ud .ux{width:48px;height:48px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:22px;cursor:pointer}
+.ud .ub{margin:16px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff}.ud .ub small{opacity:.9;display:block}.ud .ub b{font-size:34px;display:block;margin:4px 0}
+.ud .um{padding:0 16px;flex:1}.ud .um a{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:14px;color:var(--mu);font-weight:700;font-size:17px;margin-bottom:6px}.ud .um a.on{background:#7c3aed;color:#fff;box-shadow:0 6px 18px #7c3aed55}.ud .um a i{font-style:normal;width:20px;text-align:center}
+.ud .uf{border-top:1px solid var(--bd);padding:16px}.ud .uf a{display:block;text-align:center;padding:15px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;margin-bottom:10px}.ud .uf a.ad{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0}.ud .uf a.lo{color:#ef4444}
+.adm nav,.adm .bn,.adm .fab,.adm footer,.adm #snow,.adm .ud,.adm .udo{display:none!important}.adm{padding-bottom:0}</style></head><body>
 <canvas id="snow"></canvas><div id="app"></div>
 <script type="module">
 /* ====== PASTE YOUR FIREBASE CONFIG HERE (leave empty = preview mode) ====== */
@@ -110,9 +117,15 @@ for(let i=0;i<90;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()
 // ---------- layout ----------
 const nav=()=>`${LIVE?'':'<div style="background:#b45309;color:#fff;text-align:center;padding:6px;font-size:13px;position:relative;z-index:30">Preview mode: data is saved only in this browser. Paste your Firebase config to go live. First registered account = admin.</div>'}<nav><a class="b" href="#/home">${ST.logo?`<img src="${ST.logo}">`:''}${esc(ST.name||'pxweb')}</a><span class="s"></span>
 <a class="btn sm g" onclick="A.theme()">🌙</a><select class="mini" onchange="A.cur(this.value)">${['BDT','INR','USD'].map(c=>`<option ${c===CUR?'selected':''}>${c}</option>`).join('')}</select>
-${UD?`<a class="wal" href="#/funds">${fmt(UD.balance)}</a><a class="av" href="#/account" style="overflow:hidden">${UD.photo?`<img src="${UD.photo}" style="width:100%;height:100%;object-fit:cover">`:esc((UD.name||'?')[0].toUpperCase())}</a>`:`<a class="btn sm g" style="border-color:#6366f1" href="#/login">LOGIN</a><a class="btn sm red" href="#/register">REGISTER</a>`}</nav>`;
-const bnav=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];const L=UD?[['home','🏠','Home'],['funds','👛','Add Funds'],['codes','🔑','Codes'],['account','👤','Account']].concat(ADM?[['admin','🛠️','Admin']]:[]):[['home','🏠','Home'],['tutorial','▶️','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
- return `<div class="bn">${L.map(([k,i,t])=>`<a class="${k===cp?'on':''}" href="#/${k}"><b>${i}</b>${t}</a>`).join('')}</div><a class="fab" target="_blank" rel="noopener" href="${esc(ST.supportTg||ST.supportWa||'#/home')}">🎧</a>`};
+${UD?`<a class="wal" href="#/funds">${fmt(UD.balance)}</a><a class="av" href="#/account" style="overflow:hidden">${UD.photo?`<img src="${UD.photo}" style="width:100%;height:100%;object-fit:cover">`:esc((UD.name||'?')[0].toUpperCase())}</a>`:`<a class="btn sm g" style="border-color:#6366f1" href="#/login">LOGIN</a><a class="btn sm red" href="#/register">REGISTER</a>`}<a class="btn sm g" onclick="A.menu(1)" style="font-size:20px;padding:4px 12px;line-height:1.4">☰</a></nav>`;
+const drawer=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];
+ const L=UD?[['home','⌂','Home'],['funds','৳','Wallet & deposits'],['codes','🔑','Purchased codes'],['account','👤','Account']]:[['home','⌂','Home'],['tutorial','▶','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
+ return `<div class="udo" id="udo" onclick="A.menu(0)"></div><aside class="ud" id="ud"><div class="uh"><div><small>NAVIGATION</small><b>${esc(ST.name||'pxweb')}</b></div><button class="ux" onclick="A.menu(0)">✕</button></div>
+ ${UD?`<div class="ub"><small>${esc(UD.name||'')}</small><b>${fmt(UD.balance)}</b><small>Available wallet balance</small></div>`:''}
+ <div class="um">${L.map(([k,i,t])=>`<a class="${k===cp?'on':''}" href="#/${k}" onclick="A.menu(0)"><i>${i}</i>${t}</a>`).join('')}</div>
+ <div class="uf">${ADM?'<a class="ad" href="#/admin" onclick="A.menu(0)">🛠 Admin Overview</a>':''}<a onclick="A.theme()">◐ Change theme</a>${UD?'<a class="lo" onclick="A.menu(0);A.out()">Logout</a>':''}</div></aside>`};
+const bnav=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];const L=UD?[['home','🏠','Home'],['funds','👛','Add Funds'],['codes','🔑','Codes'],['account','👤','Account']]:[['home','🏠','Home'],['tutorial','▶️','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
+ return drawer()+`<div class="bn">${L.map(([k,i,t])=>`<a class="${k===cp?'on':''}" href="#/${k}"><b>${i}</b>${t}</a>`).join('')}</div><a class="fab" target="_blank" rel="noopener" href="${esc(ST.supportTg||ST.supportWa||'#/home')}">🎧</a>`};
 const foot=()=>`<footer>© ${new Date().getFullYear()} ${esc(ST.name||'pxweb')}. ${esc(ST.footer||'')}<br>Developed by <a target="_blank" rel="noopener" href="https://wa.me/${esc((ST.whatsapp||'8801797003025').replace(/\D/g,''))}">Istiak Ahmed</a></footer>`;
 async function render(){const [pg,a]=(location.hash.slice(2)||'home').split('/');document.body.classList.toggle('adm',pg==='admin');
  $('#app').innerHTML=nav()+'<div class="w" id="main">Loading…</div>'+foot()+bnav();
@@ -134,9 +147,6 @@ P.home=async()=>{const [sl,cats,prods,lead]=await Promise.all([list('slides'),li
   if(ml.length){const [a,...r]=ml;h+=`<div class="top3"><small>👑 TOP CUSTOMERS · ${new Date().toLocaleString('en',{month:'long'}).toUpperCase()}</small><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${avt(a.name,a.photo)}<div style="flex:1"><b style="font-size:18px">${esc(a.name)}</b><div style="opacity:.8">${a.monthOrders||0} orders this month</div></div><div style="text-align:right"><small>SPENT THIS MONTH</small><b style="display:block;font-size:22px;color:#fbbf24">${fmt(a.monthSpent)}</b></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">${r.map((x,i)=>`<div style="background:#ffffff1f;border-radius:12px;padding:10px"><span>${i+2}. ${esc(x.name)}</span><b style="display:block;color:#fbbf24">${fmt(x.monthSpent)}</b></div>`).join('')}</div></div>`}
   h+=`<p class="mu" style="text-align:center;letter-spacing:.15em">ALL-TIME LEADERBOARD</p>${lead.map((l,i)=>`<div class="lb" ${i?'':'style="border-color:#d97706"'}><div class="n">${i+1}</div>${avt(l.name,l.photo)}<div class="x"><b>${esc(l.name)}</b><div class="mu">Total spent</div><div class="bar"><i style="width:${Math.max(4,l.spent/mx*100)}%"></i></div></div><b>${fmt(l.spent)}</b></div>`).join('')}`}
  if(soc()||ST.community)h+=`<div class="card comm" style="margin-top:24px"><div class="eyebrow">— COMMUNITY</div><h2>STAY CONNECTED</h2>${ST.community?`<p class="mu">${esc(ST.community)}</p>`:''}${soc()}</div>`;
- if(ST.supportTg||ST.supportWa)h+=`<div class="card" style="margin-top:${soc()||ST.community?0:24}px"><div class="eyebrow">— WE ARE HERE TO HELP</div><h2>SUPPORT CENTER</h2>
-  ${ST.supportTg?`<a class="sc" target="_blank" rel="noopener" href="${esc(ST.supportTg)}"><span class="ic" style="background:#229ed9">✈</span><div><small>TELEGRAM SUPPORT${ST.hours?' · '+esc(ST.hours):''}</small><b>Join us on Telegram</b><span class="lk">Chat with our Support Team →</span></div><em>● Instant Reply</em></a>`:''}
-  ${ST.supportWa?`<a class="sc" target="_blank" rel="noopener" href="${esc(ST.supportWa)}"><span class="ic" style="background:#25d366">✆</span><div><small>WHATSAPP SUPPORT${ST.hours?' · '+esc(ST.hours):''}</small><b>${esc(ST.waNum||'WhatsApp')}</b><span class="lk">Chat on WhatsApp →</span></div></a>`:''}</div>`;
  if(ST.about)h+=`<div class="card"><div class="eyebrow">● ABOUT ${esc((ST.name||'').toUpperCase())}</div><p class="mu">${esc(ST.about)}</p></div>`;
  return h};
 const CUBE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
@@ -198,6 +208,7 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
 
 // ---------- actions ----------
 const A=window.A={
+ menu(v){$('#ud').classList.toggle('o',!!v);$('#udo').classList.toggle('o',!!v)},
  theme(){document.body.classList.toggle('light');localStorage.theme=document.body.classList.contains('light')?'light':'dark'},
  cur(v){CUR=localStorage.cur=v;render()},pm(n){METHOD=n;render()},
  sel(id){$('#pk').value=id;document.querySelectorAll('.pkc').forEach(x=>x.classList.toggle('sel',x.dataset.id===id))},
