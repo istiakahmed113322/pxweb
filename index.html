@@ -26,9 +26,17 @@ pre.k{background:var(--in);border:1px dashed var(--ac);padding:10px;border-radiu
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stats b{font-size:28px;display:block}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row2{grid-template-columns:1fr}}
 .top3{background:linear-gradient(135deg,#312e81,#4338ca);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.lb{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;background:var(--card)}
 .lb .n{width:32px;height:32px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.lb .x{flex:1}.pay{border:2px solid var(--bd);cursor:pointer}.pay.sel{border-color:#38bdf8}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;z-index:99}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;z-index:99}
 .mini{padding:4px;border-radius:8px;width:auto;margin:0}
-body{padding-bottom:76px}.bn{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 0;z-index:40}.bn a{flex:1;color:var(--mu);text-align:center;font-size:12px}.bn a b{display:block;font-size:20px;font-weight:400}
+/* ===== floating glass bottom nav (footer থেকে আলাদা) ===== */
+body{padding-bottom:110px}
+.bn{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:520px;display:flex;padding:8px 6px;z-index:40;border-radius:30px;
+ background:color-mix(in srgb,var(--card) 38%,transparent);
+ -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+ border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.bn a{flex:1;color:var(--mu);text-align:center;font-size:11px;padding:6px 0;border-radius:22px;transition:.15s;font-weight:600}
+.bn a b{display:block;font-size:20px;font-weight:400}
+.bn a.on{color:#fff;background:linear-gradient(135deg,#6366f1aa,#9333eaaa);box-shadow:0 4px 14px #6366f155}
 .wal{background:#0a7bd1;color:#fff;border-radius:99px;padding:6px 12px;font-weight:700}.av{width:34px;height:34px;border-radius:50%;background:#f59e0b;color:#111;display:grid;place-items:center;font-weight:800}
 .st{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#064e3b;color:#4ade80;border:1px solid #16a34a;z-index:2}.st.m{background:#78350f;color:#fbbf24;border-color:#d97706}
 .off{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;z-index:2}
@@ -36,7 +44,7 @@ body{padding-bottom:76px}.bn{position:fixed;bottom:0;left:0;right:0;display:flex
 .sec{display:flex;align-items:center;gap:10px;margin:18px 0 12px}.sec:before{content:'';width:5px;height:28px;border-radius:4px;background:var(--ac)}.sec span{margin-left:auto;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--mu)}
 .chip{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--in);border:1px solid var(--bd);margin:0 6px 8px 0;cursor:pointer}
 .bar{height:6px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#6366f1)}
-.fab{position:fixed;right:16px;bottom:88px;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#9333ea);display:grid;place-items:center;font-size:26px;z-index:45;color:#fff}
+.fab{position:fixed;right:16px;bottom:100px;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#9333ea);display:grid;place-items:center;font-size:26px;z-index:45;color:#fff}
 .dr{position:fixed;inset:0 auto 0 0;width:280px;max-width:85%;background:var(--bg);border-right:1px solid var(--bd);padding:16px;overflow:auto;z-index:60;transform:translateX(-100%);transition:.2s}.dr.o{transform:none}
 .dr a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:var(--tx);margin-bottom:8px}.dr a.on{background:#7c3aed;color:#fff}.dr a i{font-style:normal;background:#0003;border-radius:8px;padding:3px 7px;font-size:12px}
 .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -45,6 +53,21 @@ body{padding-bottom:76px}.bn{position:fixed;bottom:0;left:0;right:0;display:flex
 .eyebrow{color:#a5b4fc;letter-spacing:.2em;font-weight:700;font-size:12px}
 .sc{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--in);color:var(--tx);margin-bottom:12px;position:relative}.sc .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;flex:none}.sc small{color:var(--mu);display:block;letter-spacing:.05em}.sc b{font-size:18px;display:block}.sc .lk{color:#38bdf8}.sc em{position:absolute;top:8px;right:10px;font-style:normal;font-size:12px;color:#4ade80;background:#064e3b;border:1px solid #16a34a;border-radius:99px;padding:2px 8px}
 .soc{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--bd);border-radius:14px;background:var(--in);color:var(--tx);margin:0 8px 8px 0;font-size:20px;font-weight:800}.comm{background:linear-gradient(135deg,#1e1b4b,var(--card))}
+/* ===== package cards (Firex স্টাইল) ===== */
+.pkgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+.pkc{position:relative;border:1.5px solid var(--bd);background:var(--in);border-radius:18px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:128px;transition:.15s}
+.pkc:active{transform:scale(.98)}
+.pkc.sel{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf633,0 8px 24px #8b5cf622;background:color-mix(in srgb,#8b5cf6 12%,var(--in))}
+.pkc .ic{width:40px;height:40px;border-radius:12px;background:#6366f126;display:grid;place-items:center;color:#a78bfa}
+.pkc .of{position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;color:#f43f5e;background:#f43f5e1f;padding:3px 9px;border-radius:99px}
+.pkc b{font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+.pkc s{color:var(--mu);font-size:13px;line-height:1}
+.pkc .pp{font-size:21px;font-weight:800;line-height:1.1}
+.pkc .tg{font-size:11px;color:#34d399;font-weight:700;margin-top:auto}.pkc .tg.m{color:#fbbf24}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--bd);padding-top:14px;margin-bottom:16px}
+.qs{display:flex;align-items:center;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--in)}
+.qs button{width:46px;height:46px;border:0;background:none;color:var(--tx);font-size:22px;cursor:pointer}.qs button:last-child{color:#a78bfa}
+.qs input{width:54px;text-align:center;border:0;border-left:1px solid var(--bd);border-right:1px solid var(--bd);margin:0;border-radius:0;background:none;font-weight:800;font-size:18px;padding:10px 0}
 .adm nav,.adm .bn,.adm .fab,.adm footer,.adm #snow{display:none!important}.adm{padding-bottom:0}</style></head><body>
 <canvas id="snow"></canvas><div id="app"></div>
 <script type="module">
@@ -78,7 +101,6 @@ onAuthStateChanged(auth,async u=>{U=u;if(BUSY)return;try{await loadUser();const 
 window.addEventListener('hashchange',render);
  {const I={home:'<path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/>',funds:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',codes:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',account:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',admin:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',tutorial:'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',register:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>'};document.head.insertAdjacentHTML('beforeend','<style>.bn a b{font-size:0;height:24px}.bn a b:before{content:"";display:block;width:22px;height:22px;margin:0 auto 2px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}'+Object.entries(I).map(([k,p])=>'.bn a[href="#/'+k+'"] b{--m:url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>')+'")}').join('')+'</style>')}
  document.head.insertAdjacentHTML('beforeend','<style>.bn a b{display:block!important}</style>');
- document.head.insertAdjacentHTML('beforeend','<style>.bn a b{display:none}</style>');
 
 // ---------- snow effect ----------
 (()=>{const c=$('#snow'),x=c.getContext('2d');let W,H,f=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
@@ -89,8 +111,8 @@ for(let i=0;i<90;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()
 const nav=()=>`${LIVE?'':'<div style="background:#b45309;color:#fff;text-align:center;padding:6px;font-size:13px;position:relative;z-index:30">Preview mode: data is saved only in this browser. Paste your Firebase config to go live. First registered account = admin.</div>'}<nav><a class="b" href="#/home">${ST.logo?`<img src="${ST.logo}">`:''}${esc(ST.name||'pxweb')}</a><span class="s"></span>
 <a class="btn sm g" onclick="A.theme()">🌙</a><select class="mini" onchange="A.cur(this.value)">${['BDT','INR','USD'].map(c=>`<option ${c===CUR?'selected':''}>${c}</option>`).join('')}</select>
 ${UD?`<a class="wal" href="#/funds">${fmt(UD.balance)}</a><a class="av" href="#/account" style="overflow:hidden">${UD.photo?`<img src="${UD.photo}" style="width:100%;height:100%;object-fit:cover">`:esc((UD.name||'?')[0].toUpperCase())}</a>`:`<a class="btn sm g" style="border-color:#6366f1" href="#/login">LOGIN</a><a class="btn sm red" href="#/register">REGISTER</a>`}</nav>`;
-const bnav=()=>{const L=UD?[['home','🏠','Home'],['funds','👛','Add Funds'],['codes','🔑','Codes'],['account','👤','Account']].concat(ADM?[['admin','🛠️','Admin']]:[]):[['home','🏠','Home'],['tutorial','▶️','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
- return `<div class="bn">${L.map(([k,i,t])=>`<a href="#/${k}"><b>${i}</b>${t}</a>`).join('')}</div><a class="fab" target="_blank" rel="noopener" href="${esc(ST.supportTg||ST.supportWa||'#/home')}">🎧</a>`};
+const bnav=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];const L=UD?[['home','🏠','Home'],['funds','👛','Add Funds'],['codes','🔑','Codes'],['account','👤','Account']].concat(ADM?[['admin','🛠️','Admin']]:[]):[['home','🏠','Home'],['tutorial','▶️','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
+ return `<div class="bn">${L.map(([k,i,t])=>`<a class="${k===cp?'on':''}" href="#/${k}"><b>${i}</b>${t}</a>`).join('')}</div><a class="fab" target="_blank" rel="noopener" href="${esc(ST.supportTg||ST.supportWa||'#/home')}">🎧</a>`};
 const foot=()=>`<footer>© ${new Date().getFullYear()} ${esc(ST.name||'pxweb')}. ${esc(ST.footer||'')}<br>Developed by <a target="_blank" rel="noopener" href="https://wa.me/${esc((ST.whatsapp||'8801797003025').replace(/\D/g,''))}">Istiak Ahmed</a></footer>`;
 async function render(){const [pg,a]=(location.hash.slice(2)||'home').split('/');document.body.classList.toggle('adm',pg==='admin');
  $('#app').innerHTML=nav()+'<div class="w" id="main">Loading…</div>'+foot()+bnav();
@@ -117,10 +139,15 @@ P.home=async()=>{const [sl,cats,prods,lead]=await Promise.all([list('slides'),li
   ${ST.supportWa?`<a class="sc" target="_blank" rel="noopener" href="${esc(ST.supportWa)}"><span class="ic" style="background:#25d366">✆</span><div><small>WHATSAPP SUPPORT${ST.hours?' · '+esc(ST.hours):''}</small><b>${esc(ST.waNum||'WhatsApp')}</b><span class="lk">Chat on WhatsApp →</span></div></a>`:''}</div>`;
  if(ST.about)h+=`<div class="card"><div class="eyebrow">● ABOUT ${esc((ST.name||'').toUpperCase())}</div><p class="mu">${esc(ST.about)}</p></div>`;
  return h};
+const CUBE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
 P.product=async(id)=>{const s=await getDoc(doc(db,'products',id));if(!s.exists())return'Not found';const p=s.data();
+ const pk=p.packages||[];
  return `<div class="card row2"><div>${p.image?`<img class="ph pimg" style="border-radius:12px" src="${p.image}">`:''}</div><div><h1>${esc(p.name)}</h1><p class="mu" style="white-space:pre-wrap">${esc(p.desc)}</p>
- ${p.maint?'<div class="card">Under maintenance. Back soon.</div>':`<label>Package</label><select id="pk">${(p.packages||[]).map(k=>`<option value="${k.id}">${esc(k.label)} — ${fmt(pr(k))}${k.type==='manual'?' (manual delivery)':''}</option>`).join('')}</select><label>Quantity</label><input id="qty" type="number" min="1" max="20" value="1">
- ${UD?`<button class="btn" style="width:100%" onclick="A.buy('${id}',this)">Buy now</button>`:'<a class="btn" href="#/login">Login to buy</a>'}`}
+ ${p.maint?'<div class="card">Under maintenance. Back soon.</div>':`<label>Select package</label>
+ <input type="hidden" id="pk" value="${pk[0]?esc(pk[0].id):''}">
+ <div class="pkgs">${pk.map((k,i)=>{const pp=pr(k),off=k.old>pp?Math.round((1-pp/k.old)*100):0;return `<div class="pkc ${i===0?'sel':''}" data-id="${esc(k.id)}" onclick="A.sel('${esc(k.id)}')"><div class="ic">${CUBE}</div>${off?`<span class="of">${off}% OFF</span>`:''}<b>${esc(k.label)}</b>${off?`<s>${fmt(k.old)}</s>`:''}<div class="pp">${fmt(pp)}</div><span class="tg ${k.type==='manual'?'m':''}">● ${k.type==='manual'?'Manual delivery':'Instant delivery'}</span></div>`}).join('')}</div>
+ <div class="qrow"><div><label style="display:block">Quantity</label><span class="mu" style="font-size:13px">Max 20 per order</span></div><div class="qs"><button type="button" onclick="A.q(-1)">−</button><input id="qty" type="number" min="1" max="20" value="1"><button type="button" onclick="A.q(1)">+</button></div></div>
+ ${UD?`<button class="btn" style="width:100%;padding:14px" onclick="A.buy('${id}',this)">Buy now</button>`:'<a class="btn" style="display:block;padding:14px" href="#/login">Login to buy</a>'}`}
  ${p.tg?`<p><a target="_blank" rel="noopener" href="${esc(p.tg)}">Product support (Telegram)</a></p>`:''}</div></div>`};
 const authForm=r=>`<div class="card" style="max-width:420px;margin:30px auto"><h2>${r?'Create account':'Login'}</h2><form onsubmit="return A.${r?'reg':'login'}(event)">${r?'<label>Name</label><input name="name" required><label>Phone</label><input name="phone">':''}<label>Email</label><input type="email" name="email" required><label>Password</label><input type="password" name="pass" minlength="6" required><button class="btn" style="width:100%">${r?'Register':'Login'}</button></form></div>`;
 P.login=async()=>authForm(0);P.register=async()=>authForm(1);
@@ -173,6 +200,8 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
 const A=window.A={
  theme(){document.body.classList.toggle('light');localStorage.theme=document.body.classList.contains('light')?'light':'dark'},
  cur(v){CUR=localStorage.cur=v;render()},pm(n){METHOD=n;render()},
+ sel(id){$('#pk').value=id;document.querySelectorAll('.pkc').forEach(x=>x.classList.toggle('sel',x.dataset.id===id))},
+ q(n){const i=$('#qty');i.value=Math.max(1,Math.min(20,(+i.value||1)+n))},
  search(f){sessionStorage.cq=f.q.value;render();return false},
  async out(){await signOut(auth);go('#/home')},
  async login(e){const d=fd(e);try{await signInWithEmailAndPassword(auth,d.email,d.pass);go('#/home')}catch(x){err(x)}return false},
@@ -200,8 +229,21 @@ const A=window.A={
  async ord(id,action,manual){let delivery='';if(action==='complete'&&manual){delivery=prompt('Delivery details (key / account / link):');if(!delivery)return}try{await updateDoc(doc(db,'orders',id),action==='complete'?(delivery?{status:'completed',codes:[delivery]}:{status:'completed'}):{status:'pending'});render()}catch(x){err(x)}},
  async prem(uid,v){try{await updateDoc(doc(db,'users',uid),{premium:!!v});render()}catch(x){err(x)}},
  async adj(uid,sign){const a=+prompt(sign>0?'কত টাকা যোগ করবেন? (BDT)':'কত টাকা কেটে নেবেন? (BDT)');if(!a||a<0)return;try{const r=doc(db,'users',uid),s=await getDoc(r),nb=(+s.data().balance||0)+sign*a;if(nb<0&&!confirm('Balance মাইনাস হয়ে যাবে ('+nb.toFixed(2)+'). চালিয়ে যাবেন?'))return;await updateDoc(r,{balance:nb});toast(sign>0?'যোগ হয়েছে':'কাটা হয়েছে');render()}catch(x){err(x)}},
- async addAdm(e){const d=fd(e);if(d.pass!==d.pass2){toast('Passwords do not match');return false}try{await call('createAdmin',{name:d.name,email:d.email,password:d.pass});toast('Admin created');render()}catch(x){err(x)}return false},
- async rmAdm(uid){if(!confirm('Remove admin?'))return;try{await call('removeAdmin',{uid});render()}catch(x){err(x)}}
+ /* ===== FIXED: Cloud Function ছাড়াই admin তৈরি (secondary app দিয়ে) ===== */
+ async addAdm(e){const d=fd(e);if(d.pass!==d.pass2){toast('Passwords do not match');return false}
+  try{
+   if(!LIVE){await call('createAdmin',{name:d.name,email:d.email,password:d.pass})}
+   else{
+    const em=d.email.trim().toLowerCase();
+    const app2=initializeApp(firebaseConfig,'sec'+Date.now()),a2=getAuth(app2),db2=getFirestore(app2);
+    const c=await createUserWithEmailAndPassword(a2,em,d.pass);
+    await setDoc(doc(db2,'users',c.user.uid),{name:d.name,email:em,phone:'',balance:0,spent:0,orders:0,created:serverTimestamp()});
+    await setDoc(doc(db,'admins',c.user.uid),{email:em,name:d.name,created:serverTimestamp()});
+    await signOut(a2);
+   }
+   toast('Admin created');render()
+  }catch(x){err(x)}return false},
+ async rmAdm(uid){if(uid===U.uid){toast('নিজেকে remove করা যাবে না');return}if(!confirm('Remove admin?'))return;try{if(LIVE)await deleteDoc(doc(db,'admins',uid));else await call('removeAdmin',{uid});render()}catch(x){err(x)}}
 };
 
 function demoShim(){
@@ -258,179 +300,4 @@ function demoShim(){
  return{initializeApp:()=>({}),getAuth:()=>({}),getFirestore:()=>({}),getFunctions:()=>({}),onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp:now,writeBatch,getCountFromServer,httpsCallable};
 }
 </script>
-<!--
-=============== BACKEND FILES (শুধু LIVE mode এর জন্য, প্রতিটা আলাদা ফাইলে কপি করো) ===============
-
-##### FILE: functions/index.js #####
-const { onCall, HttpsError } = require('firebase-functions/v2/https');
-const admin = require('firebase-admin');
-admin.initializeApp();
-const db = admin.firestore();
-const FV = admin.firestore.FieldValue;
-const isAdmin = async (uid) => !!uid && (await db.doc('admins/' + uid).get()).exists;
-const needAdmin = async (req) => { if (!(await isAdmin(req.auth && req.auth.uid))) throw new HttpsError('permission-denied', 'Admins only'); };
-const rid = (p) => p + '-' + Math.random().toString(36).slice(2, 12).toUpperCase();
-
-// Buy: premium price + auto key delivery OR manual (pending) order
-exports.buy = onCall(async (req) => {
-  const uid = req.auth && req.auth.uid;
-  if (!uid) throw new HttpsError('unauthenticated', 'Please login');
-  const data = req.data || {};
-  const { productId, pkgId } = data;
-  const qty = Math.max(1, Math.min(20, parseInt(data.qty) || 1));
-  return db.runTransaction(async (t) => {
-    const uref = db.doc('users/' + uid), pref = db.doc('products/' + productId), lref = db.doc('leaders/' + uid);
-    const [us, ps, ls] = await Promise.all([t.get(uref), t.get(pref), t.get(lref)]);
-    if (!us.exists || !ps.exists) throw new HttpsError('not-found', 'Not found');
-    const p = ps.data(), u = us.data();
-    if (p.maint || p.active === false) throw new HttpsError('failed-precondition', 'Product unavailable');
-    const pk = (p.packages || []).find((x) => x.id === pkgId);
-    if (!pk) throw new HttpsError('not-found', 'Package not found');
-    const unit = u.premium && Number(pk.prem) > 0 ? Number(pk.prem) : Number(pk.price);
-    const total = unit * qty, manual = pk.type === 'manual';
-    let docs = [];
-    if (!manual) {
-      const ks = await t.get(db.collection('keys').where('productId', '==', productId).where('pkg', '==', pkgId).where('used', '==', false).limit(qty));
-      if (ks.size < qty) throw new HttpsError('failed-precondition', 'Out of stock');
-      docs = ks.docs;
-    }
-    if (u.balance < total) throw new HttpsError('failed-precondition', 'Insufficient balance. Please add funds.');
-    const codes = docs.map((d) => d.data().code);
-    const oref = db.collection('orders').doc();
-    docs.forEach((d) => t.update(d.ref, { used: true, orderId: oref.id, userId: uid }));
-    t.set(oref, { ref: rid('ORD'), userId: uid, userName: u.name, userEmail: u.email, productId, productName: p.name, label: pk.label, price: total, qty, codes, status: manual ? 'pending' : 'completed', manual, instr: p.instr || '', tg: p.tg || '', created: FV.serverTimestamp() });
-    t.update(uref, { balance: FV.increment(-total), spent: FV.increment(total), orders: FV.increment(1) });
-    const mo = new Date().toISOString().slice(0, 7), lo = ls.exists ? ls.data() : {}, same = lo.month === mo;
-    t.set(lref, { name: u.name, photo: u.photo || '', spent: (u.spent || 0) + total, month: mo, monthSpent: (same ? lo.monthSpent : 0) + total, monthOrders: (same ? (lo.monthOrders || 0) : 0) + 1 });
-    return { codes, pending: manual };
-  });
-});
-
-// Admin: complete an order (with delivery details) or set it back to pending
-exports.orderAction = onCall(async (req) => {
-  await needAdmin(req);
-  const { id, action, delivery } = req.data || {};
-  const ref = db.doc('orders/' + id), s = await ref.get();
-  if (!s.exists) throw new HttpsError('not-found', 'Order not found');
-  if (action === 'complete') {
-    const u = { status: 'completed', completed: FV.serverTimestamp() };
-    if (delivery) u.codes = [String(delivery)];
-    await ref.update(u);
-  } else if (action === 'pending') await ref.update({ status: 'pending' });
-  else throw new HttpsError('invalid-argument', 'Bad action');
-  return { ok: true };
-});
-
-exports.setPremium = onCall(async (req) => {
-  await needAdmin(req);
-  await db.doc('users/' + req.data.uid).update({ premium: !!req.data.premium });
-  return { ok: true };
-});
-
-exports.depositAction = onCall(async (req) => {
-  await needAdmin(req);
-  const { id, action } = req.data;
-  await db.runTransaction(async (t) => {
-    const dref = db.doc('deposits/' + id), d = await t.get(dref);
-    if (!d.exists || d.data().status !== 'pending') throw new HttpsError('failed-precondition', 'Already handled');
-    if (action === 'approve') {
-      const trx = d.data().trx;
-      if (trx) {
-        const dup = await t.get(db.collection('deposits').where('trx', '==', trx).where('status', '==', 'approved').limit(1));
-        if (!dup.empty) throw new HttpsError('failed-precondition', 'This Transaction ID was already approved');
-      }
-      t.update(db.doc('users/' + d.data().userId), { balance: FV.increment(d.data().amount) });
-      t.update(dref, { status: 'approved' });
-    } else t.update(dref, { status: 'rejected' });
-  });
-  return { ok: true };
-});
-
-exports.adjustBalance = onCall(async (req) => {
-  await needAdmin(req);
-  await db.doc('users/' + req.data.uid).update({ balance: FV.increment(Number(req.data.amount) || 0) });
-  return { ok: true };
-});
-
-exports.createAdmin = onCall(async (req) => {
-  await needAdmin(req);
-  const { name, email, password } = req.data || {};
-  if (!name || !email || !password || String(password).length < 6) throw new HttpsError('invalid-argument', 'Name, email and password (min 6 chars) required');
-  let u;
-  try { u = await admin.auth().createUser({ email: String(email).trim().toLowerCase(), password: String(password), displayName: name }); }
-  catch (e) { throw new HttpsError('already-exists', e.message); }
-  await db.doc('users/' + u.uid).set({ name, email: u.email, phone: '', balance: 0, spent: 0, orders: 0, created: FV.serverTimestamp() });
-  await db.doc('admins/' + u.uid).set({ email: u.email, name, created: FV.serverTimestamp() });
-  return { ok: true };
-});
-
-exports.removeAdmin = onCall(async (req) => {
-  await needAdmin(req);
-  if (req.data.uid === req.auth.uid) throw new HttpsError('failed-precondition', 'Cannot remove yourself');
-  await db.doc('admins/' + req.data.uid).delete();
-  return { ok: true };
-});
-
-##### FILE: firestore.rules (প্রজেক্টের মূল ফোল্ডারে) #####
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{db}/documents {
-    function isAdmin() { return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
-    match /settings/{d} { allow read: if true; allow write: if isAdmin(); }
-    match /categories/{d} { allow read: if true; allow write: if isAdmin(); }
-    match /products/{d} { allow read: if true; allow write: if isAdmin(); }
-    match /slides/{d} { allow read: if true; allow write: if isAdmin(); }
-    match /methods/{d} { allow read: if true; allow write: if isAdmin(); }
-    match /leaders/{d} { allow read: if true; allow write: if false; }
-    match /users/{u} {
-      allow read: if request.auth != null && (request.auth.uid == u || isAdmin());
-      allow create: if request.auth != null && request.auth.uid == u
-        && request.resource.data.keys().hasOnly(['name','email','phone','balance','spent','orders','created'])
-        && request.resource.data.balance == 0 && request.resource.data.spent == 0 && request.resource.data.orders == 0;
-      allow update: if request.auth != null && request.auth.uid == u
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','photo']);
-    }
-    match /keys/{d} { allow read, write: if isAdmin(); }
-    match /orders/{d} { allow read: if request.auth != null && (isAdmin() || resource.data.userId == request.auth.uid); allow write: if false; }
-    match /deposits/{d} {
-      allow read: if request.auth != null && (isAdmin() || resource.data.userId == request.auth.uid);
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid
-        && request.resource.data.status == 'pending' && request.resource.data.amount is number && request.resource.data.amount > 0;
-      allow update, delete: if false;
-    }
-    match /admins/{d} { allow read: if request.auth != null && (request.auth.uid == d || isAdmin()); allow write: if false; }
-  }
-}
-
-##### FILE: functions/package.json #####
-{
-  "name": "functions", "main": "index.js", "engines": { "node": "20" },
-  "dependencies": { "firebase-admin": "^12.0.0", "firebase-functions": "^5.0.0" }
-}
-
-##### FILE: firebase.json (প্রজেক্টের মূল ফোল্ডারে) #####
-{
-  "hosting": { "public": "public", "ignore": ["firebase.json", "**/.*"] },
-  "firestore": { "rules": "firestore.rules" },
-  "functions": { "source": "functions" }
-}
-
-##### FILE: .github/workflows/deploy.yml #####
-name: Deploy to Firebase Hosting
-on:
-  push:
-    branches: [main]
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          channelId: live
-          projectId: YOUR_PROJECT_ID
-
--->
 </body></html>
