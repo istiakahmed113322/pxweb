@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function isAdmin() { return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    match /settings/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /categories/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /products/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /slides/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /methods/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /leaders/{d} { allow read: if true; allow write: if false; }
+    match /users/{u} {
+      allow read: if request.auth != null && (request.auth.uid == u || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == u
+        && request.resource.data.keys().hasOnly(['name','email','phone','balance','spent','orders','created'])
+        && request.resource.data.balance == 0 && request.resource.data.spent == 0 && request.resource.data.orders == 0;
+      allow update: if request.auth != null && request.auth.uid == u
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','photo']);
+    }
+    match /keys/{d} { allow read, write: if isAdmin(); }
+    match /orders/{d} { allow read: if request.auth != null && (isAdmin() || resource.data.userId == request.auth.uid); allow write: if false; }
+    match /deposits/{d} {
+      allow read: if request.auth != null && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending' && request.resource.data.amount is number && request.resource.data.amount > 0;
+      allow update, delete: if false;
+    }
+    match /admins/{d} { allow read: if request.auth != null && (request.auth.uid == d || isAdmin()); allow write: if false; }
+  }
+}
