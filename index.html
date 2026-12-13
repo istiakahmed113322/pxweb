@@ -1,0 +1,430 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pxweb</title>
+<style>
+:root{--bg:#0b0d17;--card:#131627;--bd:#252a45;--tx:#e8eaf6;--mu:#8c93b8;--ac:#6366f1;--ac2:#4f46e5;--ok:#22c55e;--no:#ef4444;--in:#0e1124}
+body.light{--bg:#f3f4fb;--card:#fff;--bd:#dfe2f2;--tx:#161a33;--mu:#646b92;--in:#f5f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}#app{position:relative;z-index:2}
+a{color:#818cf8;text-decoration:none;cursor:pointer}.w{max-width:1100px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+nav .b{font-weight:800;font-size:20px;color:var(--tx);display:flex;align-items:center;gap:8px}nav .b img{height:34px}nav .s{flex:1}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.pc h3{font-size:14px}.pc .i{padding:8px}.btn{padding:8px 10px}}.pimg{max-width:320px;width:100%}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pc img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:#1d2140;display:block}.pc .i{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}.pc h3{margin:0;font-size:16px}
+.pc .mt{position:absolute;left:0;right:0;top:0;aspect-ratio:1;background:#000b;display:grid;place-content:center;text-align:center;color:#fff;font-weight:800;z-index:1}
+.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;text-align:center}
+.btn.g{background:var(--in);color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--no)}.btn.k{background:var(--ok)}.btn.sm{padding:6px 10px;font-size:13px}.btn.red{background:#ff4057}
+input,select,textarea{width:100%;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit;margin:4px 0 12px}
+label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:700}input[type=checkbox]{width:auto;margin:0 6px 0 0}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--mu);font-size:12px;text-transform:uppercase}.tw{overflow-x:auto}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-bottom:20px}.slider>div{flex:0 0 100%;scroll-snap-align:center;position:relative;border-radius:16px;overflow:hidden}
+.slider img{width:100%;max-height:340px;object-fit:cover;display:block}.slider .t{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,#000c);color:#fff}
+.mu{color:var(--mu)}.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}.pending{background:#b45309}.approved,.completed{background:#15803d}.rejected{background:#b91c1c}
+footer{text-align:center;color:var(--mu);padding:30px 16px;border-top:1px solid var(--bd);margin-top:30px}
+pre.k{background:var(--in);border:1px dashed var(--ac);padding:10px;border-radius:10px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stats b{font-size:28px;display:block}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.top3{background:linear-gradient(135deg,#312e81,#4338ca);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.lb{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;background:var(--card)}
+.lb .n{width:32px;height:32px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.lb .x{flex:1}.pay{border:2px solid var(--bd);cursor:pointer}.pay.sel{border-color:#38bdf8}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;z-index:99}
+.mini{padding:4px;border-radius:8px;width:auto;margin:0}
+body{padding-bottom:76px}.bn{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 0;z-index:40}.bn a{flex:1;color:var(--mu);text-align:center;font-size:12px}.bn a b{display:block;font-size:20px;font-weight:400}
+.wal{background:#0a7bd1;color:#fff;border-radius:99px;padding:6px 12px;font-weight:700}.av{width:34px;height:34px;border-radius:50%;background:#f59e0b;color:#111;display:grid;place-items:center;font-weight:800}
+.st{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#064e3b;color:#4ade80;border:1px solid #16a34a;z-index:2}.st.m{background:#78350f;color:#fbbf24;border-color:#d97706}
+.off{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;z-index:2}
+.price{border:1px solid var(--bd);background:var(--in);border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:14px}.price s{color:var(--mu);font-weight:400;margin-left:4px}
+.sec{display:flex;align-items:center;gap:10px;margin:18px 0 12px}.sec:before{content:'';width:5px;height:28px;border-radius:4px;background:var(--ac)}.sec span{margin-left:auto;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--mu)}
+.chip{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--in);border:1px solid var(--bd);margin:0 6px 8px 0;cursor:pointer}
+.bar{height:6px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#6366f1)}
+.fab{position:fixed;right:16px;bottom:88px;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#9333ea);display:grid;place-items:center;font-size:26px;z-index:45;color:#fff}
+.dr{position:fixed;inset:0 auto 0 0;width:280px;max-width:85%;background:var(--bg);border-right:1px solid var(--bd);padding:16px;overflow:auto;z-index:60;transform:translateX(-100%);transition:.2s}.dr.o{transform:none}
+.dr a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:var(--tx);margin-bottom:8px}.dr a.on{background:#7c3aed;color:#fff}.dr a i{font-style:normal;background:#0003;border-radius:8px;padding:3px 7px;font-size:12px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.avt{width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.top3 .avt{width:56px;height:56px}
+.pay img{height:48px;display:block;margin:0 auto 8px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.eyebrow{color:#a5b4fc;letter-spacing:.2em;font-weight:700;font-size:12px}
+.sc{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--in);color:var(--tx);margin-bottom:12px;position:relative}.sc .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;flex:none}.sc small{color:var(--mu);display:block;letter-spacing:.05em}.sc b{font-size:18px;display:block}.sc .lk{color:#38bdf8}.sc em{position:absolute;top:8px;right:10px;font-style:normal;font-size:12px;color:#4ade80;background:#064e3b;border:1px solid #16a34a;border-radius:99px;padding:2px 8px}
+.soc{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--bd);border-radius:14px;background:var(--in);color:var(--tx);margin:0 8px 8px 0;font-size:20px;font-weight:800}.comm{background:linear-gradient(135deg,#1e1b4b,var(--card))}
+</style></head><body>
+<canvas id="snow"></canvas><div id="app"></div>
+<script type="module">
+/* ====== PASTE YOUR FIREBASE CONFIG HERE (leave empty = preview mode) ====== */
+const firebaseConfig={apiKey:"AIzaSyAJKTFgHtsD-ugTcw2YmHAU_mhmgHSaAWI",authDomain:"pxweb-e4453.firebaseapp.com",projectId:"pxweb-e4453",storageBucket:"pxweb-e4453.firebasestorage.app",messagingSenderId:"716051294305",appId:"1:716051294305:web:6d95d7b993fd4fea616220"};
+/* ========================================================================== */
+const LIVE=!!firebaseConfig.apiKey,V='https://www.gstatic.com/firebasejs/10.12.2/';
+const FB=LIVE?Object.assign({},await import(V+'firebase-app.js'),await import(V+'firebase-auth.js'),await import(V+'firebase-firestore.js'),await import(V+'firebase-functions.js')):demoShim();
+const {initializeApp,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp,writeBatch,getCountFromServer,getFunctions,httpsCallable}=FB;
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),fn=getFunctions(app);
+const call=(n,d)=>httpsCallable(fn,n)(d).then(r=>r.data);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let BUSY=false,ST={},U=null,UD=null,ADM=false,CUR=localStorage.cur||'BDT',METHOD='';
+if(localStorage.theme==='light')document.body.classList.add('light');
+const fmt=n=>{n=+n||0;const r=+ST.inr||1.1,d=+ST.usd||125;return CUR==='INR'?'₹'+(n/r).toFixed(2):CUR==='USD'?'$'+(n/d).toFixed(2):'৳'+n.toFixed(2)};
+const pr=k=>UD&&UD.premium&&+k.prem>0?+k.prem:+k.price;
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3500)};
+const col=n=>collection(db,n);
+const list=async(n,...c)=>(await getDocs(query(col(n),...c))).docs.map(d=>({id:d.id,...d.data()}));
+const count=async(n,...c)=>(await getCountFromServer(query(col(n),...c))).data().count;
+const dt=t=>t&&t.seconds?new Date(t.seconds*1000).toISOString().slice(0,10):'';
+const avt=(n,ph)=>ph?`<img class="avt" src="${ph}">`:`<div class="avt">${esc((n||'?').slice(0,2).toUpperCase())}</div>`;
+const toData=(f,m=700)=>new Promise(r=>{const im=new Image();im.onload=()=>{const s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82))};im.src=URL.createObjectURL(f)});
+const fd=e=>{e.preventDefault();return Object.fromEntries(new FormData(e.target))};
+const go=h=>{location.hash=h};
+const err=e=>toast((e.message||String(e)).replace(/^.*?: /,''));
+
+async function loadUser(){if(U){const s=await getDoc(doc(db,'users',U.uid));UD=s.exists()?s.data():null;ADM=(await getDoc(doc(db,'admins',U.uid))).exists()}else{UD=null;ADM=false}}
+onAuthStateChanged(auth,async u=>{U=u;if(BUSY)return;try{await loadUser();const s=await getDoc(doc(db,'settings','site'));ST=s.exists()?s.data():{}}catch(e){}render()});
+window.addEventListener('hashchange',render);
+
+// ---------- snow effect ----------
+(()=>{const c=$('#snow'),x=c.getContext('2d');let W,H,f=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+for(let i=0;i<90;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2});
+(function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.75)';x.beginPath();for(const p of f){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,7)}x.fill();requestAnimationFrame(t)})()})();
+
+// ---------- layout ----------
+const nav=()=>`${LIVE?'':'<div style="background:#b45309;color:#fff;text-align:center;padding:6px;font-size:13px;position:relative;z-index:30">Preview mode: data is saved only in this browser. Paste your Firebase config to go live. First registered account = admin.</div>'}<nav><a class="b" href="#/home">${ST.logo?`<img src="${ST.logo}">`:''}${esc(ST.name||'pxweb')}</a><span class="s"></span>
+<a class="btn sm g" onclick="A.theme()">🌙</a><select class="mini" onchange="A.cur(this.value)">${['BDT','INR','USD'].map(c=>`<option ${c===CUR?'selected':''}>${c}</option>`).join('')}</select>
+${UD?`<a class="wal" href="#/funds">${fmt(UD.balance)}</a><a class="av" href="#/account" style="overflow:hidden">${UD.photo?`<img src="${UD.photo}" style="width:100%;height:100%;object-fit:cover">`:esc((UD.name||'?')[0].toUpperCase())}</a>`:`<a class="btn sm g" style="border-color:#6366f1" href="#/login">LOGIN</a><a class="btn sm red" href="#/register">REGISTER</a>`}</nav>`;
+const bnav=()=>{const L=UD?[['home','🏠','Home'],['funds','👛','Add Funds'],['codes','🔑','Codes'],['account','👤','Account']].concat(ADM?[['admin','🛠️','Admin']]:[]):[['home','🏠','Home'],['tutorial','▶️','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
+ return `<div class="bn">${L.map(([k,i,t])=>`<a href="#/${k}"><b>${i}</b>${t}</a>`).join('')}</div><a class="fab" target="_blank" rel="noopener" href="${esc(ST.supportTg||ST.supportWa||'#/home')}">🎧</a>`};
+const foot=()=>`<footer>© ${new Date().getFullYear()} ${esc(ST.name||'pxweb')}. ${esc(ST.footer||'')}<br>Developed by <a target="_blank" rel="noopener" href="https://wa.me/${esc((ST.whatsapp||'8801797003025').replace(/\D/g,''))}">Istiak Ahmed</a></footer>`;
+async function render(){const [pg,a]=(location.hash.slice(2)||'home').split('/');
+ $('#app').innerHTML=nav()+'<div class="w" id="main">Loading…</div>'+foot()+bnav();
+ try{$('#main').innerHTML=await (P[pg]||P.home)(a,(location.hash.split('/')[3]))}catch(e){$('#main').innerHTML='<div class="card">'+esc(e.message)+'</div>'}}
+const need=()=>{if(!UD)throw new Error('Please login first.')};
+const needAdm=()=>{if(!ADM)throw new Error('Admins only.')};
+
+// ---------- pages ----------
+const P={};
+const soc=()=>[['socFb','f'],['socMs','💬'],['socYt','▶'],['socMail','✉']].filter(([k])=>ST[k]).map(([k,i])=>`<a class="soc" target="_blank" rel="noopener" href="${esc(k==='socMail'&&!/^mailto:/.test(ST[k])?'mailto:'+ST[k]:ST[k])}">${i}</a>`).join('');
+P.home=async()=>{const [sl,cats,prods,lead]=await Promise.all([list('slides'),list('categories',orderBy('sort')),list('products'),list('leaders',orderBy('spent','desc'),limit(10))]);
+ let h=sl.length?`<div class="slider">${sl.map(s=>`<div><img src="${s.image}"><div class="t"><b>${esc(s.title)}</b><br>${esc(s.sub)}</div></div>`).join('')}</div>`:'';
+ h+=`<h1>${esc(ST.name||'pxweb')}</h1><p class="mu">${esc(ST.tagline||'')}</p>`;
+ for(const c of cats.filter(c=>c.active!==false)){const ps=prods.filter(p=>p.catId===c.id&&p.active!==false);if(!ps.length)continue;
+  h+=`<div class="sec"><h2 style="margin:0">${esc(c.name)}</h2><span>${ps.length} items</span></div><div class="grid">${ps.map(p=>{const k0=(p.packages||[]).slice().sort((a,b)=>pr(a)-pr(b))[0]||{},pp=pr(k0),off=k0.old>pp?Math.round((1-pp/k0.old)*100):0;
+  return `<div class="pc">${p.image?`<img src="${p.image}">`:'<div class="ph"></div>'}${p.maint?'<div class="mt"><div style="font-size:30px">🔧</div>UNDER MAINTENANCE<br><small style="font-weight:400">Back soon</small></div>':''}<span class="st ${p.maint?'m':''}">● ${p.maint?'MAINTENANCE':'ONLINE'}</span>${off?`<span class="off">-${off}%</span>`:(p.hot?'<span class="off">HOT</span>':'')}<div class="i"><h3>${esc(p.name)}</h3><div class="price">PRICE - ${k0.price!=null?fmt(pp):'-'}${off?`<s>${fmt(k0.old)}</s>`:''} +</div><a class="btn" href="#/product/${p.id}">Order Now →</a></div></div>`}).join('')}</div>`}
+ if(lead.length){const mo=new Date().toISOString().slice(0,7),ml=lead.filter(l=>l.month===mo).sort((a,b)=>b.monthSpent-a.monthSpent).slice(0,3),mx=lead[0].spent||1;
+  h+=`<div class="sec"><h2 style="margin:0">Top Customers</h2></div><p class="mu" style="margin-top:-6px">Our highest-spending VIP members</p>`;
+  if(ml.length){const [a,...r]=ml;h+=`<div class="top3"><small>👑 TOP CUSTOMERS · ${new Date().toLocaleString('en',{month:'long'}).toUpperCase()}</small><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${avt(a.name,a.photo)}<div style="flex:1"><b style="font-size:18px">${esc(a.name)}</b><div style="opacity:.8">${a.monthOrders||0} orders this month</div></div><div style="text-align:right"><small>SPENT THIS MONTH</small><b style="display:block;font-size:22px;color:#fbbf24">${fmt(a.monthSpent)}</b></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">${r.map((x,i)=>`<div style="background:#ffffff1f;border-radius:12px;padding:10px"><span>${i+2}. ${esc(x.name)}</span><b style="display:block;color:#fbbf24">${fmt(x.monthSpent)}</b></div>`).join('')}</div></div>`}
+  h+=`<p class="mu" style="text-align:center;letter-spacing:.15em">ALL-TIME LEADERBOARD</p>${lead.map((l,i)=>`<div class="lb" ${i?'':'style="border-color:#d97706"'}><div class="n">${i+1}</div>${avt(l.name,l.photo)}<div class="x"><b>${esc(l.name)}</b><div class="mu">Total spent</div><div class="bar"><i style="width:${Math.max(4,l.spent/mx*100)}%"></i></div></div><b>${fmt(l.spent)}</b></div>`).join('')}`}
+ if(soc()||ST.community)h+=`<div class="card comm" style="margin-top:24px"><div class="eyebrow">— COMMUNITY</div><h2>STAY CONNECTED</h2>${ST.community?`<p class="mu">${esc(ST.community)}</p>`:''}${soc()}</div>`;
+ if(ST.supportTg||ST.supportWa)h+=`<div class="card" style="margin-top:${soc()||ST.community?0:24}px"><div class="eyebrow">— WE ARE HERE TO HELP</div><h2>SUPPORT CENTER</h2>
+  ${ST.supportTg?`<a class="sc" target="_blank" rel="noopener" href="${esc(ST.supportTg)}"><span class="ic" style="background:#229ed9">✈</span><div><small>TELEGRAM SUPPORT${ST.hours?' · '+esc(ST.hours):''}</small><b>Join us on Telegram</b><span class="lk">Chat with our Support Team →</span></div><em>● Instant Reply</em></a>`:''}
+  ${ST.supportWa?`<a class="sc" target="_blank" rel="noopener" href="${esc(ST.supportWa)}"><span class="ic" style="background:#25d366">✆</span><div><small>WHATSAPP SUPPORT${ST.hours?' · '+esc(ST.hours):''}</small><b>${esc(ST.waNum||'WhatsApp')}</b><span class="lk">Chat on WhatsApp →</span></div></a>`:''}</div>`;
+ if(ST.about)h+=`<div class="card"><div class="eyebrow">● ABOUT ${esc((ST.name||'').toUpperCase())}</div><p class="mu">${esc(ST.about)}</p></div>`;
+ return h};
+P.product=async(id)=>{const s=await getDoc(doc(db,'products',id));if(!s.exists())return'Not found';const p=s.data();
+ return `<div class="card row2"><div>${p.image?`<img class="ph pimg" style="border-radius:12px" src="${p.image}">`:''}</div><div><h1>${esc(p.name)}</h1><p class="mu" style="white-space:pre-wrap">${esc(p.desc)}</p>
+ ${p.maint?'<div class="card">Under maintenance. Back soon.</div>':`<label>Package</label><select id="pk">${(p.packages||[]).map(k=>`<option value="${k.id}">${esc(k.label)} — ${fmt(pr(k))}${k.type==='manual'?' (manual delivery)':''}</option>`).join('')}</select><label>Quantity</label><input id="qty" type="number" min="1" max="20" value="1">
+ ${UD?`<button class="btn" style="width:100%" onclick="A.buy('${id}',this)">Buy now</button>`:'<a class="btn" href="#/login">Login to buy</a>'}`}
+ ${p.tg?`<p><a target="_blank" rel="noopener" href="${esc(p.tg)}">Product support (Telegram)</a></p>`:''}</div></div>`};
+const authForm=r=>`<div class="card" style="max-width:420px;margin:30px auto"><h2>${r?'Create account':'Login'}</h2><form onsubmit="return A.${r?'reg':'login'}(event)">${r?'<label>Name</label><input name="name" required><label>Phone</label><input name="phone">':''}<label>Email</label><input type="email" name="email" required><label>Password</label><input type="password" name="pass" minlength="6" required><button class="btn" style="width:100%">${r?'Register':'Login'}</button></form></div>`;
+P.login=async()=>authForm(0);P.register=async()=>authForm(1);
+P.tutorial=async()=>`<div class="card"><h2>Tutorial</h2>${ST.tutorial?`<p><a class="btn" target="_blank" rel="noopener" href="${esc(ST.tutorial)}">▶ Watch tutorial</a></p>`:'<p class="mu">Tutorial coming soon.</p>'}</div>`;
+P.codes=async()=>{need();const os=(await list('orders',where('userId','==',U.uid))).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
+ return `<div class="card"><h2 style="margin:0">My Codes</h2><span class="mu">Your purchased license keys and vouchers.</span></div>${os.length?os.map(o=>{const st=o.status||'completed';return `<div class="card"><b>${esc(o.productName)}</b> · ${esc(o.label)} × ${o.qty} · ${fmt(o.price)} <span class="pill ${st}">${st==='pending'?'processing':st}</span><br><span class="mu">${esc(o.ref)} · ${dt(o.created)}</span>${st==='pending'?'<p class="mu">Your order is being processed. Delivery details will appear here soon.</p>':`<pre class="k">${esc((o.codes||[]).join('\n'))}</pre>${o.instr?`<p style="white-space:pre-wrap">${esc(o.instr)}</p>`:''}${o.tg?`<a href="${esc(o.tg)}" target="_blank" rel="noopener">Product support (Telegram)</a>`:''}`}</div>`}).join(''):'<div class="card" style="text-align:center"><div style="font-size:40px">🔒</div><h3>No code found!</h3><p class="mu">Codes you buy will appear here.</p><a class="btn" href="#/home">Order Now</a></div>'}`};
+P.funds=async()=>{need();const [ms,ds]=await Promise.all([list('methods'),list('deposits',where('userId','==',U.uid))]);const act=ms.filter(m=>m.active!==false);if(!act.find(m=>m.name===METHOD))METHOD=act[0]?.name||'';const cm=act.find(m=>m.name===METHOD)||{};
+ return `<div class="card"><h2>Add Money</h2><p class="mu">Select Payment Method</p><div class="row2">${act.map(m=>`<div class="card pay ${m.name===METHOD?'sel':''}" style="text-align:center" onclick="A.pm('${esc(m.name)}')">${m.logo?`<img src="${m.logo}">`:''}<b>${esc(m.name)}</b><div class="mu">Min: ${m.min||0} | Max: ${m.max||0}</div>${m.cur==='INR'?`<div style="color:#38bdf8">1 INR = ${ST.inr||1.1} BDT</div>`:m.cur==='USDT'?`<div style="color:#38bdf8">1 USDT = ${ST.usd||125} BDT</div>`:''}</div>`).join('')}</div>
+ <p class="mu" style="white-space:pre-wrap">${esc(cm.instr||'')}</p>
+ <form onsubmit="return A.dep(event)"><label>Enter the amount (${esc(cm.cur||'BDT')})</label><input id="amt" name="amount" type="number" min="${cm.min||1}" step="0.01" placeholder="Amount" required>${[5,10,50,100,200,500,1000].map(n=>`<span class="chip" onclick="document.getElementById('amt').value=${n}">${n}</span>`).join('')}<br>${cm.trx!==false?'<label>Transaction ID</label><input name="trx" required>':''}<button class="btn red" style="width:100%">Click Here To Add Money</button></form></div>
+ <div class="card tw"><h3>Deposit history</h3><table><tr><th>Ref</th><th>Amount</th><th>Status</th></tr>${ds.map(d=>`<tr><td>${esc(d.ref)}</td><td>${fmt(d.amount)}</td><td><span class="pill ${d.status}">${d.status}</span></td></tr>`).join('')}</table></div>`};
+P.account=async()=>{need();return `<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label style="text-align:center;cursor:pointer;margin:0">${UD.photo?`<img src="${UD.photo}" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin:auto">`:`<div class="av" style="width:70px;height:70px;font-size:30px;background:#0a7bd1;color:#fff;margin:auto">${esc((UD.name||'?')[0].toUpperCase())}</div>`}<small class="mu" style="text-transform:none">📷 Change photo</small><input type="file" accept="image/*" hidden onchange="A.photo(this)"></label><div><h2 style="margin:0">Hi, ${esc(UD.name)}</h2><span class="mu">${esc(UD.email)}</span>${UD.premium?' <span class="pill" style="background:#7c3aed">★ Premium</span>':''}<br><a class="btn sm" style="background:#0a7bd1;margin-top:8px" href="#/funds">+ Add Fund</a> ${ADM?'<a class="btn sm g" href="#/admin">Admin panel</a>':''}</div></div>
+ <div class="stats"><div class="card" style="background:linear-gradient(135deg,#0a7bd1,#075a9a);color:#fff;grid-column:1/-1">BALANCE<b>${fmt(UD.balance)}</b></div><div class="card">Total orders<b>${UD.orders||0}</b></div><div class="card">Total spent<b>${fmt(UD.spent)}</b></div></div>
+ <div class="card"><h3>Personal information</h3><form onsubmit="return A.prof(event)"><label>Email</label><input value="${esc(UD.email)}" disabled><label>Name</label><input name="name" value="${esc(UD.name)}"><label>Phone</label><input name="phone" value="${esc(UD.phone)}"><button class="btn">Update</button></form></div>
+ <div class="card"><h3>Change password</h3><form onsubmit="return A.pass(event)"><label>Current password</label><input type="password" name="cur" required><label>New password</label><input type="password" name="n1" minlength="6" required><label>Confirm new password</label><input type="password" name="n2" required><button class="btn">Submit</button></form></div>`};
+
+// ---------- admin ----------
+const MENU={'':'Overview',products:'Products',categories:'Categories',admins:'Administrators',customers:'Customers',orders:'Orders',deposits:'Deposits',methods:'Payment methods',slider:'Homepage slider',site:'Site content & logo'};
+const NUM={'':'01',products:'02',categories:'10',admins:'11',customers:'08',orders:'03',deposits:'04',methods:'05',slider:'06',site:'07'};
+const an=on=>`<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><button class="btn g" onclick="document.getElementById('dr').classList.toggle('o')">☰</button><div><small style="color:#a78bfa;letter-spacing:.15em;font-weight:700">ADMIN WORKSPACE</small><div style="font-weight:800;font-size:18px">${esc(on===''?'Dashboard':MENU[on]||'Dashboard')}</div></div><button class="btn g" style="margin-left:auto" onclick="A.theme()">◐</button></div><div class="dr" id="dr">${Object.entries(MENU).map(([k,v])=>`<a class="${k===on?'on':''}" href="#/admin/${k}" onclick="document.getElementById('dr').classList.remove('o')"><i>${NUM[k]}</i>${v}</a>`).join('')}<a href="#/home">Visit storefront ↗</a><a onclick="A.out()" style="color:#ef4444">Logout</a></div>`;
+const del=(c,id)=>`<button class="btn r sm" onclick="A.rm('${c}','${id}')">Delete</button>`;
+P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
+ if(sub===''){const [u,p,o,po,d]=await Promise.all([count('users'),count('products'),count('orders'),count('orders',where('status','==','pending')),count('deposits',where('status','==','pending'))]);
+  const ros=(await list('orders',orderBy('created','desc'),limit(8)));
+  return H+`<p style="color:#a78bfa;letter-spacing:.15em;font-weight:700;margin:0">STORE OVERVIEW</p><h1 style="margin:4px 0">Welcome back, ${esc(UD.name)}.</h1><p><a class="btn" style="background:#7c3aed" href="#/admin/product/new">+ Add product</a></p><div class="stats"><div class="card">Total users<b>${u}</b></div><div class="card">Products<b>${p}</b></div><div class="card">Orders<b>${o}</b></div><a class="card" style="color:inherit" href="#/admin/orders">Pending orders<b>${po}</b><span class="mu">Awaiting fulfilment</span></a><div class="card">Pending deposits<b>${d}</b></div></div><div class="card tw"><h3>Recent orders <a style="float:right;font-size:14px" href="#/admin/orders">View all →</a></h3><table><tr><th>Order</th><th>Customer</th><th>Product</th><th>Amount</th></tr>${ros.map(r=>`<tr><td>${esc(r.ref)}<br><span class="mu">${dt(r.created)}</span></td><td>${esc(r.userName)}</td><td>${esc(r.productName)} · ${esc(r.label)}</td><td>${fmt(r.price)}</td></tr>`).join('')}</table></div>`}
+ if(sub==='products'){const ps=await list('products');return H+`<a class="btn" href="#/admin/product/new">+ Add product</a><div class="card tw" style="margin-top:14px"><table><tr><th>Name</th><th>Packages</th><th></th></tr>${ps.map(p=>`<tr><td>${esc(p.name)}${p.active===false?' <span class="mu">(hidden)</span>':''}</td><td>${(p.packages||[]).length}</td><td><a class="btn sm g" href="#/admin/product/${p.id}">Edit</a></td></tr>`).join('')}</table></div>`}
+ if(sub==='product'){const cats=await list('categories',orderBy('sort'));const nw=id==='new';const p=nw?{packages:[],active:true}:(await getDoc(doc(db,'products',id))).data();
+  const rows=[...(p.packages||[]),{},{},{}].map(k=>`<div class="r3 pkr" data-id="${k.id||''}"><input class="pl" placeholder="e.g. 1 Day" value="${esc(k.label||'')}"><input class="pp" type="number" step="0.01" placeholder="Price" value="${k.price??''}"><input class="po" type="number" step="0.01" placeholder="Old price (optional)" value="${k.old||''}"><input class="pv" type="number" step="0.01" placeholder="Premium price (optional)" value="${k.prem||''}"><select class="pt"><option value="auto">Auto key</option><option value="manual" ${k.type==='manual'?'selected':''}>Manual delivery</option></select></div>`).join('');
+  let ks='';if(!nw)for(const k of p.packages||[]){if(k.type==='manual')continue;const n=await count('keys',where('productId','==',id),where('pkg','==',k.id),where('used','==',false));ks+=`<div class="card"><h3>${esc(k.label)} — Auto delivery</h3><p class="mu">Available keys: ${n}. One key (or email|password) per line.</p><textarea id="k_${k.id}" rows="5"></textarea><button class="btn" onclick="A.keys('${id}','${k.id}')">Import & enable auto delivery</button></div>`}
+  return an('products')+`<div class="card"><h2>${nw?'Add':'Edit'} product</h2><form onsubmit="return A.sp(event,'${nw?'':id}')"><label>Name</label><input name="name" value="${esc(p.name||'')}" required>
+  <label>Category</label><select name="catId">${cats.map(c=>`<option value="${c.id}" ${c.id===p.catId?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+  <label>Product image</label>${p.image?`<img src="${p.image}" style="height:90px;display:block;border-radius:8px">`:''}<input type="file" name="image" accept="image/*">
+  <label>Description</label><textarea name="desc" rows="4">${esc(p.desc||'')}</textarea><label>Product Telegram link</label><input name="tg" value="${esc(p.tg||'')}"><p class="mu" style="margin-top:-8px">Shown with completed delivery details.</p>
+  <label>Delivery instructions</label><textarea name="instr" rows="3">${esc(p.instr||'')}</textarea>
+  <p><label><input type="checkbox" name="active" ${p.active!==false?'checked':''}>Visible</label> &nbsp;<label><input type="checkbox" name="maint" ${p.maint?'checked':''}>Under maintenance</label> &nbsp;<label><input type="checkbox" name="hot" ${p.hot?'checked':''}>Hot product</label></p>
+  <h3>Packages <span class="mu" style="font-size:13px">(label, price, old price, premium price, delivery type · clear a label to remove)</span></h3><p class="mu">Premium price খালি রাখলে regular price প্রযোজ্য হবে। Manual delivery হলে অর্ডার Pending থাকবে, Admin Orders থেকে Complete করতে হবে।</p>${rows}<button class="btn">Save product</button></form>${nw?'':`<p>${del('products',id)}</p>`}</div>${ks}`}
+ if(sub==='categories'){const [cs,ps]=await Promise.all([list('categories',orderBy('sort')),list('products')]);const n={};ps.forEach(p=>n[p.catId]=(n[p.catId]||0)+1);return H+`<a class="btn g" style="width:100%" href="#/admin/products">View products</a><div class="card" style="margin-top:14px"><h3>Add new category</h3><form onsubmit="return A.cat(event,'')"><label>Category name</label><input name="name" placeholder="e.g. Mobile Games" required><label>Sort order</label><input type="number" name="sort" value="0"><button class="btn" style="width:100%">+ Add category</button></form></div>${cs.map(c=>`<div class="card"><form onsubmit="return A.cat(event,'${c.id}')"><label>Name</label><input name="name" value="${esc(c.name)}"><p class="mu" style="margin:-6px 0 10px">/${esc(c.name.toLowerCase().replace(/\W+/g,'-'))} · ${n[c.id]||0} products</p><label>Sort order</label><input type="number" name="sort" value="${c.sort||0}"><label><input type="checkbox" name="active" ${c.active!==false?'checked':''}>Active</label> <button class="btn sm">Save</button> ${del('categories',c.id)}</form></div>`).join('')}`}
+ if(sub==='admins'){const as=await list('admins');return H+`<span class="pill" style="background:#312e81;padding:8px 14px">${as.length} active admins</span><div class="card" style="margin-top:12px"><h3>Create admin account</h3><form onsubmit="return A.addAdm(event)"><label>Full name</label><input name="name" required><label>Email address</label><input type="email" name="email" required><label>Password</label><input type="password" name="pass" minlength="6" required><label>Confirm password</label><input type="password" name="pass2" required><button class="btn" style="background:#7c3aed;width:100%">+ Create administrator</button></form></div><div class="card tw"><table><tr><th>Email</th><th></th></tr>${as.map(a=>`<tr><td>${esc(a.email||a.id)}</td><td><button class="btn r sm" onclick="A.rmAdm('${a.id}')">Remove</button></td></tr>`).join('')}</table></div>`}
+ if(sub==='customers'){const q=(sessionStorage.cq||'').toLowerCase();let us=await list('users',limit(300));if(q)us=us.filter(u=>((u.name||'')+(u.email||'')).toLowerCase().includes(q));return H+`<p class="mu">Premium customer নির্বাচন করলে তারা নির্ধারিত premium price-এ কিনতে পারবেন।</p><form class="card" style="display:flex;gap:8px" onsubmit="return A.search(this)"><input name="q" value="${esc(sessionStorage.cq||'')}" placeholder="Search name or email" style="margin:0"><button class="btn">Search</button></form><div class="card tw"><table><tr><th>Customer</th><th>Email</th><th>Balance</th><th>Orders</th><th>Premium</th><th></th></tr>${us.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${fmt(u.balance)}</td><td>${u.orders||0}</td><td><button class="btn sm ${u.premium?'k':'g'}" onclick="A.prem('${u.id}',${!u.premium})">${u.premium?'★ Premium':'Make premium'}</button></td><td><button class="btn sm" onclick="A.adj('${u.id}')">± Balance</button></td></tr>`).join('')}</table></div>`}
+ if(sub==='orders'){const os=await list('orders',orderBy('created','desc'),limit(300));return H+`<div class="card tw"><table><tr><th>Reference</th><th>Customer</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th><th>Delivery</th></tr>${os.map(o=>{const st=o.status||'completed';return `<tr><td>${esc(o.ref)}<br><span class="mu">${dt(o.created)}</span></td><td>${esc(o.userName)}<br><span class="mu">${esc(o.userEmail)}</span></td><td>${esc(o.productName)}<br><span class="mu">${esc(o.label)}${o.manual?' · manual':''}</span></td><td>${o.qty}</td><td>${fmt(o.price)}</td><td><span class="pill ${st}">${st}</span><br>${st==='pending'?`<button class="btn k sm" onclick="A.ord('${o.id}','complete',${o.manual?1:0})">Complete</button>`:`<button class="btn sm g" onclick="A.ord('${o.id}','pending')">Set pending</button>`}</td><td><pre class="k">${esc((o.codes||[]).join('\n'))}</pre></td></tr>`}).join('')}</table></div>`}
+ if(sub==='deposits'){const ds=await list('deposits',orderBy('created','desc'),limit(300));return H+`<div class="card tw"><table><tr><th>Reference</th><th>User</th><th>Method / TrxID</th><th>Amount</th><th>Status</th></tr>${ds.map(d=>`<tr><td>${esc(d.ref)}</td><td>${esc(d.userName)}<br><span class="mu">${esc(d.userEmail)}</span></td><td>${esc(d.method)}<br>${esc(d.trx)}</td><td>${fmt(d.amount)}${d.cur&&d.cur!=='BDT'?`<br><span class="mu">${d.paid} ${d.cur}</span>`:''}</td><td><span class="pill ${d.status}">${d.status}</span>${d.status==='pending'?`<br><button class="btn k sm" onclick="A.dact('${d.id}','approve')">Approve</button> <button class="btn r sm" onclick="A.dact('${d.id}','reject')">Reject</button>`:''}</td></tr>`).join('')}</table></div>`}
+ if(sub==='methods'){const ms=await list('methods');const mf=(m={})=>`<label>Name</label><input name="name" value="${esc(m.name||'')}" required><label>Code</label><input name="code" value="${esc(m.code||'')}" placeholder="bkash"><label>Currency</label><select name="cur">${['BDT','INR','USDT'].map(c=>`<option ${c===(m.cur||'BDT')?'selected':''}>${c}</option>`).join('')}</select><label>Min / Max</label><div class="row2"><input name="min" type="number" value="${m.min??5}"><input name="max" type="number" value="${m.max??100000}"></div><label>Logo</label><input type="file" name="logo" accept="image/*"><label>Payment instructions / number</label><textarea name="instr" rows="4">${esc(m.instr||'')}</textarea><p><label><input type="checkbox" name="active" ${m.active!==false?'checked':''}>Active</label> &nbsp;<label><input type="checkbox" name="trx" ${m.trx!==false?'checked':''}>Require transaction ID</label></p>`;
+  return H+`<div class="card"><h3>Add payment method</h3><form onsubmit="return A.meth(event,'')">${mf()}<button class="btn">Save method</button></form></div>${ms.map(m=>`<div class="card"><form onsubmit="return A.meth(event,'${m.id}')">${m.logo?`<img src="${m.logo}" style="height:40px;background:#fff;border-radius:6px">`:''}${mf(m)}<button class="btn sm">Save</button> ${del('methods',m.id)}</form></div>`).join('')}`}
+ if(sub==='slider'){const ss=await list('slides');return H+`<div class="card"><h3>Add slide</h3><form onsubmit="return A.slide(event)"><label>Title</label><input name="title"><label>Subtitle</label><input name="sub"><label>Image</label><input type="file" name="image" accept="image/*" required><button class="btn">+ Add slide</button></form></div>${ss.map(s=>`<div class="card"><img src="${s.image}" style="max-width:100%;max-height:140px;border-radius:8px"><br>${esc(s.title)} ${del('slides',s.id)}</div>`).join('')}`}
+ if(sub==='site'){const F=[['name','Website name'],['tagline','Tagline'],['footer','Footer text'],['whatsapp','Developer WhatsApp (e.g. 8801797003025)'],['supportTg','Support Telegram link'],['supportWa','Support WhatsApp link'],['waNum','WhatsApp number to display (e.g. +8801813913894)'],['hours','Support hours (e.g. 9AM - 10PM)'],['socFb','Facebook link'],['socMs','Messenger link'],['socYt','YouTube link'],['socMail','Support email'],['community','Stay Connected text'],['tutorial','Tutorial video link'],['about','About text'],['inr','1 INR = ? BDT'],['usd','1 USD = ? BDT']];
+  return H+`<div class="card"><form onsubmit="return A.site(event)">${F.map(([k,l])=>`<label>${l}</label><input name="${k}" value="${esc(ST[k]??'')}">`).join('')}<label>Logo</label>${ST.logo?`<img src="${ST.logo}" style="height:50px;display:block">`:''}<input type="file" name="logo" accept="image/*"><button class="btn">Save</button></form></div>`}
+ return H};
+
+// ---------- actions ----------
+const A=window.A={
+ theme(){document.body.classList.toggle('light');localStorage.theme=document.body.classList.contains('light')?'light':'dark'},
+ cur(v){CUR=localStorage.cur=v;render()},pm(n){METHOD=n;render()},
+ search(f){sessionStorage.cq=f.q.value;render();return false},
+ async out(){await signOut(auth);go('#/home')},
+ async login(e){const d=fd(e);try{await signInWithEmailAndPassword(auth,d.email,d.pass);go('#/home')}catch(x){err(x)}return false},
+ async reg(e){const d=fd(e);BUSY=true;try{const c=await createUserWithEmailAndPassword(auth,d.email,d.pass);await setDoc(doc(db,'users',c.user.uid),{name:d.name,email:d.email.toLowerCase(),phone:d.phone||'',balance:0,spent:0,orders:0,created:serverTimestamp()});U=c.user;await loadUser();BUSY=false;go('#/home');render()}catch(x){BUSY=false;err(x)}return false},
+ async buy(pid,b){b.disabled=true;try{const r=await call('buy',{productId:pid,pkgId:$('#pk').value,qty:+$('#qty').value});await loadUser();toast(r.pending?'Order placed! Delivery pending.':'Purchase successful!');go('#/codes')}catch(x){err(x);b.disabled=false}},
+ async dep(e){const d=fd(e);try{const m=(await list('methods')).find(x=>x.name===METHOD)||{},a=+d.amount;if(a<(m.min||0)||(m.max&&a>m.max))throw Error('Amount must be '+m.min+' - '+m.max);const r=m.cur==='INR'?(+ST.inr||1.1):m.cur==='USDT'?(+ST.usd||125):1;await addDoc(col('deposits'),{ref:'DEP-'+Math.random().toString(36).slice(2,12).toUpperCase(),userId:U.uid,userName:UD.name,userEmail:UD.email,method:METHOD,cur:m.cur||'BDT',paid:a,amount:+(a*r).toFixed(2),trx:(d.trx||'').trim(),status:'pending',created:serverTimestamp()});toast('Submitted. Waiting for admin approval.');render()}catch(x){err(x)}return false},
+ async prof(e){const d=fd(e);try{await updateDoc(doc(db,'users',U.uid),{name:d.name,phone:d.phone});await loadUser();toast('Saved');render()}catch(x){err(x)}return false},
+ async photo(i){const f=i.files[0];if(!f)return;try{await updateDoc(doc(db,'users',U.uid),{photo:await toData(f,200)});await loadUser();render()}catch(x){err(x)}},
+ async pass(e){const d=fd(e);if(d.n1!==d.n2){toast('Passwords do not match');return false}try{await reauthenticateWithCredential(U,EmailAuthProvider.credential(U.email,d.cur));await updatePassword(U,d.n1);toast('Password changed');e.target.reset()}catch(x){err(x)}return false},
+ async rm(c,id){if(!confirm('Delete?'))return;try{if(c==='products'){const ks=await list('keys',where('productId','==',id));for(const k of ks)await deleteDoc(doc(db,'keys',k.id))}await deleteDoc(doc(db,c,id));go('#/admin/'+(c==='products'?'products':({categories:'categories',methods:'methods',slides:'slider'})[c]));render()}catch(x){err(x)}},
+ async sp(e,id){const f=e.target,d=fd(e);try{const pk=[...f.querySelectorAll('.pkr')].map(r=>({id:r.dataset.id||Math.random().toString(36).slice(2,10),label:r.querySelector('.pl').value.trim(),price:+r.querySelector('.pp').value||0,old:+r.querySelector('.po').value||0,prem:+r.querySelector('.pv').value||0,type:r.querySelector('.pt').value})).filter(k=>k.label);
+  const o={name:d.name,catId:d.catId,desc:d.desc,tg:d.tg,instr:d.instr,active:!!f.active.checked,maint:!!f.maint.checked,hot:!!f.hot.checked,packages:pk};
+  const img=f.image.files[0];if(img)o.image=await toData(img);
+  if(id)await updateDoc(doc(db,'products',id),o);else{o.created=serverTimestamp();id=(await addDoc(col('products'),o)).id}
+  toast('Saved');go('#/admin/product/'+id);render()}catch(x){err(x)}return false},
+ async keys(pid,pkg){const lines=$('#k_'+pkg).value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.length)return;try{for(let i=0;i<lines.length;i+=400){const b=writeBatch(db);lines.slice(i,i+400).forEach(c=>b.set(doc(col('keys')),{productId:pid,pkg,code:c,used:false}));await b.commit()}toast(lines.length+' keys imported');render()}catch(x){err(x)}},
+ async cat(e,id){const d=fd(e),o={name:d.name,sort:+d.sort||0,active:id?!!e.target.active.checked:true};try{id?await updateDoc(doc(db,'categories',id),o):await addDoc(col('categories'),o);toast('Saved');render()}catch(x){err(x)}return false},
+ async meth(e,id){const f=e.target,d=fd(e),o={name:d.name,code:d.code,cur:d.cur,min:+d.min||0,max:+d.max||0,instr:d.instr,active:!!f.active.checked,trx:!!f.trx.checked};try{if(f.logo.files[0])o.logo=await toData(f.logo.files[0],300);id?await updateDoc(doc(db,'methods',id),o):await addDoc(col('methods'),o);toast('Saved');render()}catch(x){err(x)}return false},
+ async slide(e){const d=fd(e);try{await addDoc(col('slides'),{title:d.title,sub:d.sub,image:await toData(e.target.image.files[0])});render()}catch(x){err(x)}return false},
+ async site(e){const d=fd(e);delete d.logo;try{const f=e.target.logo;if(f&&f.files[0])d.logo=await toData(f.files[0]);await setDoc(doc(db,'settings','site'),d,{merge:true});ST={...ST,...d};toast('Saved');render()}catch(x){err(x)}return false},
+ async dact(id,action){try{await call('depositAction',{id,action});render()}catch(x){err(x)}},
+ async ord(id,action,manual){let delivery='';if(action==='complete'&&manual){delivery=prompt('Delivery details (key / account / link):');if(!delivery)return}try{await call('orderAction',{id,action,delivery});render()}catch(x){err(x)}},
+ async prem(uid,v){try{await call('setPremium',{uid,premium:v});render()}catch(x){err(x)}},
+ async adj(uid){const a=prompt('Amount to add (use minus to subtract):');if(!a)return;try{await call('adjustBalance',{uid,amount:+a});render()}catch(x){err(x)}},
+ async addAdm(e){const d=fd(e);if(d.pass!==d.pass2){toast('Passwords do not match');return false}try{await call('createAdmin',{name:d.name,email:d.email,password:d.pass});toast('Admin created');render()}catch(x){err(x)}return false},
+ async rmAdm(uid){if(!confirm('Remove admin?'))return;try{await call('removeAdmin',{uid});render()}catch(x){err(x)}}
+};
+
+function demoShim(){
+ let D=JSON.parse(localStorage.pxdemo||'{}');const S=()=>localStorage.pxdemo=JSON.stringify(D);
+ const rid=()=>Math.random().toString(36).slice(2,12),now=()=>({seconds:Date.now()/1000}),cur=()=>localStorage.pxuid;
+ D.auth=D.auth||{};D.admins=D.admins||{};
+ if(!D.products){D.settings={site:{name:'pxweb',tagline:'Instant digital keys. Delivered automatically, 24/7.',footer:'All rights reserved.',whatsapp:'8801797003025',inr:1.1,usd:125}};
+  D.categories={c1:{name:'General',sort:1,active:true}};
+  D.products={p1:{name:'Demo Product',catId:'c1',desc:'Sample product. Edit or delete it in Admin.',active:true,maint:false,hot:true,packages:[{id:'a1',label:'1 Day',price:50,prem:40,type:'auto'},{id:'a2',label:'7 Days (manual)',price:200,type:'manual'}]}};
+  D.keys={};['DEMO-KEY-1','DEMO-KEY-2','DEMO-KEY-3'].forEach(c=>D.keys[rid()]={productId:'p1',pkg:'a1',code:c,used:false});
+  D.methods={m1:{name:'bKash',cur:'BDT',min:5,max:100000,trx:true,instr:'Send money to 01XXXXXXXXX, then submit the Transaction ID.',active:true}};S()}
+ const C=n=>D[n]=D[n]||{};
+ const collection=(a,n)=>({_c:n});
+ const doc=(a,c,i)=>a&&a._c&&c===undefined?{_c:a._c,_i:rid()}:{_c:c,_i:i};
+ const snap=(c,i)=>{const v=C(c)[i];return{id:i,exists:()=>v!==undefined,data:()=>v===undefined?undefined:JSON.parse(JSON.stringify(v))}};
+ const getDoc=async r=>snap(r._c,r._i);
+ const setDoc=async(r,d,o)=>{const c=C(r._c);c[r._i]=o&&o.merge?{...(c[r._i]||{}),...JSON.parse(JSON.stringify(d))}:JSON.parse(JSON.stringify(d));S()};
+ const addDoc=async(r,d)=>{const i=rid();await setDoc({_c:r._c,_i:i},d);return{id:i}};
+ const updateDoc=async(r,d)=>{Object.assign(C(r._c)[r._i],d);S()};
+ const deleteDoc=async r=>{delete C(r._c)[r._i];S()};
+ const query=(r,...x)=>({_c:r._c,x});
+ const where=(f,o,v)=>({t:'w',f,v}),orderBy=(f,d='asc')=>({t:'o',f,d}),limit=n=>({t:'l',n});
+ const g=(s,f)=>{const v=s.data()[f];return v&&v.seconds!==undefined?v.seconds:v};
+ const run=q=>{let a=Object.keys(C(q._c)).map(i=>snap(q._c,i));const x=q.x||[];
+  for(const c of x)if(c.t==='w')a=a.filter(s=>g(s,c.f)===c.v);
+  for(const c of x)if(c.t==='o')a.sort((p,r)=>{const u=g(p,c.f),v=g(r,c.f);return(u>v?1:u<v?-1:0)*(c.d==='desc'?-1:1)});
+  for(const c of x)if(c.t==='l')a=a.slice(0,c.n);return a};
+ const getDocs=async q=>{const a=run(q);return{docs:a,size:a.length}};
+ const getCountFromServer=async q=>({data:()=>({count:run(q).length})});
+ const writeBatch=()=>{const o=[];return{set:(r,d)=>o.push([r,d]),commit:async()=>{for(const[r,d]of o)await setDoc(r,d)}}};
+ let L=[];const U0=()=>{const u=cur();return u&&D.auth[u]?{uid:u,email:D.auth[u].email}:null};const ping=()=>L.forEach(f=>f(U0()));
+ const onAuthStateChanged=(a,f)=>{L.push(f);setTimeout(()=>f(U0()),0)};
+ const signInWithEmailAndPassword=async(a,e,p)=>{e=e.toLowerCase();const u=Object.keys(D.auth).find(k=>D.auth[k].email===e&&D.auth[k].pass===p);if(!u)throw Error('Wrong email or password');localStorage.pxuid=u;ping();return{user:U0()}};
+ const createUserWithEmailAndPassword=async(a,e,p)=>{e=e.toLowerCase();if(Object.values(D.auth).some(x=>x.email===e))throw Error('Email already in use');const u=rid();D.auth[u]={email:e,pass:p};if(!Object.keys(D.admins).length)D.admins[u]={email:e};S();localStorage.pxuid=u;ping();return{user:U0()}};
+ const signOut=async()=>{delete localStorage.pxuid;ping()};
+ const updatePassword=async(u,n)=>{D.auth[u.uid].pass=n;S()};
+ const reauthenticateWithCredential=async(u,c)=>{if(D.auth[u.uid].pass!==c.pass)throw Error('Wrong current password')};
+ const EmailAuthProvider={credential:(email,pass)=>({email,pass})};
+ const FN={
+  buy(d){const uid=cur(),u=C('users')[uid],p=C('products')[d.productId];if(!u||!p)throw Error('Please login');if(p.maint)throw Error('Product unavailable');
+   const pk=(p.packages||[]).find(x=>x.id===d.pkgId);if(!pk)throw Error('Package not found');const q=Math.max(1,Math.min(20,+d.qty||1)),man=pk.type==='manual',tot=(u.premium&&+pk.prem>0?+pk.prem:+pk.price)*q;
+   const ks=man?[]:Object.values(C('keys')).filter(k=>k.productId===d.productId&&k.pkg===d.pkgId&&!k.used).slice(0,q);
+   if(!man&&ks.length<q)throw Error('Out of stock');if(u.balance<tot)throw Error('Insufficient balance. Please add funds.');
+   const id=rid();ks.forEach(k=>{k.used=true;k.orderId=id});
+   C('orders')[id]={ref:'ORD-'+rid().toUpperCase(),userId:uid,userName:u.name,userEmail:u.email,productId:d.productId,productName:p.name,label:pk.label,price:tot,qty:q,codes:ks.map(k=>k.code),status:man?'pending':'completed',manual:man,instr:p.instr||'',tg:p.tg||'',created:now()};
+   u.balance-=tot;u.spent+=tot;u.orders++;{const mo=new Date().toISOString().slice(0,7),o=C('leaders')[uid]||{},same=o.month===mo;C('leaders')[uid]={name:u.name,photo:u.photo||'',spent:u.spent,month:mo,monthSpent:(same?o.monthSpent:0)+tot,monthOrders:(same?o.monthOrders||0:0)+1}}S();return{pending:man}},
+  orderAction(d){const o=C('orders')[d.id];if(!o)throw Error('Order not found');if(d.action==='complete'){o.status='completed';if(d.delivery)o.codes=[d.delivery]}else o.status='pending';S();return{}},
+  setPremium(d){C('users')[d.uid].premium=!!d.premium;S();return{}},
+  depositAction(d){const x=C('deposits')[d.id];if(!x||x.status!=='pending')throw Error('Already handled');if(d.action==='approve'){C('users')[x.userId].balance+=x.amount;x.status='approved'}else x.status='rejected';S();return{}},
+  adjustBalance(d){C('users')[d.uid].balance+=+d.amount||0;S();return{}},
+  createAdmin(d){const e=String(d.email).trim().toLowerCase();if(Object.values(D.auth).some(x=>x.email===e))throw Error('Email already in use');const u=rid();D.auth[u]={email:e,pass:d.password};C('users')[u]={name:d.name,email:e,phone:'',balance:0,spent:0,orders:0};D.admins[u]={email:e};S();return{}},
+  removeAdmin(d){if(d.uid===cur())throw Error('Cannot remove yourself');delete D.admins[d.uid];S();return{}}};
+ const httpsCallable=(f,n)=>async d=>({data:FN[n](d||{})});
+ return{initializeApp:()=>({}),getAuth:()=>({}),getFirestore:()=>({}),getFunctions:()=>({}),onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp:now,writeBatch,getCountFromServer,httpsCallable};
+}
+</script>
+<!--
+=============== BACKEND FILES (শুধু LIVE mode এর জন্য, প্রতিটা আলাদা ফাইলে কপি করো) ===============
+
+##### FILE: functions/index.js #####
+const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const admin = require('firebase-admin');
+admin.initializeApp();
+const db = admin.firestore();
+const FV = admin.firestore.FieldValue;
+const isAdmin = async (uid) => !!uid && (await db.doc('admins/' + uid).get()).exists;
+const needAdmin = async (req) => { if (!(await isAdmin(req.auth && req.auth.uid))) throw new HttpsError('permission-denied', 'Admins only'); };
+const rid = (p) => p + '-' + Math.random().toString(36).slice(2, 12).toUpperCase();
+
+// Buy: premium price + auto key delivery OR manual (pending) order
+exports.buy = onCall(async (req) => {
+  const uid = req.auth && req.auth.uid;
+  if (!uid) throw new HttpsError('unauthenticated', 'Please login');
+  const data = req.data || {};
+  const { productId, pkgId } = data;
+  const qty = Math.max(1, Math.min(20, parseInt(data.qty) || 1));
+  return db.runTransaction(async (t) => {
+    const uref = db.doc('users/' + uid), pref = db.doc('products/' + productId), lref = db.doc('leaders/' + uid);
+    const [us, ps, ls] = await Promise.all([t.get(uref), t.get(pref), t.get(lref)]);
+    if (!us.exists || !ps.exists) throw new HttpsError('not-found', 'Not found');
+    const p = ps.data(), u = us.data();
+    if (p.maint || p.active === false) throw new HttpsError('failed-precondition', 'Product unavailable');
+    const pk = (p.packages || []).find((x) => x.id === pkgId);
+    if (!pk) throw new HttpsError('not-found', 'Package not found');
+    const unit = u.premium && Number(pk.prem) > 0 ? Number(pk.prem) : Number(pk.price);
+    const total = unit * qty, manual = pk.type === 'manual';
+    let docs = [];
+    if (!manual) {
+      const ks = await t.get(db.collection('keys').where('productId', '==', productId).where('pkg', '==', pkgId).where('used', '==', false).limit(qty));
+      if (ks.size < qty) throw new HttpsError('failed-precondition', 'Out of stock');
+      docs = ks.docs;
+    }
+    if (u.balance < total) throw new HttpsError('failed-precondition', 'Insufficient balance. Please add funds.');
+    const codes = docs.map((d) => d.data().code);
+    const oref = db.collection('orders').doc();
+    docs.forEach((d) => t.update(d.ref, { used: true, orderId: oref.id, userId: uid }));
+    t.set(oref, { ref: rid('ORD'), userId: uid, userName: u.name, userEmail: u.email, productId, productName: p.name, label: pk.label, price: total, qty, codes, status: manual ? 'pending' : 'completed', manual, instr: p.instr || '', tg: p.tg || '', created: FV.serverTimestamp() });
+    t.update(uref, { balance: FV.increment(-total), spent: FV.increment(total), orders: FV.increment(1) });
+    const mo = new Date().toISOString().slice(0, 7), lo = ls.exists ? ls.data() : {}, same = lo.month === mo;
+    t.set(lref, { name: u.name, photo: u.photo || '', spent: (u.spent || 0) + total, month: mo, monthSpent: (same ? lo.monthSpent : 0) + total, monthOrders: (same ? (lo.monthOrders || 0) : 0) + 1 });
+    return { codes, pending: manual };
+  });
+});
+
+// Admin: complete an order (with delivery details) or set it back to pending
+exports.orderAction = onCall(async (req) => {
+  await needAdmin(req);
+  const { id, action, delivery } = req.data || {};
+  const ref = db.doc('orders/' + id), s = await ref.get();
+  if (!s.exists) throw new HttpsError('not-found', 'Order not found');
+  if (action === 'complete') {
+    const u = { status: 'completed', completed: FV.serverTimestamp() };
+    if (delivery) u.codes = [String(delivery)];
+    await ref.update(u);
+  } else if (action === 'pending') await ref.update({ status: 'pending' });
+  else throw new HttpsError('invalid-argument', 'Bad action');
+  return { ok: true };
+});
+
+exports.setPremium = onCall(async (req) => {
+  await needAdmin(req);
+  await db.doc('users/' + req.data.uid).update({ premium: !!req.data.premium });
+  return { ok: true };
+});
+
+exports.depositAction = onCall(async (req) => {
+  await needAdmin(req);
+  const { id, action } = req.data;
+  await db.runTransaction(async (t) => {
+    const dref = db.doc('deposits/' + id), d = await t.get(dref);
+    if (!d.exists || d.data().status !== 'pending') throw new HttpsError('failed-precondition', 'Already handled');
+    if (action === 'approve') {
+      const trx = d.data().trx;
+      if (trx) {
+        const dup = await t.get(db.collection('deposits').where('trx', '==', trx).where('status', '==', 'approved').limit(1));
+        if (!dup.empty) throw new HttpsError('failed-precondition', 'This Transaction ID was already approved');
+      }
+      t.update(db.doc('users/' + d.data().userId), { balance: FV.increment(d.data().amount) });
+      t.update(dref, { status: 'approved' });
+    } else t.update(dref, { status: 'rejected' });
+  });
+  return { ok: true };
+});
+
+exports.adjustBalance = onCall(async (req) => {
+  await needAdmin(req);
+  await db.doc('users/' + req.data.uid).update({ balance: FV.increment(Number(req.data.amount) || 0) });
+  return { ok: true };
+});
+
+exports.createAdmin = onCall(async (req) => {
+  await needAdmin(req);
+  const { name, email, password } = req.data || {};
+  if (!name || !email || !password || String(password).length < 6) throw new HttpsError('invalid-argument', 'Name, email and password (min 6 chars) required');
+  let u;
+  try { u = await admin.auth().createUser({ email: String(email).trim().toLowerCase(), password: String(password), displayName: name }); }
+  catch (e) { throw new HttpsError('already-exists', e.message); }
+  await db.doc('users/' + u.uid).set({ name, email: u.email, phone: '', balance: 0, spent: 0, orders: 0, created: FV.serverTimestamp() });
+  await db.doc('admins/' + u.uid).set({ email: u.email, name, created: FV.serverTimestamp() });
+  return { ok: true };
+});
+
+exports.removeAdmin = onCall(async (req) => {
+  await needAdmin(req);
+  if (req.data.uid === req.auth.uid) throw new HttpsError('failed-precondition', 'Cannot remove yourself');
+  await db.doc('admins/' + req.data.uid).delete();
+  return { ok: true };
+});
+
+##### FILE: firestore.rules (প্রজেক্টের মূল ফোল্ডারে) #####
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function isAdmin() { return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    match /settings/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /categories/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /products/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /slides/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /methods/{d} { allow read: if true; allow write: if isAdmin(); }
+    match /leaders/{d} { allow read: if true; allow write: if false; }
+    match /users/{u} {
+      allow read: if request.auth != null && (request.auth.uid == u || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == u
+        && request.resource.data.keys().hasOnly(['name','email','phone','balance','spent','orders','created'])
+        && request.resource.data.balance == 0 && request.resource.data.spent == 0 && request.resource.data.orders == 0;
+      allow update: if request.auth != null && request.auth.uid == u
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','photo']);
+    }
+    match /keys/{d} { allow read, write: if isAdmin(); }
+    match /orders/{d} { allow read: if request.auth != null && (isAdmin() || resource.data.userId == request.auth.uid); allow write: if false; }
+    match /deposits/{d} {
+      allow read: if request.auth != null && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending' && request.resource.data.amount is number && request.resource.data.amount > 0;
+      allow update, delete: if false;
+    }
+    match /admins/{d} { allow read: if request.auth != null && (request.auth.uid == d || isAdmin()); allow write: if false; }
+  }
+}
+
+##### FILE: functions/package.json #####
+{
+  "name": "functions", "main": "index.js", "engines": { "node": "20" },
+  "dependencies": { "firebase-admin": "^12.0.0", "firebase-functions": "^5.0.0" }
+}
+
+##### FILE: firebase.json (প্রজেক্টের মূল ফোল্ডারে) #####
+{
+  "hosting": { "public": "public", "ignore": ["firebase.json", "**/.*"] },
+  "firestore": { "rules": "firestore.rules" },
+  "functions": { "source": "functions" }
+}
+
+##### FILE: .github/workflows/deploy.yml #####
+name: Deploy to Firebase Hosting
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: YOUR_PROJECT_ID
+
+-->
+</body></html>
