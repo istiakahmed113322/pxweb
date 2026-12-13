@@ -76,6 +76,7 @@ const err=e=>toast((e.message||String(e)).replace(/^.*?: /,''));
 async function loadUser(){if(U){const s=await getDoc(doc(db,'users',U.uid));UD=s.exists()?s.data():null;ADM=(await getDoc(doc(db,'admins',U.uid))).exists()}else{UD=null;ADM=false}}
 onAuthStateChanged(auth,async u=>{U=u;if(BUSY)return;try{await loadUser();const s=await getDoc(doc(db,'settings','site'));ST=s.exists()?s.data():{}}catch(e){}render()});
 window.addEventListener('hashchange',render);
+ document.head.insertAdjacentHTML('beforeend','<style>.bn a b{display:none}</style>');
 
 // ---------- snow effect ----------
 (()=>{const c=$('#snow'),x=c.getContext('2d');let W,H,f=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
