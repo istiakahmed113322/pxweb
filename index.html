@@ -8,6 +8,8 @@ body.light{--bg:#f3f4fb;--card:#fff;--bd:#dfe2f2;--tx:#161a33;--mu:#646b92;--in:
 a{color:#818cf8;text-decoration:none;cursor:pointer}.w{max-width:1100px;margin:auto;padding:16px}
 nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
 nav .b{font-weight:800;font-size:20px;color:var(--tx);display:flex;align-items:center;gap:8px}nav .b img{height:34px}nav .s{flex:1}
+nav.top{flex-wrap:nowrap;padding:12px 16px}
+.hb{width:46px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:22px;color:var(--tx);flex:none}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.pc h3{font-size:14px}.pc .i{padding:8px}.btn{padding:8px 10px}}.pimg{max-width:320px;width:100%}
 .pc{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
@@ -29,7 +31,7 @@ pre.k{background:var(--in);border:1px dashed var(--ac);padding:10px;border-radiu
 .lb .n{width:32px;height:32px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.lb .x{flex:1}.pay{border:2px solid var(--bd);cursor:pointer}.pay.sel{border-color:#38bdf8}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;z-index:99;max-width:90%;text-align:center}
 .mini{padding:4px;border-radius:8px;width:auto;margin:0}
-/* ===== floating glass bottom nav (আরও স্বচ্ছ) ===== */
+/* ===== floating glass bottom nav ===== */
 body{padding-bottom:110px}
 .bn{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:520px;display:flex;padding:8px 6px;z-index:40;border-radius:30px;
  background:color-mix(in srgb,var(--card) 12%,transparent);
@@ -76,8 +78,9 @@ body{padding-bottom:110px}
 .ud .ub{margin:16px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff}.ud .ub small{opacity:.9;display:block}.ud .ub b{font-size:34px;display:block;margin:4px 0}
 .ud .um{padding:0 16px;flex:1}.ud .um a{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:14px;color:var(--mu);font-weight:700;font-size:17px;margin-bottom:6px}.ud .um a.on{background:#7c3aed;color:#fff;box-shadow:0 6px 18px #7c3aed55}.ud .um a i{font-style:normal;width:20px;text-align:center}
 .ud .uf{border-top:1px solid var(--bd);padding:16px}.ud .uf a{display:block;text-align:center;padding:15px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;margin-bottom:10px}.ud .uf a.ad{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0}.ud .uf a.lo{color:#ef4444}
+.ud .uf .cr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ud .uf .cr label{margin:0;flex:none}.ud .uf .cr select{margin:0}
 .adm nav,.adm .bn,.adm .fab,.adm footer,.adm #snow,.adm .ud,.adm .udo{display:none!important}.adm{padding-bottom:0}
-/* ===== NEW: login / register panel ===== */
+/* ===== login / register panel ===== */
 .auth{max-width:430px;margin:22px auto;border-radius:28px;padding:1.5px;background:linear-gradient(135deg,#6366f1,#c026d3 55%,#38bdf8);box-shadow:0 20px 60px #6366f133}
 .auth .in2{background:var(--card);border-radius:27px;padding:30px 22px 24px;position:relative;overflow:hidden}
 .auth .in2:before{content:'';position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,#8b5cf655,transparent 70%);pointer-events:none}
@@ -92,11 +95,20 @@ body{padding-bottom:110px}
 .auth .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mu);font-size:17px;cursor:pointer}
 .auth .go{width:100%;padding:15px;border-radius:14px;font-size:16px;margin-top:6px;box-shadow:0 10px 26px #6366f144}
 .auth .sw{text-align:center;margin-top:18px;color:var(--mu);font-size:14px}.auth .sw a{font-weight:700}
-/* ===== NEW: admin customers ===== */
+/* ===== admin customers ===== */
 .dt th{width:42%;text-transform:none;font-size:15px;color:var(--tx);background:var(--in);font-weight:600;border-right:1px solid var(--bd)}
 .dt td{word-break:break-all}
 .dt{border:1px solid var(--bd);border-radius:10px}
 .cuh small{display:block;color:var(--mu);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+/* ===== NEW: user panel (account) ===== */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:12px 22px;border-radius:99px;background:var(--card);border:1px solid var(--bd);color:var(--mu);font-weight:700}
+.tabs a.on{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border-color:transparent;box-shadow:0 6px 18px #7c3aed55}
+.ust{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 22px 22px 26px;margin-bottom:14px}
+.ust:before{content:'';position:absolute;left:0;top:22px;width:5px;height:34px;border-radius:0 4px 4px 0;background:#8b5cf6}
+.ust small{display:block;color:var(--mu);letter-spacing:.12em;font-weight:700;font-size:13px;text-transform:uppercase}
+.ust b{display:block;font-size:34px;margin-top:14px;font-weight:800}
+.addf{display:block;padding:16px;font-size:18px;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#6d28d9);box-shadow:0 10px 24px #7c3aed44;margin-bottom:20px;color:#fff}
 </style></head><body>
 <canvas id="snow"></canvas><div id="app"></div>
 <script type="module">
@@ -104,6 +116,7 @@ body{padding-bottom:110px}
 const firebaseConfig={apiKey:"AIzaSyAJKTFgHtsD-ugTcw2YmHAU_mhmgHSaAWI",authDomain:"pxweb-e4453.firebaseapp.com",projectId:"pxweb-e4453",storageBucket:"pxweb-e4453.firebasestorage.app",messagingSenderId:"716051294305",appId:"1:716051294305:web:6d95d7b993fd4fea616220"};
 /* ========================================================================== */
 const DEV_WA='8801797003025'; // ডেভেলপার নাম্বার (fixed, admin panel থেকে পরিবর্তন করা যাবে না)
+const SNOW=true; // তুষার বন্ধ করতে false করুন
 const LIVE=!!firebaseConfig.apiKey,V='https://www.gstatic.com/firebasejs/10.12.2/';
 const FB=LIVE?Object.assign({},await import(V+'firebase-app.js'),await import(V+'firebase-auth.js'),await import(V+'firebase-firestore.js'),await import(V+'firebase-functions.js')):demoShim();
 const {initializeApp,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp,writeBatch,getCountFromServer,getFunctions,httpsCallable}=FB;
@@ -139,21 +152,20 @@ window.addEventListener('hashchange',render);
  {const I={home:'<path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/>',funds:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',codes:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',account:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',admin:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',tutorial:'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',register:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>'};document.head.insertAdjacentHTML('beforeend','<style>.bn a b{font-size:0;height:24px}.bn a b:before{content:"";display:block;width:22px;height:22px;margin:0 auto 2px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}'+Object.entries(I).map(([k,p])=>'.bn a[href="#/'+k+'"] b{--m:url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>')+'")}').join('')+'</style>')}
  document.head.insertAdjacentHTML('beforeend','<style>.bn a b{display:block!important}</style>');
 
-// ---------- snow effect ----------
-(()=>{const c=$('#snow'),x=c.getContext('2d');let W,H,f=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+// ---------- snow effect (SNOW=false হলে বন্ধ) ----------
+(()=>{if(!SNOW){$('#snow').style.display='none';return}const c=$('#snow'),x=c.getContext('2d');let W,H,f=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
 for(let i=0;i<90;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2});
 (function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.75)';x.beginPath();for(const p of f){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,7)}x.fill();requestAnimationFrame(t)})()})();
 
 // ---------- layout ----------
-const nav=()=>`${LIVE?'':'<div style="background:#b45309;color:#fff;text-align:center;padding:6px;font-size:13px;position:relative;z-index:30">Preview mode: data is saved only in this browser. Paste your Firebase config to go live. First registered account = admin.</div>'}<nav><a class="b" href="#/home">${ST.logo?`<img src="${ST.logo}">`:''}${esc(ST.name||'pxweb')}</a><span class="s"></span>
-<a class="btn sm g" onclick="A.theme()">🌙</a><select class="mini" onchange="A.cur(this.value)">${['BDT','INR','USD'].map(c=>`<option ${c===CUR?'selected':''}>${c}</option>`).join('')}</select>
-${UD?`<a class="wal" href="#/funds">${fmt(UD.balance)}</a><a class="av" href="#/account" style="overflow:hidden">${UD.photo?`<img src="${UD.photo}" style="width:100%;height:100%;object-fit:cover">`:esc((UD.name||'?')[0].toUpperCase())}</a>`:`<a class="btn sm g" style="border-color:#6366f1" href="#/login">LOGIN</a><a class="btn sm red" href="#/register">REGISTER</a>`}<a class="btn sm g" onclick="A.menu(1)" style="font-size:20px;padding:4px 12px;line-height:1.4">☰</a></nav>`;
+/* NEW: পরিষ্কার হেডার — বামে লোগো/নাম, ডানে কোনায় ৩ লাইন। বাকি সব (থিম, কারেন্সি, ওয়ালেট, লগইন) ৩-লাইন মেনুতে */
+const nav=()=>`${LIVE?'':'<div style="background:#b45309;color:#fff;text-align:center;padding:6px;font-size:13px;position:relative;z-index:30">Preview mode: data is saved only in this browser. Paste your Firebase config to go live. First registered account = admin.</div>'}<nav class="top"><a class="b" href="#/home">${ST.logo?`<img src="${ST.logo}">`:''}${esc(ST.name||'pxweb')}</a><span class="s"></span><a class="hb" onclick="A.menu(1)">☰</a></nav>`;
 const drawer=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];
- const L=UD?[['home','⌂','Home'],['funds','৳','Wallet & deposits'],['codes','🔑','Purchased codes'],['account','👤','Account']]:[['home','⌂','Home'],['tutorial','▶','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
+ const L=UD?[['home','⌂','Home'],['products','◇','Products'],['account','▦','Dashboard'],['orders','▤','My orders'],['codes','🔑','Purchased codes'],['funds','৳','Wallet & deposits']]:[['home','⌂','Home'],['products','◇','Products'],['tutorial','▶','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
  return `<div class="udo" id="udo" onclick="A.menu(0)"></div><aside class="ud" id="ud"><div class="uh"><div><small>NAVIGATION</small><b>${esc(ST.name||'pxweb')}</b></div><button class="ux" onclick="A.menu(0)">✕</button></div>
  ${UD?`<div class="ub"><small>${esc(UD.name||'')}</small><b>${fmt(UD.balance)}</b><small>Available wallet balance</small></div>`:''}
  <div class="um">${L.map(([k,i,t])=>`<a class="${k===cp?'on':''}" href="#/${k}" onclick="A.menu(0)"><i>${i}</i>${t}</a>`).join('')}</div>
- <div class="uf">${ADM?'<a class="ad" href="#/admin" onclick="A.menu(0)">🛠 Admin Overview</a>':''}<a onclick="A.theme()">◐ Change theme</a>${UD?'<a class="lo" onclick="A.menu(0);A.out()">Logout</a>':''}</div></aside>`};
+ <div class="uf">${ADM?'<a class="ad" href="#/admin" onclick="A.menu(0)">🛠 Admin Overview</a>':''}<div class="cr"><label>Currency</label><select onchange="A.cur(this.value)">${['BDT','INR','USD'].map(c=>`<option ${c===CUR?'selected':''}>${c}</option>`).join('')}</select></div><a onclick="A.theme()">◐ Change theme</a>${UD?'<a class="lo" onclick="A.menu(0);A.out()">Logout</a>':''}</div></aside>`};
 const bnav=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];const L=UD?[['home','🏠','Home'],['funds','👛','Add Funds'],['codes','🔑','Codes'],['account','👤','Account']]:[['home','🏠','Home'],['tutorial','▶️','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
  return drawer()+`<div class="bn">${L.map(([k,i,t])=>`<a class="${k===cp?'on':''}" href="#/${k}"><b>${i}</b>${t}</a>`).join('')}</div><a class="fab" target="_blank" rel="noopener" href="${esc(ST.supportTg||ST.supportWa||'#/home')}">🎧</a>`};
 const foot=()=>`<footer>© ${new Date().getFullYear()} ${esc(ST.name||'pxweb')}. ${esc(ST.footer||'')}<br>Developed by <a target="_blank" rel="noopener" href="https://wa.me/${DEV_WA}">Istiak Ahmed</a></footer>`;
@@ -165,13 +177,13 @@ const needAdm=()=>{if(!ADM)throw new Error('Admins only.')};
 
 // ---------- pages ----------
 const P={};
+P.products=(...a)=>P.home(...a);
 const soc=()=>[['socFb','f'],['socMs','💬'],['socYt','▶'],['socMail','✉']].filter(([k])=>ST[k]).map(([k,i])=>`<a class="soc" target="_blank" rel="noopener" href="${esc(k==='socMail'&&!/^mailto:/.test(ST[k])?'mailto:'+ST[k]:ST[k])}">${i}</a>`).join('');
 P.home=async()=>{const [sl,cats,prods,lead]=await Promise.all([list('slides'),list('categories',orderBy('sort')),list('products'),list('leaders',orderBy('spent','desc'),limit(10))]);
  let h=sl.length?`<div class="slider">${sl.map(s=>`<div><img src="${s.image}"><div class="t"><b>${esc(s.title)}</b><br>${esc(s.sub)}</div></div>`).join('')}</div>`:'';
  h+=`<h1>${esc(ST.name||'pxweb')}</h1><p class="mu">${esc(ST.tagline||'')}</p>`;
  for(const c of cats.filter(c=>c.active!==false)){const ps=prods.filter(p=>p.catId===c.id&&p.active!==false);if(!ps.length)continue;
   h+=`<div class="sec"><h2 style="margin:0">${esc(c.name)}</h2><span>${ps.length} items</span></div><div class="grid">${ps.map(p=>{const k0=(p.packages||[]).slice().sort((a,b)=>pr(a)-pr(b))[0]||{},pp=pr(k0),off=k0.old>pp?Math.round((1-pp/k0.old)*100):0;
-  /* FIXED: পুরো কার্ডে ক্লিক করলেই প্রোডাক্ট পেজে যাবে */
   return `<div class="pc" onclick="location.hash='#/product/${p.id}'">${p.image?`<img src="${p.image}">`:'<div class="ph"></div>'}${p.maint?'<div class="mt"><div style="font-size:30px">🔧</div>UNDER MAINTENANCE<br><small style="font-weight:400">Back soon</small></div>':''}<span class="st ${p.maint?'m':''}">● ${p.maint?'MAINTENANCE':'ONLINE'}</span>${off?`<span class="off">-${off}%</span>`:(p.hot?'<span class="off">HOT</span>':'')}<div class="i"><h3>${esc(p.name)}</h3><div class="price">PRICE - ${k0.price!=null?fmt(pp):'-'}${off?`<s>${fmt(k0.old)}</s>`:''} +</div><a class="btn" href="#/product/${p.id}">Order Now →</a></div></div>`}).join('')}</div>`}
  if(lead.length){const mo=new Date().toISOString().slice(0,7),ml=lead.filter(l=>l.month===mo).sort((a,b)=>b.monthSpent-a.monthSpent).slice(0,3),mx=lead[0].spent||1;
   h+=`<div class="sec"><h2 style="margin:0">Top Customers</h2></div><p class="mu" style="margin-top:-6px">Our highest-spending VIP members</p>`;
@@ -190,7 +202,7 @@ P.product=async(id)=>{const s=await getDoc(doc(db,'products',id));if(!s.exists()
  <div class="qrow"><div><label style="display:block">Quantity</label><span class="mu" style="font-size:13px">Max 20 per order</span></div><div class="qs"><button type="button" onclick="A.q(-1)">−</button><input id="qty" type="number" min="1" max="20" value="1"><button type="button" onclick="A.q(1)">+</button></div></div>
  ${UD?`<button class="btn" style="width:100%;padding:14px" onclick="A.buy('${id}',this)">Buy now</button>`:'<a class="btn" style="display:block;padding:14px" href="#/login">Login to buy</a>'}`}
  ${p.tg?`<p><a target="_blank" rel="noopener" href="${esc(p.tg)}">Product support (Telegram)</a></p>`:''}</div></div>`};
-/* ===== NEW: login / register panel ===== */
+/* ===== login / register panel ===== */
 const authForm=r=>`<div class="auth"><div class="in2"><div class="lg"><div class="ico">${ST.logo?`<img src="${ST.logo}">`:(r?'✨':'🔐')}</div><h2>${r?'Create account':'Welcome back'}</h2><div class="mu">${r?'Join '+esc(ST.name||'us')+' and start shopping instantly':'Login to continue to '+esc(ST.name||'your account')}</div></div>
 <form onsubmit="return A.${r?'reg':'login'}(event)">
 ${r?'<div class="f"><i>👤</i><input name="name" placeholder="Full name" autocomplete="name" required></div><div class="f"><i>📱</i><input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel"></div>':''}
@@ -201,16 +213,29 @@ ${r?'<div class="f"><i>🎁</i><input name="ref" placeholder="Referral code (opt
 <div class="sw">${r?'Already have an account? <a href="#/login">Login</a>':'New here? <a href="#/register">Create an account</a>'}</div></div></div>`;
 P.login=async()=>authForm(0);P.register=async()=>authForm(1);
 P.tutorial=async()=>`<div class="card"><h2>Tutorial</h2>${ST.tutorial?`<p><a class="btn" target="_blank" rel="noopener" href="${esc(ST.tutorial)}">▶ Watch tutorial</a></p>`:'<p class="mu">Tutorial coming soon.</p>'}</div>`;
+/* NEW: user panel tabs */
+const tabs=a=>`<div class="tabs">${[['account','Overview'],['orders','My orders'],['codes','Purchased codes'],['funds','Wallet']].map(([k,t])=>`<a class="${k===a?'on':''}" href="#/${k}">${t}</a>`).join('')}</div>`;
+P.orders=async()=>{need();const os=(await list('orders',where('userId','==',U.uid))).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
+ return tabs('orders')+`<div class="card"><h2 style="margin:0">My orders</h2></div>${os.length?`<div class="card tw"><table><tr><th>Ref</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th></tr>${os.map(o=>{const st=o.status||'completed';return `<tr><td>${esc(o.ref)}<br><span class="mu">${dt(o.created)}</span></td><td>${esc(o.productName)}<br><span class="mu">${esc(o.label)}</span></td><td>${o.qty}</td><td>${fmt(o.price)}</td><td><span class="pill ${st}">${st==='pending'?'processing':st}</span></td></tr>`}).join('')}</table></div>`:'<div class="card" style="text-align:center"><div style="font-size:40px">🛒</div><h3>No orders yet</h3><a class="btn" href="#/home">Order Now</a></div>'}`};
 P.codes=async()=>{need();const os=(await list('orders',where('userId','==',U.uid))).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
- return `<div class="card"><h2 style="margin:0">My Codes</h2><span class="mu">Your purchased license keys and vouchers.</span></div>${os.length?os.map(o=>{const st=o.status||'completed';return `<div class="card"><b>${esc(o.productName)}</b> · ${esc(o.label)} × ${o.qty} · ${fmt(o.price)} <span class="pill ${st}">${st==='pending'?'processing':st}</span><br><span class="mu">${esc(o.ref)} · ${dt(o.created)}</span>${st==='pending'?'<p class="mu">Your order is being processed. Delivery details will appear here soon.</p>':`<pre class="k">${esc((o.codes||[]).join('\n'))}</pre>${o.instr?`<p style="white-space:pre-wrap">${esc(o.instr)}</p>`:''}${o.tg?`<a href="${esc(o.tg)}" target="_blank" rel="noopener">Product support (Telegram)</a>`:''}`}</div>`}).join(''):'<div class="card" style="text-align:center"><div style="font-size:40px">🔒</div><h3>No code found!</h3><p class="mu">Codes you buy will appear here.</p><a class="btn" href="#/home">Order Now</a></div>'}`};
+ return tabs('codes')+`<div class="card"><h2 style="margin:0">My Codes</h2><span class="mu">Your purchased license keys and vouchers.</span></div>${os.length?os.map(o=>{const st=o.status||'completed';return `<div class="card"><b>${esc(o.productName)}</b> · ${esc(o.label)} × ${o.qty} · ${fmt(o.price)} <span class="pill ${st}">${st==='pending'?'processing':st}</span><br><span class="mu">${esc(o.ref)} · ${dt(o.created)}</span>${st==='pending'?'<p class="mu">Your order is being processed. Delivery details will appear here soon.</p>':`<pre class="k">${esc((o.codes||[]).join('\n'))}</pre>${o.instr?`<p style="white-space:pre-wrap">${esc(o.instr)}</p>`:''}${o.tg?`<a href="${esc(o.tg)}" target="_blank" rel="noopener">Product support (Telegram)</a>`:''}`}</div>`}).join(''):'<div class="card" style="text-align:center"><div style="font-size:40px">🔒</div><h3>No code found!</h3><p class="mu">Codes you buy will appear here.</p><a class="btn" href="#/home">Order Now</a></div>'}`};
 P.funds=async()=>{need();const [ms,ds]=await Promise.all([list('methods'),list('deposits',where('userId','==',U.uid))]);const act=ms.filter(m=>m.active!==false);if(!act.find(m=>m.name===METHOD))METHOD=act[0]?.name||'';const cm=act.find(m=>m.name===METHOD)||{};
- return `<div class="card"><h2>Add Money</h2><p class="mu">Select Payment Method</p><div class="row2">${act.map(m=>`<div class="card pay ${m.name===METHOD?'sel':''}" style="text-align:center" onclick="A.pm('${esc(m.name)}')">${m.logo?`<img src="${m.logo}">`:''}<b>${esc(m.name)}</b><div class="mu">Min: ${m.min||0} | Max: ${m.max||0}</div>${m.cur==='INR'?`<div style="color:#38bdf8">1 INR = ${ST.inr||1.1} BDT</div>`:m.cur==='USDT'?`<div style="color:#38bdf8">1 USDT = ${ST.usd||125} BDT</div>`:''}</div>`).join('')}</div>
+ return tabs('funds')+`<div class="card"><h2>Add Money</h2><p class="mu">Select Payment Method</p><div class="row2">${act.map(m=>`<div class="card pay ${m.name===METHOD?'sel':''}" style="text-align:center" onclick="A.pm('${esc(m.name)}')">${m.logo?`<img src="${m.logo}">`:''}<b>${esc(m.name)}</b><div class="mu">Min: ${m.min||0} | Max: ${m.max||0}</div>${m.cur==='INR'?`<div style="color:#38bdf8">1 INR = ${ST.inr||1.1} BDT</div>`:m.cur==='USDT'?`<div style="color:#38bdf8">1 USDT = ${ST.usd||125} BDT</div>`:''}</div>`).join('')}</div>
  <p class="mu" style="white-space:pre-wrap">${esc(cm.instr||'')}</p>
  <form onsubmit="return A.dep(event)"><label>Enter the amount (${esc(cm.cur||'BDT')})</label><input id="amt" name="amount" type="number" min="${cm.min||1}" step="0.01" placeholder="Amount" required>${[5,10,50,100,200,500,1000].map(n=>`<span class="chip" onclick="document.getElementById('amt').value=${n}">${n}</span>`).join('')}<br>${cm.trx!==false?'<label>Transaction ID</label><input name="trx" required>':''}<button class="btn red" style="width:100%">Click Here To Add Money</button></form></div>
  <div class="card tw"><h3>Deposit history</h3><table><tr><th>Ref</th><th>Amount</th><th>Status</th></tr>${ds.map(d=>`<tr><td>${esc(d.ref)}</td><td>${fmt(d.amount)}</td><td><span class="pill ${d.status}">${d.status}</span></td></tr>`).join('')}</table></div>`};
-P.account=async()=>{need();return `<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label style="text-align:center;cursor:pointer;margin:0">${UD.photo?`<img src="${UD.photo}" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin:auto">`:`<div class="av" style="width:70px;height:70px;font-size:30px;background:#0a7bd1;color:#fff;margin:auto">${esc((UD.name||'?')[0].toUpperCase())}</div>`}<small class="mu" style="text-transform:none">📷 Change photo</small><input type="file" accept="image/*" hidden onchange="A.photo(this)"></label><div><h2 style="margin:0">Hi, ${esc(UD.name)}</h2><span class="mu">${esc(UD.email)}</span>${UD.premium?' <span class="pill" style="background:#7c3aed">★ Premium</span>':''}<br><a class="btn sm" style="background:#0a7bd1;margin-top:8px" href="#/funds">+ Add Fund</a> ${ADM?'<a class="btn sm g" href="#/admin">Admin panel</a>':''}</div></div>
- <div class="stats"><div class="card" style="background:linear-gradient(135deg,#0a7bd1,#075a9a);color:#fff;grid-column:1/-1">BALANCE<b>${fmt(UD.balance)}</b></div><div class="card">Total orders<b>${UD.orders||0}</b></div><div class="card">Total spent<b>${fmt(UD.spent)}</b></div></div>
+/* NEW: account page — Firex style user panel */
+P.account=async()=>{need();let rf=0;try{if(UD.refCode)rf=await count('users',where('referredBy','==',UD.refCode))}catch(e){}
+ return tabs('account')+`<div class="eyebrow" style="color:#a78bfa;letter-spacing:.2em;font-weight:800;font-size:14px">USER PANEL</div>
+ <h1 style="font-size:40px;line-height:1.1;margin:8px 0 18px">Hello, ${esc(UD.name)}${UD.premium?' <span class="pill" style="background:#7c3aed;font-size:13px;vertical-align:middle">★ Premium</span>':''}</h1>
+ <a class="btn addf" href="#/funds">+ Add funds</a>
+ <div class="ust"><small>Wallet</small><b>${fmt(UD.balance)}</b></div>
+ <div class="ust"><small>Orders</small><b>${UD.orders||0}</b></div>
+ <div class="ust"><small>Total spent</small><b>${fmt(UD.spent)}</b></div>
+ <div class="ust"><small>Referrals</small><b>${rf}</b></div>
+ <div class="ust"><small>Referral earned</small><b>${fmt(UD.refEarned||0)}</b></div>
  ${UD.refCode?`<div class="card"><h3 style="margin-top:0">Your referral code</h3><pre class="k">${esc(UD.refCode)}</pre></div>`:''}
+ <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label style="text-align:center;cursor:pointer;margin:0">${UD.photo?`<img src="${UD.photo}" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin:auto">`:`<div class="av" style="width:70px;height:70px;font-size:30px;background:#0a7bd1;color:#fff;margin:auto">${esc((UD.name||'?')[0].toUpperCase())}</div>`}<small class="mu" style="text-transform:none">📷 Change photo</small><input type="file" accept="image/*" hidden onchange="A.photo(this)"></label><div><b>${esc(UD.name)}</b><br><span class="mu">${esc(UD.email)}</span>${ADM?'<br><a class="btn sm g" style="margin-top:8px" href="#/admin">Admin panel</a>':''}</div></div>
  <div class="card"><h3>Personal information</h3><form onsubmit="return A.prof(event)"><label>Email</label><input value="${esc(UD.email)}" disabled><label>Name</label><input name="name" value="${esc(UD.name)}"><label>Phone</label><input name="phone" value="${esc(UD.phone)}"><button class="btn">Update</button></form></div>
  <div class="card"><h3>Change password</h3><form onsubmit="return A.pass(event)"><label>Current password</label><input type="password" name="cur" required><label>New password</label><input type="password" name="n1" minlength="6" required><label>Confirm new password</label><input type="password" name="n2" required><button class="btn">Submit</button></form></div>`};
 
@@ -219,10 +244,12 @@ const MENU={'':'Overview',products:'Products',categories:'Categories',admins:'Ad
 const NUM={'':'01',products:'02',categories:'10',admins:'11',customers:'08',orders:'03',deposits:'04',methods:'05',slider:'06',site:'07'};
 const an=on=>`<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><button class="btn g" onclick="document.getElementById('dr').classList.toggle('o')">☰</button><div><small style="color:#a78bfa;letter-spacing:.15em;font-weight:700">ADMIN WORKSPACE</small><div style="font-weight:800;font-size:18px">${esc(on===''?'Dashboard':MENU[on]||'Dashboard')}</div></div><button class="btn g" style="margin-left:auto" onclick="A.theme()">◐</button></div><div class="dr" id="dr">${Object.entries(MENU).map(([k,v])=>`<a class="${k===on?'on':''}" href="#/admin/${k}" onclick="document.getElementById('dr').classList.remove('o')"><i>${NUM[k]}</i>${v}</a>`).join('')}<a href="#/home">Visit storefront ↗</a><a onclick="A.out()" style="color:#ef4444">Logout</a></div>`;
 const del=(c,id)=>`<button class="btn r sm" onclick="A.rm('${c}','${id}')">Delete</button>`;
+/* NEW: Regular / Premium — দুটো বাটনই ক্লিক করা যায় */
+const acctBtns=(id,prem,full)=>`<div style="display:flex;gap:8px;${full?'':'flex:2'}"><button class="btn sm ${!prem?'k':'g'}" style="flex:1;padding:10px" onclick="A.prem('${id}',false)">${!prem?'✓ ':''}Regular</button><button class="btn sm ${prem?'k':'g'}" style="flex:1;padding:10px" onclick="A.prem('${id}',true)">${prem?'✓ ':''}★ Premium</button></div>`;
 P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
  if(sub===''){const [u,p,o,po,d]=await Promise.all([count('users'),count('products'),count('orders'),count('orders',where('status','==','pending')),count('deposits',where('status','==','pending'))]);
   const ros=(await list('orders',orderBy('created','desc'),limit(8)));
-  return H+`<p style="color:#a78bfa;letter-spacing:.15em;font-weight:700;margin:0">STORE OVERVIEW</p><h1 style="margin:4px 0">Welcome back, ${esc(UD.name)}.</h1><p><a class="btn" style="background:#7c3aed" href="#/admin/product/new">+ Add product</a></p><div class="stats"><div class="card">Total users<b>${u}</b></div><div class="card">Products<b>${p}</b></div><div class="card">Orders<b>${o}</b></div><a class="card" style="color:inherit" href="#/admin/orders">Pending orders<b>${po}</b><span class="mu">Awaiting fulfilment</span></a><div class="card">Pending deposits<b>${d}</b></div></div><div class="card tw"><h3>Recent orders <a style="float:right;font-size:14px" href="#/admin/orders">View all →</a></h3><table><tr><th>Order</th><th>Customer</th><th>Product</th><th>Amount</th></tr>${ros.map(r=>`<tr><td>${esc(r.ref)}<br><span class="mu">${dt(r.created)}</span></td><td>${esc(r.userName)}</td><td>${esc(r.productName)} · ${esc(r.label)}</td><td>${fmt(r.price)}</td></tr>`).join('')}</table></div>`}
+  return H+`<p style="color:#a78bfa;letter-spacing:.15em;font-weight:700;margin:0">STORE OVERVIEW</p><h1 style="margin:4px 0">Welcome back, ${esc(UD.name)}.</h1><p><a class="btn" style="background:#7c3aed" href="#/admin/product/new">+ Add product</a></p><div class="stats"><a class="card" style="color:inherit" href="#/admin/customers">Total users<b>${u}</b></a><a class="card" style="color:inherit" href="#/admin/products">Products<b>${p}</b></a><a class="card" style="color:inherit" href="#/admin/orders">Orders<b>${o}</b></a><a class="card" style="color:inherit" href="#/admin/orders">Pending orders<b>${po}</b><span class="mu">Awaiting fulfilment</span></a><a class="card" style="color:inherit" href="#/admin/deposits">Pending deposits<b>${d}</b></a></div><div class="card tw"><h3>Recent orders <a style="float:right;font-size:14px" href="#/admin/orders">View all →</a></h3><table><tr><th>Order</th><th>Customer</th><th>Product</th><th>Amount</th></tr>${ros.map(r=>`<tr><td>${esc(r.ref)}<br><span class="mu">${dt(r.created)}</span></td><td>${esc(r.userName)}</td><td>${esc(r.productName)} · ${esc(r.label)}</td><td>${fmt(r.price)}</td></tr>`).join('')}</table></div>`}
  if(sub==='products'){const ps=await list('products');return H+`<a class="btn" href="#/admin/product/new">+ Add product</a><div class="card tw" style="margin-top:14px"><table><tr><th>Name</th><th>Packages</th><th></th></tr>${ps.map(p=>`<tr><td>${esc(p.name)}${p.active===false?' <span class="mu">(hidden)</span>':''}</td><td>${(p.packages||[]).length}</td><td><a class="btn sm g" href="#/admin/product/${p.id}">Edit</a></td></tr>`).join('')}</table></div>`}
  if(sub==='product'){const cats=await list('categories',orderBy('sort'));const nw=id==='new';const p=nw?{packages:[],active:true}:(await getDoc(doc(db,'products',id))).data();
   const rows=[...(p.packages||[]),{},{},{}].map(k=>`<div class="r3 pkr" data-id="${k.id||''}"><input class="pl" placeholder="e.g. 1 Day" value="${esc(k.label||'')}"><input class="pp" type="number" step="0.01" placeholder="Price" value="${k.price??''}"><input class="po" type="number" step="0.01" placeholder="Old price (optional)" value="${k.old||''}"><input class="pv" type="number" step="0.01" placeholder="Premium price (optional)" value="${k.prem||''}"><select class="pt"><option value="auto">Auto key</option><option value="manual" ${k.type==='manual'?'selected':''}>Manual delivery</option></select></div>`).join('');
@@ -236,14 +263,14 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
   <h3>Packages <span class="mu" style="font-size:13px">(label, price, old price, premium price, delivery type · clear a label to remove)</span></h3><p class="mu">Premium price খালি রাখলে regular price প্রযোজ্য হবে। Manual delivery হলে অর্ডার Pending থাকবে, Admin Orders থেকে Complete করতে হবে।</p>${rows}<button class="btn">Save product</button></form>${nw?'':`<p>${del('products',id)}</p>`}</div>${ks}`}
  if(sub==='categories'){const [cs,ps]=await Promise.all([list('categories',orderBy('sort')),list('products')]);const n={};ps.forEach(p=>n[p.catId]=(n[p.catId]||0)+1);return H+`<a class="btn g" style="width:100%" href="#/admin/products">View products</a><div class="card" style="margin-top:14px"><h3>Add new category</h3><form onsubmit="return A.cat(event,'')"><label>Category name</label><input name="name" placeholder="e.g. Mobile Games" required><label>Sort order</label><input type="number" name="sort" value="0"><button class="btn" style="width:100%">+ Add category</button></form></div>${cs.map(c=>`<div class="card"><form onsubmit="return A.cat(event,'${c.id}')"><label>Name</label><input name="name" value="${esc(c.name)}"><p class="mu" style="margin:-6px 0 10px">/${esc(c.name.toLowerCase().replace(/\W+/g,'-'))} · ${n[c.id]||0} products</p><label>Sort order</label><input type="number" name="sort" value="${c.sort||0}"><label><input type="checkbox" name="active" ${c.active!==false?'checked':''}>Active</label> <button class="btn sm">Save</button> ${del('categories',c.id)}</form></div>`).join('')}`}
  if(sub==='admins'){const as=await list('admins');return H+`<span class="pill" style="background:#312e81;padding:8px 14px">${as.length} active admins</span><div class="card" style="margin-top:12px"><h3>Create admin account</h3><form onsubmit="return A.addAdm(event)"><label>Full name</label><input name="name" required><label>Email address</label><input type="email" name="email" required><label>Password</label><input type="password" name="pass" minlength="6" required><label>Confirm password</label><input type="password" name="pass2" required><button class="btn" style="background:#7c3aed;width:100%">+ Create administrator</button></form></div><div class="card tw"><table><tr><th>Email</th><th></th></tr>${as.map(a=>`<tr><td>${esc(a.email||a.id)}</td><td><button class="btn r sm" onclick="A.rmAdm('${a.id}')">Remove</button></td></tr>`).join('')}</table></div>`}
- /* ===== NEW: customers list (card style, Edit + Make premium) ===== */
+ /* customers list (card style, Edit + Regular/Premium) */
  if(sub==='customers'){const q=(sessionStorage.cq||'').toLowerCase();let us=await list('users',limit(300));if(q)us=us.filter(u=>((u.name||'')+(u.email||'')).toLowerCase().includes(q));
   return H+`<form class="card" style="display:flex;gap:8px" onsubmit="return A.search(this)"><input name="q" value="${esc(sessionStorage.cq||'')}" placeholder="Search name or email" style="margin:0"><button class="btn">Search</button></form>
   <p class="mu">${us.length} customers</p>
-  ${us.map(u=>`<div class="card"><div style="display:flex;gap:12px;align-items:center">${avt(u.name,u.photo)}<div style="flex:1;min-width:0"><b>${esc(u.name)}</b> ${u.premium?'<span class="pill" style="background:#7c3aed">★ Premium</span>':''} ${u.banned?'<span class="pill rejected">Banned</span>':''}<div class="mu" style="word-break:break-all;font-size:13px">${esc(u.email)}</div></div></div>
+  ${us.map(u=>`<div class="card"><div style="display:flex;gap:12px;align-items:center">${avt(u.name,u.photo)}<div style="flex:1;min-width:0"><b>${esc(u.name)}</b> ${u.premium?'<span class="pill" style="background:#7c3aed">★ Premium</span>':'<span class="pill" style="background:#475569">Regular</span>'} ${u.banned?'<span class="pill rejected">Banned</span>':''}<div class="mu" style="word-break:break-all;font-size:13px">${esc(u.email)}</div></div></div>
   <div class="r3 cuh" style="margin:14px 0"><div><small>Balance</small><b>${fmt(u.balance)}</b></div><div><small>Orders</small><b>${u.orders||0}</b></div><div><small>Spent</small><b>${fmt(u.spent)}</b></div></div>
-  <div style="display:flex;gap:8px"><a class="btn sm" style="flex:1;padding:10px" href="#/admin/customer/${u.id}">✎ Edit</a><button class="btn sm ${u.premium?'k':'g'}" style="flex:1;padding:10px" onclick="A.prem('${u.id}',${!u.premium})">${u.premium?'★ Premium':'Make premium'}</button></div></div>`).join('')}`}
- /* ===== NEW: customer details page ===== */
+  <div style="display:flex;gap:8px;align-items:stretch"><a class="btn sm" style="flex:1;padding:10px;display:grid;place-items:center" href="#/admin/customer/${u.id}">✎ Edit</a>${acctBtns(u.id,!!u.premium)}</div></div>`).join('')}`}
+ /* customer details page */
  if(sub==='customer'){const us=await getDoc(doc(db,'users',id));if(!us.exists())return an('customers')+'<div class="card">Customer not found.</div>';const u=us.data();
   const srt=a=>a.sort((x,y)=>(y.created?.seconds||0)-(x.created?.seconds||0));
   const [os,ds,ws,rf]=await Promise.all([list('orders',where('userId','==',id)),list('deposits',where('userId','==',id)),list('walletLogs',where('userId','==',id)),u.refCode?count('users',where('referredBy','==',u.refCode)):Promise.resolve(0)]);
@@ -263,7 +290,7 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
    ${row('Referral code',esc(u.refCode||'—'))}
    ${row('Referred by',esc(u.referredBy||'—'))}
    ${row('Referrals',rf)}
-  </table><p style="margin:14px 0 0"><button class="btn g" onclick="A.prem('${esc(id)}',${!u.premium})">${u.premium?'★ Remove premium':'Make premium'}</button></p></div>
+  </table><div style="margin-top:14px">${acctBtns(id,!!u.premium,1)}</div></div>
 
   <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="eyebrow" style="color:#8b5cf6">WALLET CONTROL</div><h2 style="margin:6px 0">Adjust wallet balance</h2></div><span class="pill" style="background:#ede9fe;color:#7c3aed;padding:6px 12px">Admin only</span></div>
    <p>Current balance: <b>${fmt(u.balance)}</b></p>
@@ -293,7 +320,6 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
  if(sub==='methods'){const ms=await list('methods');const mf=(m={})=>`<label>Name</label><input name="name" value="${esc(m.name||'')}" required><label>Code</label><input name="code" value="${esc(m.code||'')}" placeholder="bkash"><label>Currency</label><select name="cur">${['BDT','INR','USDT'].map(c=>`<option ${c===(m.cur||'BDT')?'selected':''}>${c}</option>`).join('')}</select><label>Min / Max</label><div class="row2"><input name="min" type="number" value="${m.min??5}"><input name="max" type="number" value="${m.max??100000}"></div><label>Logo</label><input type="file" name="logo" accept="image/*"><label>Payment instructions / number</label><textarea name="instr" rows="4">${esc(m.instr||'')}</textarea><p><label><input type="checkbox" name="active" ${m.active!==false?'checked':''}>Active</label> &nbsp;<label><input type="checkbox" name="trx" ${m.trx!==false?'checked':''}>Require transaction ID</label></p>`;
   return H+`<div class="card"><h3>Add payment method</h3><form onsubmit="return A.meth(event,'')">${mf()}<button class="btn">Save method</button></form></div>${ms.map(m=>`<div class="card"><form onsubmit="return A.meth(event,'${m.id}')">${m.logo?`<img src="${m.logo}" style="height:40px;background:#fff;border-radius:6px">`:''}${mf(m)}<button class="btn sm">Save</button> ${del('methods',m.id)}</form></div>`).join('')}`}
  if(sub==='slider'){const ss=await list('slides');return H+`<div class="card"><h3>Add slide</h3><form onsubmit="return A.slide(event)"><label>Title</label><input name="title"><label>Subtitle</label><input name="sub"><label>Image</label><input type="file" name="image" accept="image/*" required><button class="btn">+ Add slide</button></form></div>${ss.map(s=>`<div class="card"><img src="${s.image}" style="max-width:100%;max-height:140px;border-radius:8px"><br>${esc(s.title)} ${del('slides',s.id)}</div>`).join('')}`}
- /* developer WhatsApp field REMOVED from admin settings */
  if(sub==='site'){const F=[['name','Website name'],['tagline','Tagline'],['footer','Footer text'],['supportTg','Support Telegram link'],['supportWa','Support WhatsApp link'],['waNum','WhatsApp number to display (e.g. +8801813913894)'],['hours','Support hours (e.g. 9AM - 10PM)'],['socFb','Facebook link'],['socMs','Messenger link'],['socYt','YouTube link'],['socMail','Support email'],['community','Stay Connected text'],['tutorial','Tutorial video link'],['about','About text'],['inr','1 INR = ? BDT'],['usd','1 USD = ? BDT']];
   return H+`<div class="card"><form onsubmit="return A.site(event)">${F.map(([k,l])=>`<label>${l}</label><input name="${k}" value="${esc(ST[k]??'')}">`).join('')}<label>Logo</label>${ST.logo?`<img src="${ST.logo}" style="height:50px;display:block">`:''}<input type="file" name="logo" accept="image/*"><button class="btn">Save</button></form></div>`}
  return H};
@@ -331,15 +357,16 @@ const A=window.A={
    const ur=doc(db,'users',d.userId),us=await getDoc(ur);await updateDoc(ur,{balance:(+us.data().balance||0)+(+d.amount||0)});await updateDoc(r,{status:'approved'})}
   else await updateDoc(r,{status:'rejected'});toast(action==='approve'?'Approved':'Rejected');render()}catch(x){err(x)}},
  async ord(id,action,manual){let delivery='';if(action==='complete'&&manual){delivery=prompt('Delivery details (key / account / link):');if(!delivery)return}try{await updateDoc(doc(db,'orders',id),action==='complete'?(delivery?{status:'completed',codes:[delivery]}:{status:'completed'}):{status:'pending'});render()}catch(x){err(x)}},
- async prem(uid,v){try{await updateDoc(doc(db,'users',uid),{premium:!!v});render()}catch(x){err(x)}},
- /* NEW: wallet add/deduct with history log */
+ /* Regular / Premium সেট করা (true = Premium, false = Regular) */
+ async prem(uid,v){try{await updateDoc(doc(db,'users',uid),{premium:!!v});toast(v?'Premium করা হয়েছে':'Regular করা হয়েছে');render()}catch(x){err(x)}},
+ /* wallet add/deduct with history log */
  async wal(uid,sign){const a=+($('#wamt').value);const note=($('#wnote').value||'').trim();if(!a||a<=0){toast('সঠিক amount দিন');return}
   try{const r=doc(db,'users',uid),s=await getDoc(r),before=+s.data().balance||0,after=+(before+sign*a).toFixed(2);
    if(after<0&&!confirm('Balance মাইনাস হয়ে যাবে ('+after.toFixed(2)+'). চালিয়ে যাবেন?'))return;
    await updateDoc(r,{balance:after});
    await addDoc(col('walletLogs'),{userId:uid,action:sign>0?'add':'deduct',amount:a,before,after,note,by:U.uid,created:serverTimestamp()});
    toast(sign>0?'যোগ হয়েছে':'কাটা হয়েছে');render()}catch(x){err(x)}},
- /* NEW: save customer account (name, type, status, ban message; email/password need Cloud Function) */
+ /* save customer account (name, type, status, ban message; email/password need Cloud Function) */
  async cu(e,id){const d=fd(e);try{if(d.pass&&d.pass!==d.pass2)throw Error('Passwords do not match');if(d.pass&&d.pass.length<6)throw Error('Password must be at least 6 characters');
    const r=doc(db,'users',id),old=(await getDoc(r)).data(),em=d.email.trim().toLowerCase();
    await updateDoc(r,{name:d.name.trim(),premium:d.type==='premium',banned:d.status==='banned',banMsg:(d.banMsg||'').trim()});
@@ -348,7 +375,7 @@ const A=window.A={
     catch(x){toast('Name/type/status সেভ হয়েছে। Email/password বদলাতে "adminUpdateUser" Cloud Function লাগবে।');render();return false}
    }
    toast('Customer saved');render()}catch(x){err(x)}return false},
- /* ===== Cloud Function ছাড়াই admin তৈরি (secondary app দিয়ে) ===== */
+ /* Cloud Function ছাড়াই admin তৈরি (secondary app দিয়ে) */
  async addAdm(e){const d=fd(e);if(d.pass!==d.pass2){toast('Passwords do not match');return false}
   try{
    if(!LIVE){await call('createAdmin',{name:d.name,email:d.email,password:d.pass})}
