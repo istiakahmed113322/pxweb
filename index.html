@@ -95,6 +95,13 @@ body{padding-bottom:110px}
 .auth .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mu);font-size:17px;cursor:pointer}
 .auth .go{width:100%;padding:15px;border-radius:14px;font-size:16px;margin-top:6px;box-shadow:0 10px 26px #6366f144}
 .auth .sw{text-align:center;margin-top:18px;color:var(--mu);font-size:14px}.auth .sw a{font-weight:700}
+/* ===== Google sign-in button ===== */
+.auth .dv{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:var(--mu);font-size:12px;letter-spacing:.15em;font-weight:700}
+.auth .dv:before,.auth .dv:after{content:'';flex:1;height:1px;background:var(--bd)}
+.auth .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--bd);background:#fff;color:#1f2937;font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.auth .gbtn:active{transform:scale(.98)}
+.auth .gbtn:disabled{opacity:.6;cursor:wait}
+.auth .gbtn svg{width:22px;height:22px;flex:none}
 /* ===== admin customers ===== */
 .dt th{width:42%;text-transform:none;font-size:15px;color:var(--tx);background:var(--in);font-weight:600;border-right:1px solid var(--bd)}
 .dt td{word-break:break-all}
@@ -119,7 +126,7 @@ const DEV_WA='8801797003025'; // ডেভেলপার নাম্বার 
 const SNOW=true; // তুষার বন্ধ করতে false করুন
 const LIVE=!!firebaseConfig.apiKey,V='https://www.gstatic.com/firebasejs/10.12.2/';
 const FB=LIVE?Object.assign({},await import(V+'firebase-app.js'),await import(V+'firebase-auth.js'),await import(V+'firebase-firestore.js'),await import(V+'firebase-functions.js')):demoShim();
-const {initializeApp,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp,writeBatch,getCountFromServer,getFunctions,httpsCallable}=FB;
+const {initializeApp,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,GoogleAuthProvider,signInWithPopup,getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp,writeBatch,getCountFromServer,getFunctions,httpsCallable}=FB;
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),fn=getFunctions(app);
 const call=(n,d)=>httpsCallable(fn,n)(d).then(r=>r.data);
 const $=s=>document.querySelector(s);
@@ -202,7 +209,8 @@ P.product=async(id)=>{const s=await getDoc(doc(db,'products',id));if(!s.exists()
  <div class="qrow"><div><label style="display:block">Quantity</label><span class="mu" style="font-size:13px">Max 20 per order</span></div><div class="qs"><button type="button" onclick="A.q(-1)">−</button><input id="qty" type="number" min="1" max="20" value="1"><button type="button" onclick="A.q(1)">+</button></div></div>
  ${UD?`<button class="btn" style="width:100%;padding:14px" onclick="A.buy('${id}',this)">Buy now</button>`:'<a class="btn" style="display:block;padding:14px" href="#/login">Login to buy</a>'}`}
  ${p.tg?`<p><a target="_blank" rel="noopener" href="${esc(p.tg)}">Product support (Telegram)</a></p>`:''}</div></div>`};
-/* ===== login / register panel ===== */
+/* ===== login / register panel (with Google sign-in) ===== */
+const GLOGO='<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const authForm=r=>`<div class="auth"><div class="in2"><div class="lg"><div class="ico">${ST.logo?`<img src="${ST.logo}">`:(r?'✨':'🔐')}</div><h2>${r?'Create account':'Welcome back'}</h2><div class="mu">${r?'Join '+esc(ST.name||'us')+' and start shopping instantly':'Login to continue to '+esc(ST.name||'your account')}</div></div>
 <form onsubmit="return A.${r?'reg':'login'}(event)">
 ${r?'<div class="f"><i>👤</i><input name="name" placeholder="Full name" autocomplete="name" required></div><div class="f"><i>📱</i><input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel"></div>':''}
@@ -210,6 +218,8 @@ ${r?'<div class="f"><i>👤</i><input name="name" placeholder="Full name" autoco
 <div class="f"><i>🔒</i><input type="password" name="pass" placeholder="Password" minlength="6" autocomplete="${r?'new-password':'current-password'}" required><button type="button" class="eye" onclick="A.eye(this)">👁</button></div>
 ${r?'<div class="f"><i>🎁</i><input name="ref" placeholder="Referral code (optional)" style="text-transform:uppercase"></div>':''}
 <button class="btn go">${r?'Create account →':'Login →'}</button></form>
+<div class="dv"><span>OR</span></div>
+<button type="button" class="gbtn" onclick="A.google(this)">${GLOGO}<span>Continue with Google</span></button>
 <div class="sw">${r?'Already have an account? <a href="#/login">Login</a>':'New here? <a href="#/register">Create an account</a>'}</div></div></div>`;
 P.login=async()=>authForm(0);P.register=async()=>authForm(1);
 P.tutorial=async()=>`<div class="card"><h2>Tutorial</h2>${ST.tutorial?`<p><a class="btn" target="_blank" rel="noopener" href="${esc(ST.tutorial)}">▶ Watch tutorial</a></p>`:'<p class="mu">Tutorial coming soon.</p>'}</div>`;
@@ -336,6 +346,30 @@ const A=window.A={
  async out(){await signOut(auth);go('#/home')},
  async login(e){const d=fd(e);try{await signInWithEmailAndPassword(auth,d.email,d.pass);go('#/home')}catch(x){err(x)}return false},
  async reg(e){const d=fd(e);BUSY=true;try{const c=await createUserWithEmailAndPassword(auth,d.email,d.pass);await setDoc(doc(db,'users',c.user.uid),{name:d.name,email:d.email.toLowerCase(),phone:d.phone||'',balance:0,spent:0,orders:0,refCode:mkRef(),referredBy:(d.ref||'').trim().toUpperCase(),emailVerified:false,created:serverTimestamp()});U=c.user;await loadUser();BUSY=false;go('#/home');render()}catch(x){BUSY=false;err(x)}return false},
+ /* ===== Google sign-in / sign-up (একই বাটন দিয়ে নতুন অ্যাকাউন্টও খোলে, পুরোনোটায় লগইনও করে) ===== */
+ async google(b){
+  if(b)b.disabled=true;BUSY=true;
+  try{
+   const prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+   const c=await signInWithPopup(auth,prov);
+   const ur=doc(db,'users',c.user.uid),s=await getDoc(ur);
+   if(!s.exists()){
+    const rf=document.querySelector('input[name=ref]');
+    const em=(c.user.email||'').toLowerCase();
+    await setDoc(ur,{name:c.user.displayName||em.split('@')[0]||'User',email:em,phone:'',photo:c.user.photoURL||'',balance:0,spent:0,orders:0,refCode:mkRef(),referredBy:rf?(rf.value||'').trim().toUpperCase():'',emailVerified:true,created:serverTimestamp()});
+   }
+   U=c.user;await loadUser();BUSY=false;
+   try{const ss=await getDoc(doc(db,'settings','site'));ST=ss.exists()?ss.data():ST}catch(e){}
+   go('#/home');render();
+  }catch(x){
+   BUSY=false;if(b)b.disabled=false;
+   if(x&&(x.code==='auth/popup-closed-by-user'||x.code==='auth/cancelled-popup-request'))return;
+   if(x&&x.code==='auth/popup-blocked'){toast('Popup blocked. Please allow popups for this site and try again.');return}
+   if(x&&x.code==='auth/unauthorized-domain'){toast('এই ডোমেইনটি Firebase > Authentication > Settings > Authorized domains এ যোগ করুন।');return}
+   if(x&&x.code==='auth/operation-not-allowed'){toast('Firebase > Authentication > Sign-in method এ Google চালু করুন।');return}
+   err(x);
+  }
+ },
  async buy(pid,b){b.disabled=true;try{const r=await call('buy',{productId:pid,pkgId:$('#pk').value,qty:+$('#qty').value});await loadUser();toast(r.pending?'Order placed! Delivery pending.':'Purchase successful!');go('#/codes')}catch(x){err(x);b.disabled=false}},
  async dep(e){const d=fd(e);try{const m=(await list('methods')).find(x=>x.name===METHOD)||{},a=+d.amount;if(a<(m.min||0)||(m.max&&a>m.max))throw Error('Amount must be '+m.min+' - '+m.max);const r=m.cur==='INR'?(+ST.inr||1.1):m.cur==='USDT'?(+ST.usd||125):1;await addDoc(col('deposits'),{ref:'DEP-'+Math.random().toString(36).slice(2,12).toUpperCase(),userId:U.uid,userName:UD.name,userEmail:UD.email,method:METHOD,cur:m.cur||'BDT',paid:a,amount:+(a*r).toFixed(2),trx:(d.trx||'').trim(),status:'pending',created:serverTimestamp()});toast('Submitted. Waiting for admin approval.');render()}catch(x){err(x)}return false},
  async prof(e){const d=fd(e);try{await updateDoc(doc(db,'users',U.uid),{name:d.name,phone:d.phone});await loadUser();toast('Saved');render()}catch(x){err(x)}return false},
@@ -424,6 +458,11 @@ function demoShim(){
  const onAuthStateChanged=(a,f)=>{L.push(f);setTimeout(()=>f(U0()),0)};
  const signInWithEmailAndPassword=async(a,e,p)=>{e=e.toLowerCase();const u=Object.keys(D.auth).find(k=>D.auth[k].email===e&&D.auth[k].pass===p);if(!u)throw Error('Wrong email or password');localStorage.pxuid=u;ping();return{user:U0()}};
  const createUserWithEmailAndPassword=async(a,e,p)=>{e=e.toLowerCase();if(Object.values(D.auth).some(x=>x.email===e))throw Error('Email already in use');const u=rid();D.auth[u]={email:e,pass:p};if(!Object.keys(D.admins).length)D.admins[u]={email:e};S();localStorage.pxuid=u;ping();return{user:U0()}};
+ /* demo Google sign-in (preview mode only) */
+ class GoogleAuthProvider{setCustomParameters(){}}
+ const signInWithPopup=async()=>{let e=prompt('Demo Google login — enter a Gmail address:');if(!e)throw Object.assign(Error('cancelled'),{code:'auth/popup-closed-by-user'});e=e.trim().toLowerCase();
+  let u=Object.keys(D.auth).find(k=>D.auth[k].email===e);if(!u){u=rid();D.auth[u]={email:e,pass:rid()};if(!Object.keys(D.admins).length)D.admins[u]={email:e};S()}
+  localStorage.pxuid=u;ping();return{user:{uid:u,email:e,displayName:e.split('@')[0],photoURL:''}}};
  const signOut=async()=>{delete localStorage.pxuid;ping()};
  const updatePassword=async(u,n)=>{D.auth[u.uid].pass=n;S()};
  const reauthenticateWithCredential=async(u,c)=>{if(D.auth[u.uid].pass!==c.pass)throw Error('Wrong current password')};
@@ -443,7 +482,7 @@ function demoShim(){
   createAdmin(d){const e=String(d.email).trim().toLowerCase();if(Object.values(D.auth).some(x=>x.email===e))throw Error('Email already in use');const u=rid();D.auth[u]={email:e,pass:d.password};C('users')[u]={name:d.name,email:e,phone:'',balance:0,spent:0,orders:0};D.admins[u]={email:e};S();return{}},
   removeAdmin(d){if(d.uid===cur())throw Error('Cannot remove yourself');delete D.admins[d.uid];S();return{}}};
  const httpsCallable=(f,n)=>async d=>({data:FN[n](d||{})});
- return{initializeApp:()=>({}),getAuth:()=>({}),getFirestore:()=>({}),getFunctions:()=>({}),onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp:now,writeBatch,getCountFromServer,httpsCallable};
+ return{initializeApp:()=>({}),getAuth:()=>({}),getFirestore:()=>({}),getFunctions:()=>({}),onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp:now,writeBatch,getCountFromServer,httpsCallable};
 }
 </script>
 </body></html>
