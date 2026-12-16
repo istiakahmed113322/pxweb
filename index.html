@@ -1,143 +1,153 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>pxweb</title>
 <style>
-:root{--bg:#0b0d17;--card:#131627;--bd:#252a45;--tx:#e8eaf6;--mu:#8c93b8;--ac:#6366f1;--ac2:#4f46e5;--ok:#22c55e;--no:#ef4444;--in:#0e1124}
-body.light{--bg:#f3f4fb;--card:#fff;--bd:#dfe2f2;--tx:#161a33;--mu:#646b92;--in:#f5f6fc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;min-height:100vh}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:50}#app{position:relative;z-index:2}
-a{color:#818cf8;text-decoration:none;cursor:pointer}.w{max-width:1100px;margin:auto;padding:16px}
-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
-nav .b{font-weight:800;font-size:20px;color:var(--tx);display:flex;align-items:center;gap:8px}nav .b img{height:34px}nav .s{flex:1}
+/* ===== PREMIUM THEME (ডিফল্ট লাইট, ডার্ক = body.dark) ===== */
+:root{--bg:#f4f5fb;--card:#fff;--bd:#e8eaf4;--tx:#0f1226;--mu:#8a90ad;--ac:#8b3dff;--ac2:#6d28d9;--ok:#16a34a;--no:#ef4444;--in:#f6f7fc;--sh:0 6px 22px rgba(70,40,150,.07)}
+body.dark{--bg:#0b0d17;--card:#131627;--bd:#252a45;--tx:#e8eaf6;--mu:#8c93b8;--in:#0e1124;--sh:0 6px 22px rgba(0,0,0,.35)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50;display:none}#app{position:relative;z-index:2}
+a{color:#7c3aed;text-decoration:none;cursor:pointer}.w{max-width:1100px;margin:auto;padding:16px}
+h1,h2,h3{letter-spacing:-.02em}h1{font-weight:800}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--bd);background:var(--card);position:sticky;top:0;z-index:20}
+nav .b{font-weight:800;font-size:20px;color:var(--tx);display:flex;align-items:center;gap:10px;letter-spacing:.12em;text-transform:uppercase}nav .b img{height:38px;border-radius:10px}nav .s{flex:1}
 nav.top{flex-wrap:nowrap;padding:12px 16px}
-.hb{width:46px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:22px;color:var(--tx);flex:none}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.pc h3{font-size:14px}.pc .i{padding:8px}.btn{padding:8px 10px}}.pimg{max-width:320px;width:100%}
-.pc{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.hb{width:46px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:22px;color:var(--tx);flex:none;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.pc h3{font-size:14px}.pc .i{padding:10px}.btn{padding:10px 12px}}.pimg{max-width:320px;width:100%}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;position:relative;cursor:pointer;transition:transform .12s;box-shadow:var(--sh)}
 .pc:active{transform:scale(.98)}
-.pc img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:#1d2140;display:block}.pc .i{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}.pc h3{margin:0;font-size:16px}
+.pc img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:#e9ebf6;display:block}.pc .i{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}.pc h3{margin:0;font-size:16px;font-weight:800}
 .pc .mt{position:absolute;left:0;right:0;top:0;aspect-ratio:1;background:#000b;display:grid;place-content:center;text-align:center;color:#fff;font-weight:800;z-index:1}
-.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;text-align:center}
-.btn.g{background:var(--in);color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--no)}.btn.k{background:var(--ok)}.btn.sm{padding:6px 10px;font-size:13px}.btn.red{background:#ff4057}
-input,select,textarea{width:100%;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit;margin:4px 0 12px}
-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:700}input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(135deg,#6d28d9,#8b3dff);color:#fff;padding:11px 16px;border-radius:14px;font-weight:700;font-size:14px;text-align:center;box-shadow:0 8px 20px #7c3aed33}
+.btn.g{background:var(--in);color:var(--tx);border:1px solid var(--bd);box-shadow:none}.btn.r{background:var(--no);box-shadow:none}.btn.k{background:var(--ok);box-shadow:none}.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}.btn.red{background:linear-gradient(135deg,#ef4444,#ff4057)}
+input,select,textarea{width:100%;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:12px;font:inherit;margin:4px 0 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf62e}
+label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:700}input[type=checkbox]{width:auto;margin:0 6px 0 0}
 table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--mu);font-size:12px;text-transform:uppercase}.tw{overflow-x:auto}
-.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-bottom:20px}.slider>div{flex:0 0 100%;scroll-snap-align:center;position:relative;border-radius:16px;overflow:hidden}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-bottom:20px;scrollbar-width:none}.slider::-webkit-scrollbar{display:none}.slider>div{flex:0 0 100%;scroll-snap-align:center;position:relative;border-radius:22px;overflow:hidden}
 .slider img{width:100%;max-height:340px;object-fit:cover;display:block}.slider .t{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,#000c);color:#fff}
-.mu{color:var(--mu)}.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}.pending{background:#b45309}.approved,.completed{background:#15803d}.rejected{background:#b91c1c}
+.mu{color:var(--mu)}.pill{padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}.pending{background:#d97706}.approved,.completed{background:#16a34a}.rejected{background:#dc2626}
 footer{text-align:center;color:var(--mu);padding:30px 16px;border-top:1px solid var(--bd);margin-top:30px}
-pre.k{background:var(--in);border:1px dashed var(--ac);padding:10px;border-radius:10px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
+pre.k{background:var(--in);border:1px dashed var(--ac);padding:10px;border-radius:12px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stats b{font-size:28px;display:block}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row2{grid-template-columns:1fr}}
-.top3{background:linear-gradient(135deg,#312e81,#4338ca);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.lb{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;background:var(--card)}
-.lb .n{width:32px;height:32px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.lb .x{flex:1}.pay{border:2px solid var(--bd);cursor:pointer}.pay.sel{border-color:#38bdf8}
-.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;z-index:99;max-width:90%;text-align:center}
+.top3{background:linear-gradient(135deg,#5b21b6,#8b3dff);color:#fff;border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:0 14px 34px #7c3aed44}.lb{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--bd);border-radius:16px;margin-bottom:8px;background:var(--card);box-shadow:var(--sh)}
+.lb .n{width:32px;height:32px;border-radius:10px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.lb .x{flex:1}.pay{border:2px solid var(--bd);cursor:pointer;margin:0}.pay.sel{border-color:#8b3dff;box-shadow:0 0 0 4px #8b3dff22}
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:14px;z-index:99;max-width:90%;text-align:center}
 .mini{padding:4px;border-radius:8px;width:auto;margin:0}
-/* ===== floating glass bottom nav ===== */
-body{padding-bottom:110px}
-.bn{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:520px;display:flex;padding:8px 6px;z-index:40;border-radius:30px;
- background:color-mix(in srgb,var(--card) 12%,transparent);
- -webkit-backdrop-filter:blur(10px) saturate(1.8);backdrop-filter:blur(10px) saturate(1.8);
- border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18)}
-.bn a{flex:1;color:var(--tx);opacity:.8;text-align:center;font-size:11px;padding:6px 0;border-radius:22px;transition:.15s;font-weight:600}
+/* ===== bottom nav (হালকা, দ্রুত — ভারী blur নেই) ===== */
+body{padding-bottom:112px}
+.bn{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:520px;display:flex;padding:8px;z-index:40;border-radius:32px;
+ background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ border:1px solid var(--bd);box-shadow:0 12px 34px rgba(70,40,150,.18)}
+.bn a{flex:1;color:var(--mu);text-align:center;font-size:12px;padding:8px 0;border-radius:24px;transition:.15s;font-weight:700}
 .bn a b{display:block;font-size:20px;font-weight:400}
-.bn a.on{color:#fff;opacity:1;background:linear-gradient(135deg,#6366f1aa,#9333eaaa);box-shadow:0 4px 14px #6366f155}
+.bn a.on{color:#fff;background:linear-gradient(135deg,#7c3aed,#9b5cff);box-shadow:0 8px 20px #7c3aed55}
 .wal{background:#0a7bd1;color:#fff;border-radius:99px;padding:6px 12px;font-weight:700}.av{width:34px;height:34px;border-radius:50%;background:#f59e0b;color:#111;display:grid;place-items:center;font-weight:800}
-.st{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#064e3b;color:#4ade80;border:1px solid #16a34a;z-index:2}.st.m{background:#78350f;color:#fbbf24;border-color:#d97706}
+.st{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#dcfce7;color:#15803d;border:1px solid #86efac;z-index:2}.st.m{background:#fef3c7;color:#b45309;border-color:#fcd34d}
 .off{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;z-index:2}
-.price{border:1px solid var(--bd);background:var(--in);border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:14px}.price s{color:var(--mu);font-weight:400;margin-left:4px}
-.sec{display:flex;align-items:center;gap:10px;margin:18px 0 12px}.sec:before{content:'';width:5px;height:28px;border-radius:4px;background:var(--ac)}.sec span{margin-left:auto;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--mu)}
-.chip{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--in);border:1px solid var(--bd);margin:0 6px 8px 0;cursor:pointer}
-.bar{height:6px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#6366f1)}
-.fab{position:fixed;right:16px;bottom:100px;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#9333ea);display:grid;place-items:center;font-size:26px;z-index:45;color:#fff}
+.price{border:1px solid var(--bd);background:var(--in);border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:14px}.price s{color:var(--mu);font-weight:400;margin-left:4px}
+.sec{display:flex;align-items:center;gap:10px;margin:22px 0 12px}.sec:before{content:'';width:5px;height:28px;border-radius:4px;background:linear-gradient(var(--ac),var(--ac2))}.sec span{margin-left:auto;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--mu)}
+.chip{display:inline-block;padding:9px 18px;border-radius:99px;background:var(--in);border:1px solid var(--bd);margin:0 6px 8px 0;cursor:pointer;font-weight:700}
+.bar{height:6px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#8b3dff)}
+.fab{position:fixed;right:16px;bottom:104px;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#6d28d9,#9b5cff);display:grid;place-items:center;font-size:26px;z-index:45;color:#fff;box-shadow:0 12px 26px #7c3aed55}
 .dr{position:fixed;inset:0 auto 0 0;width:280px;max-width:85%;background:var(--bg);border-right:1px solid var(--bd);padding:16px;overflow:auto;z-index:60;transform:translateX(-100%);transition:.2s}.dr.o{transform:none}
-.dr a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:var(--tx);margin-bottom:8px}.dr a.on{background:#7c3aed;color:#fff}.dr a i{font-style:normal;background:#0003;border-radius:8px;padding:3px 7px;font-size:12px}
+.dr a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--bd);color:var(--tx);margin-bottom:8px}.dr a.on{background:#7c3aed;color:#fff}.dr a i{font-style:normal;background:#0002;border-radius:8px;padding:3px 7px;font-size:12px}
 .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.avt{width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.top3 .avt{width:56px;height:56px}
-.pay img{height:48px;display:block;margin:0 auto 8px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
-.eyebrow{color:#a5b4fc;letter-spacing:.2em;font-weight:700;font-size:12px}
-.sc{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--in);color:var(--tx);margin-bottom:12px;position:relative}.sc .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;flex:none}.sc small{color:var(--mu);display:block;letter-spacing:.05em}.sc b{font-size:18px;display:block}.sc .lk{color:#38bdf8}.sc em{position:absolute;top:8px;right:10px;font-style:normal;font-size:12px;color:#4ade80;background:#064e3b;border:1px solid #16a34a;border-radius:99px;padding:2px 8px}
-.soc{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--bd);border-radius:14px;background:var(--in);color:var(--tx);margin:0 8px 8px 0;font-size:20px;font-weight:800}.comm{background:linear-gradient(135deg,#1e1b4b,var(--card))}
+.avt{width:44px;height:44px;border-radius:14px;object-fit:cover;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.top3 .avt{width:56px;height:56px}
+.pay img{height:48px;display:block;margin:0 auto 8px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}
+.eyebrow{color:#8b3dff;letter-spacing:.2em;font-weight:800;font-size:12px}
+.sc{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--bd);border-radius:18px;background:var(--in);color:var(--tx);margin-bottom:12px;position:relative}.sc .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;flex:none}.sc small{color:var(--mu);display:block;letter-spacing:.05em}.sc b{font-size:18px;display:block}.sc .lk{color:#38bdf8}.sc em{position:absolute;top:8px;right:10px;font-style:normal;font-size:12px;color:#15803d;background:#dcfce7;border:1px solid #86efac;border-radius:99px;padding:2px 8px}
+.soc{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);margin:0 8px 8px 0;font-size:20px;font-weight:800;box-shadow:var(--sh)}.comm{background:linear-gradient(135deg,#ede9fe,var(--card))}body.dark .comm{background:linear-gradient(135deg,#1e1b4b,var(--card))}
 /* ===== package cards ===== */
 .pkgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
-.pkc{position:relative;border:1.5px solid var(--bd);background:var(--in);border-radius:18px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:128px;transition:.15s}
+.pkc{position:relative;border:1.5px solid var(--bd);background:var(--card);border-radius:20px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:128px;transition:.15s;box-shadow:var(--sh)}
 .pkc:active{transform:scale(.98)}
-.pkc.sel{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf633,0 8px 24px #8b5cf622;background:color-mix(in srgb,#8b5cf6 12%,var(--in))}
-.pkc .ic{width:40px;height:40px;border-radius:12px;background:#6366f126;display:grid;place-items:center;color:#a78bfa}
+.pkc.sel{border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf633,0 8px 24px #8b5cf622;background:color-mix(in srgb,#8b5cf6 8%,var(--card))}
+.pkc .ic{width:40px;height:40px;border-radius:12px;background:#8b5cf61f;display:grid;place-items:center;color:#8b3dff}
 .pkc .of{position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;color:#f43f5e;background:#f43f5e1f;padding:3px 9px;border-radius:99px}
 .pkc b{font-size:16px;text-transform:uppercase;letter-spacing:.02em}
 .pkc s{color:var(--mu);font-size:13px;line-height:1}
 .pkc .pp{font-size:21px;font-weight:800;line-height:1.1}
-.pkc .tg{font-size:11px;color:#34d399;font-weight:700;margin-top:auto}.pkc .tg.m{color:#fbbf24}
+.pkc .tg{font-size:11px;color:#059669;font-weight:700;margin-top:auto}.pkc .tg.m{color:#d97706}
 .qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--bd);padding-top:14px;margin-bottom:16px}
-.qs{display:flex;align-items:center;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--in)}
-.qs button{width:46px;height:46px;border:0;background:none;color:var(--tx);font-size:22px;cursor:pointer}.qs button:last-child{color:#a78bfa}
+.qs{display:flex;align-items:center;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--in)}
+.qs button{width:46px;height:46px;border:0;background:none;color:var(--tx);font-size:22px;cursor:pointer}.qs button:last-child{color:#8b3dff}
 .qs input{width:54px;text-align:center;border:0;border-left:1px solid var(--bd);border-right:1px solid var(--bd);margin:0;border-radius:0;background:none;font-weight:800;font-size:18px;padding:10px 0}
 .ud{position:fixed;inset:0 auto 0 0;width:300px;max-width:86%;background:var(--bg);border-right:1px solid var(--bd);z-index:70;transform:translateX(-100%);transition:transform .22s;display:flex;flex-direction:column;overflow:auto}.ud.o{transform:none}
-.udo{position:fixed;inset:0;background:#0009;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:65;display:none}.udo.o{display:block}
-.ud .uh{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid var(--bd)}.ud .uh small{color:#a78bfa;letter-spacing:.2em;font-weight:700;font-size:12px;display:block}.ud .uh b{font-size:24px}
+.udo{position:fixed;inset:0;background:#0007;z-index:65;display:none}.udo.o{display:block}
+.ud .uh{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border-bottom:1px solid var(--bd)}.ud .uh small{color:#8b3dff;letter-spacing:.2em;font-weight:700;font-size:12px;display:block}.ud .uh b{font-size:24px}
 .ud .ux{width:48px;height:48px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:22px;cursor:pointer}
-.ud .ub{margin:16px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff}.ud .ub small{opacity:.9;display:block}.ud .ub b{font-size:34px;display:block;margin:4px 0}
-.ud .um{padding:0 16px;flex:1}.ud .um a{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:14px;color:var(--mu);font-weight:700;font-size:17px;margin-bottom:6px}.ud .um a.on{background:#7c3aed;color:#fff;box-shadow:0 6px 18px #7c3aed55}.ud .um a i{font-style:normal;width:20px;text-align:center}
-.ud .uf{border-top:1px solid var(--bd);padding:16px}.ud .uf a{display:block;text-align:center;padding:15px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;margin-bottom:10px}.ud .uf a.ad{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0}.ud .uf a.lo{color:#ef4444}
+.ud .ub{margin:16px;padding:20px;border-radius:22px;background:linear-gradient(135deg,#6d28d9,#c026d3);color:#fff;box-shadow:0 14px 30px #7c3aed44}.ud .ub small{opacity:.9;display:block}.ud .ub b{font-size:34px;display:block;margin:4px 0}
+.ud .um{padding:0 16px;flex:1}.ud .um a{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:16px;color:var(--mu);font-weight:700;font-size:17px;margin-bottom:6px}.ud .um a.on{background:linear-gradient(135deg,#7c3aed,#9b5cff);color:#fff;box-shadow:0 8px 20px #7c3aed55}.ud .um a i{font-style:normal;width:20px;text-align:center}
+.ud .uf{border-top:1px solid var(--bd);padding:16px}.ud .uf a{display:block;text-align:center;padding:15px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;margin-bottom:10px}.ud .uf a.ad{background:linear-gradient(135deg,#6d28d9,#8b3dff);color:#fff;border:0}.ud .uf a.lo{color:#ef4444}
 .ud .uf .cr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ud .uf .cr label{margin:0;flex:none}.ud .uf .cr select{margin:0}
 .adm nav,.adm .bn,.adm .fab,.adm footer,.adm #snow,.adm .ud,.adm .udo{display:none!important}.adm{padding-bottom:0}
-/* ===== login / register panel ===== */
-.auth{max-width:430px;margin:22px auto;border-radius:28px;padding:1.5px;background:linear-gradient(135deg,#6366f1,#c026d3 55%,#38bdf8);box-shadow:0 20px 60px #6366f133}
-.auth .in2{background:var(--card);border-radius:27px;padding:30px 22px 24px;position:relative;overflow:hidden}
-.auth .in2:before{content:'';position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,#8b5cf655,transparent 70%);pointer-events:none}
+/* ===== login / register ===== */
+.auth{max-width:430px;margin:22px auto;border-radius:30px;padding:1.5px;background:linear-gradient(135deg,#8b3dff,#c026d3 55%,#38bdf8);box-shadow:0 20px 60px #7c3aed26}
+.auth .in2{background:var(--card);border-radius:29px;padding:30px 22px 24px;position:relative;overflow:hidden}
+.auth .in2:before{content:'';position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,#8b5cf633,transparent 70%);pointer-events:none}
 .auth .lg{text-align:center;margin-bottom:22px;position:relative}
-.auth .lg .ico{width:68px;height:68px;border-radius:22px;margin:0 auto 14px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#4f46e5,#c026d3);box-shadow:0 12px 30px #7c3aed55;overflow:hidden}
+.auth .lg .ico{width:68px;height:68px;border-radius:22px;margin:0 auto 14px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#6d28d9,#c026d3);box-shadow:0 12px 30px #7c3aed55;overflow:hidden}
 .auth .lg .ico img{width:100%;height:100%;object-fit:cover}
 .auth h2{margin:0 0 4px;font-size:26px}
 .auth .f{position:relative;margin-bottom:14px}
 .auth .f i{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-style:normal;font-size:16px;opacity:.7}
-.auth .f input{padding:15px 46px 15px 44px;margin:0;border-radius:14px;font-size:15px}
-.auth .f input:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf633}
+.auth .f input{padding:15px 46px 15px 44px;margin:0;border-radius:16px;font-size:15px}
 .auth .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mu);font-size:17px;cursor:pointer}
-.auth .go{width:100%;padding:15px;border-radius:14px;font-size:16px;margin-top:6px;box-shadow:0 10px 26px #6366f144}
+.auth .go{width:100%;padding:15px;border-radius:16px;font-size:16px;margin-top:6px}
 .auth .sw{text-align:center;margin-top:18px;color:var(--mu);font-size:14px}.auth .sw a{font-weight:700}
-/* ===== Google sign-in button ===== */
 .auth .dv{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:var(--mu);font-size:12px;letter-spacing:.15em;font-weight:700}
 .auth .dv:before,.auth .dv:after{content:'';flex:1;height:1px;background:var(--bd)}
-.auth .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--bd);background:#fff;color:#1f2937;font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
-.auth .gbtn:active{transform:scale(.98)}
-.auth .gbtn:disabled{opacity:.6;cursor:wait}
-.auth .gbtn svg{width:22px;height:22px;flex:none}
+.auth .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;border-radius:16px;border:1px solid var(--bd);background:#fff;color:#1f2937;font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.auth .gbtn:active{transform:scale(.98)}.auth .gbtn:disabled{opacity:.6;cursor:wait}.auth .gbtn svg{width:22px;height:22px;flex:none}
 /* ===== admin customers ===== */
 .dt th{width:42%;text-transform:none;font-size:15px;color:var(--tx);background:var(--in);font-weight:600;border-right:1px solid var(--bd)}
-.dt td{word-break:break-all}
-.dt{border:1px solid var(--bd);border-radius:10px}
+.dt td{word-break:break-all}.dt{border:1px solid var(--bd);border-radius:10px}
 .cuh small{display:block;color:var(--mu);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-/* ===== NEW: user panel (account) ===== */
+/* ===== user panel ===== */
 .tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:none;padding:12px 22px;border-radius:99px;background:var(--card);border:1px solid var(--bd);color:var(--mu);font-weight:700}
-.tabs a.on{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border-color:transparent;box-shadow:0 6px 18px #7c3aed55}
-.ust{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 22px 22px 26px;margin-bottom:14px}
+.tabs a{flex:none;padding:12px 22px;border-radius:99px;background:var(--card);border:1px solid var(--bd);color:var(--mu);font-weight:700;box-shadow:var(--sh)}
+.tabs a.on{background:linear-gradient(135deg,#7c2cff,#6d28d9);color:#fff;border-color:transparent;box-shadow:0 8px 20px #7c3aed55}
+.ust{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:22px 22px 22px 26px;margin-bottom:14px;box-shadow:var(--sh)}
 .ust:before{content:'';position:absolute;left:0;top:22px;width:5px;height:34px;border-radius:0 4px 4px 0;background:#8b5cf6}
 .ust small{display:block;color:var(--mu);letter-spacing:.12em;font-weight:700;font-size:13px;text-transform:uppercase}
 .ust b{display:block;font-size:34px;margin-top:14px;font-weight:800}
-.addf{display:block;padding:16px;font-size:18px;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#6d28d9);box-shadow:0 10px 24px #7c3aed44;margin-bottom:20px;color:#fff}
+.addf{display:block;padding:17px;font-size:18px;border-radius:18px;background:linear-gradient(135deg,#7c2cff,#6d28d9);box-shadow:0 12px 26px #7c3aed55;margin-bottom:20px;color:#fff}
+/* ===== wallet hero (নতুন) ===== */
+.whero{position:relative;overflow:hidden;border-radius:26px;padding:24px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#5b21b6,#8b3dff 60%,#c026d3);box-shadow:0 16px 36px #7c3aed55}
+.whero:after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;right:-60px;top:-70px;background:#ffffff1f}
+.whero small{display:block;letter-spacing:.15em;font-weight:700;opacity:.9;font-size:12px;text-transform:uppercase}.whero b{display:block;font-size:40px;font-weight:800;margin:8px 0 2px}
+/* ===== skeleton (দ্রুত লোডিং অনুভূতি) ===== */
+.sk{height:120px;border-radius:20px;margin-bottom:14px;background:linear-gradient(90deg,var(--in) 25%,var(--bd) 50%,var(--in) 75%);background-size:200% 100%;animation:sk 1.1s infinite linear}
+@keyframes sk{to{background-position:-200% 0}}
 </style></head><body>
 <canvas id="snow"></canvas><div id="app"></div>
 <script type="module">
 /* ====== PASTE YOUR FIREBASE CONFIG HERE (leave empty = preview mode) ====== */
 const firebaseConfig={apiKey:"AIzaSyAJKTFgHtsD-ugTcw2YmHAU_mhmgHSaAWI",authDomain:"pxweb-e4453.firebaseapp.com",projectId:"pxweb-e4453",storageBucket:"pxweb-e4453.firebasestorage.app",messagingSenderId:"716051294305",appId:"1:716051294305:web:6d95d7b993fd4fea616220"};
 /* ========================================================================== */
-const DEV_WA='8801797003025'; // ডেভেলপার নাম্বার (fixed, admin panel থেকে পরিবর্তন করা যাবে না)
-const SNOW=true; // তুষার বন্ধ করতে false করুন
+const DEV_WA='8801797003025'; // ডেভেলপার নাম্বার (fixed)
+const SNOW=false; // তুষার বন্ধ (সাইট দ্রুত রাখতে)। চালু করতে true করুন
 const LIVE=!!firebaseConfig.apiKey,V='https://www.gstatic.com/firebasejs/10.12.2/';
-const FB=LIVE?Object.assign({},await import(V+'firebase-app.js'),await import(V+'firebase-auth.js'),await import(V+'firebase-firestore.js'),await import(V+'firebase-functions.js')):demoShim();
-const {initializeApp,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,GoogleAuthProvider,signInWithPopup,getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,serverTimestamp,writeBatch,getCountFromServer,getFunctions,httpsCallable}=FB;
+/* সবগুলো Firebase ফাইল একসাথে (parallel) লোড — আগে একটার পর একটা হতো */
+const FB=LIVE?Object.assign({},...await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js','firebase-functions.js'].map(f=>import(V+f)))):demoShim();
+const {initializeApp,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider,GoogleAuthProvider,signInWithPopup,getFirestore,collection,doc,getDoc,getDocs,query,where,orderBy,limit,serverTimestamp,writeBatch,getCountFromServer,getFunctions,httpsCallable}=FB;
+/* ক্যাশ: কোনো write হলে ক্যাশ মুছে যায় */
+let CACHE={};const wr=f=>(...a)=>{CACHE={};return f(...a)};
+const setDoc=wr(FB.setDoc),addDoc=wr(FB.addDoc),updateDoc=wr(FB.updateDoc),deleteDoc=wr(FB.deleteDoc);
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),fn=getFunctions(app);
-const call=(n,d)=>httpsCallable(fn,n)(d).then(r=>r.data);
+const call=(n,d)=>httpsCallable(fn,n)(d).then(r=>{CACHE={};return r.data});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let BUSY=false,ST={},U=null,UD=null,ADM=false,CUR=localStorage.cur||'BDT',METHOD='';
-if(localStorage.theme==='light')document.body.classList.add('light');
+if(localStorage.theme==='dark')document.body.classList.add('dark');
 const fmt=n=>{n=+n||0;const r=+ST.inr||1.1,d=+ST.usd||125;return CUR==='INR'?'₹'+(n/r).toFixed(2):CUR==='USD'?'$'+(n/d).toFixed(2):'৳'+n.toFixed(2)};
 const pr=k=>UD&&UD.premium&&+k.prem>0?+k.prem:+k.price;
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),6000)};
 const col=n=>collection(db,n);
 const list=async(n,...c)=>(await getDocs(query(col(n),...c))).docs.map(d=>({id:d.id,...d.data()}));
+/* ক্যাশড লিস্ট (৬০ সেকেন্ড) — হোম পেজ বারবার ডাটাবেস থেকে আনে না */
+const lc=(k,n,...c)=>{const h=CACHE[k];if(h&&Date.now()-h.t<60000)return h.v;const p=list(n,...c);CACHE[k]={t:Date.now(),v:p};p.catch(()=>{delete CACHE[k]});return p};
 const count=async(n,...c)=>(await getCountFromServer(query(col(n),...c))).data().count;
 const dt=t=>t&&t.seconds?new Date(t.seconds*1000).toISOString().slice(0,10):'';
 const dtt=t=>{if(!t||!t.seconds)return'—';const x=new Date(t.seconds*1000),p=n=>String(n).padStart(2,'0');return p(x.getDate())+' '+x.toLocaleString('en',{month:'short'})+' '+x.getFullYear()+' '+p(x.getHours())+':'+p(x.getMinutes())};
@@ -149,23 +159,20 @@ const go=h=>{location.hash=h};
 const err=e=>toast((e.message||String(e)).replace(/^.*?: /,''));
 
 async function loadUser(){if(U){const s=await getDoc(doc(db,'users',U.uid));UD=s.exists()?s.data():null;ADM=(await getDoc(doc(db,'admins',U.uid))).exists();
-  /* ban check */
   if(UD&&UD.banned&&!ADM){const m=UD.banMsg||'Your account has been banned. Please contact support.';UD=null;ADM=false;U=null;try{await signOut(auth)}catch(e){}toast(m);return}
-  /* referral code for old users */
   if(UD&&!UD.refCode){try{const rc=mkRef();await updateDoc(doc(db,'users',U.uid),{refCode:rc});UD.refCode=rc}catch(e){}}
  }else{UD=null;ADM=false}}
-onAuthStateChanged(auth,async u=>{U=u;if(BUSY)return;try{await loadUser();const s=await getDoc(doc(db,'settings','site'));ST=s.exists()?s.data():{}}catch(e){}render()});
+onAuthStateChanged(auth,async u=>{U=u;if(BUSY)return;try{const [,s]=await Promise.all([loadUser(),getDoc(doc(db,'settings','site'))]);ST=s.exists()?s.data():{}}catch(e){}render()});
 window.addEventListener('hashchange',render);
  {const I={home:'<path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/>',funds:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',codes:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',account:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',admin:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',tutorial:'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',register:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>'};document.head.insertAdjacentHTML('beforeend','<style>.bn a b{font-size:0;height:24px}.bn a b:before{content:"";display:block;width:22px;height:22px;margin:0 auto 2px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}'+Object.entries(I).map(([k,p])=>'.bn a[href="#/'+k+'"] b{--m:url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>')+'")}').join('')+'</style>')}
  document.head.insertAdjacentHTML('beforeend','<style>.bn a b{display:block!important}</style>');
 
-// ---------- snow effect (SNOW=false হলে বন্ধ) ----------
-(()=>{if(!SNOW){$('#snow').style.display='none';return}const c=$('#snow'),x=c.getContext('2d');let W,H,f=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
-for(let i=0;i<90;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2});
-(function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.75)';x.beginPath();for(const p of f){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,7)}x.fill();requestAnimationFrame(t)})()})();
+// ---------- snow (ডিফল্ট বন্ধ) ----------
+(()=>{if(!SNOW)return;const c=$('#snow');c.style.display='block';const x=c.getContext('2d');let W,H,f=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+for(let i=0;i<50;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2});
+(function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(139,92,246,.45)';x.beginPath();for(const p of f){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,7)}x.fill();requestAnimationFrame(t)})()})();
 
 // ---------- layout ----------
-/* NEW: পরিষ্কার হেডার — বামে লোগো/নাম, ডানে কোনায় ৩ লাইন। বাকি সব (থিম, কারেন্সি, ওয়ালেট, লগইন) ৩-লাইন মেনুতে */
 const nav=()=>`${LIVE?'':'<div style="background:#b45309;color:#fff;text-align:center;padding:6px;font-size:13px;position:relative;z-index:30">Preview mode: data is saved only in this browser. Paste your Firebase config to go live. First registered account = admin.</div>'}<nav class="top"><a class="b" href="#/home">${ST.logo?`<img src="${ST.logo}">`:''}${esc(ST.name||'pxweb')}</a><span class="s"></span><a class="hb" onclick="A.menu(1)">☰</a></nav>`;
 const drawer=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];
  const L=UD?[['home','⌂','Home'],['products','◇','Products'],['account','▦','Dashboard'],['orders','▤','My orders'],['codes','🔑','Purchased codes'],['funds','৳','Wallet & deposits']]:[['home','⌂','Home'],['products','◇','Products'],['tutorial','▶','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
@@ -173,11 +180,12 @@ const drawer=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];
  ${UD?`<div class="ub"><small>${esc(UD.name||'')}</small><b>${fmt(UD.balance)}</b><small>Available wallet balance</small></div>`:''}
  <div class="um">${L.map(([k,i,t])=>`<a class="${k===cp?'on':''}" href="#/${k}" onclick="A.menu(0)"><i>${i}</i>${t}</a>`).join('')}</div>
  <div class="uf">${ADM?'<a class="ad" href="#/admin" onclick="A.menu(0)">🛠 Admin Overview</a>':''}<div class="cr"><label>Currency</label><select onchange="A.cur(this.value)">${['BDT','INR','USD'].map(c=>`<option ${c===CUR?'selected':''}>${c}</option>`).join('')}</select></div><a onclick="A.theme()">◐ Change theme</a>${UD?'<a class="lo" onclick="A.menu(0);A.out()">Logout</a>':''}</div></aside>`};
-const bnav=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];const L=UD?[['home','🏠','Home'],['funds','👛','Add Funds'],['codes','🔑','Codes'],['account','👤','Account']]:[['home','🏠','Home'],['tutorial','▶️','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
+const bnav=()=>{const cp=(location.hash.slice(2)||'home').split('/')[0];const L=UD?[['home','🏠','Home'],['funds','👛','Wallet'],['codes','🔑','Codes'],['account','👤','Profile']]:[['home','🏠','Home'],['tutorial','▶️','Tutorial'],['login','🔐','Login'],['register','📝','Register']];
  return drawer()+`<div class="bn">${L.map(([k,i,t])=>`<a class="${k===cp?'on':''}" href="#/${k}"><b>${i}</b>${t}</a>`).join('')}</div><a class="fab" target="_blank" rel="noopener" href="${esc(ST.supportTg||ST.supportWa||'#/home')}">🎧</a>`};
 const foot=()=>`<footer>© ${new Date().getFullYear()} ${esc(ST.name||'pxweb')}. ${esc(ST.footer||'')}<br>Developed by <a target="_blank" rel="noopener" href="https://wa.me/${DEV_WA}">Istiak Ahmed</a></footer>`;
+const SKEL='<div class="sk" style="height:170px"></div><div class="sk"></div><div class="sk"></div>';
 async function render(){const [pg,a]=(location.hash.slice(2)||'home').split('/');document.body.classList.toggle('adm',pg==='admin');
- $('#app').innerHTML=nav()+'<div class="w" id="main">Loading…</div>'+foot()+bnav();
+ $('#app').innerHTML=nav()+'<div class="w" id="main">'+SKEL+'</div>'+foot()+bnav();
  try{$('#main').innerHTML=await (P[pg]||P.home)(a,(location.hash.split('/')[3]))}catch(e){$('#main').innerHTML='<div class="card">'+esc(e.message)+'</div>'}}
 const need=()=>{if(!UD)throw new Error('Please login first.')};
 const needAdm=()=>{if(!ADM)throw new Error('Admins only.')};
@@ -186,15 +194,15 @@ const needAdm=()=>{if(!ADM)throw new Error('Admins only.')};
 const P={};
 P.products=(...a)=>P.home(...a);
 const soc=()=>[['socFb','f'],['socMs','💬'],['socYt','▶'],['socMail','✉']].filter(([k])=>ST[k]).map(([k,i])=>`<a class="soc" target="_blank" rel="noopener" href="${esc(k==='socMail'&&!/^mailto:/.test(ST[k])?'mailto:'+ST[k]:ST[k])}">${i}</a>`).join('');
-P.home=async()=>{const [sl,cats,prods,lead]=await Promise.all([list('slides'),list('categories',orderBy('sort')),list('products'),list('leaders',orderBy('spent','desc'),limit(10))]);
+P.home=async()=>{const [sl,cats,prods,lead]=await Promise.all([lc('slides','slides'),lc('cats','categories',orderBy('sort')),lc('prods','products'),lc('lead','leaders',orderBy('spent','desc'),limit(10))]);
  let h=sl.length?`<div class="slider">${sl.map(s=>`<div><img src="${s.image}"><div class="t"><b>${esc(s.title)}</b><br>${esc(s.sub)}</div></div>`).join('')}</div>`:'';
- h+=`<h1>${esc(ST.name||'pxweb')}</h1><p class="mu">${esc(ST.tagline||'')}</p>`;
+ h+=`<h1 style="font-size:34px;margin:6px 0 4px">${esc(ST.name||'pxweb')}</h1><p class="mu" style="margin-top:0">${esc(ST.tagline||'')}</p>`;
  for(const c of cats.filter(c=>c.active!==false)){const ps=prods.filter(p=>p.catId===c.id&&p.active!==false);if(!ps.length)continue;
   h+=`<div class="sec"><h2 style="margin:0">${esc(c.name)}</h2><span>${ps.length} items</span></div><div class="grid">${ps.map(p=>{const k0=(p.packages||[]).slice().sort((a,b)=>pr(a)-pr(b))[0]||{},pp=pr(k0),off=k0.old>pp?Math.round((1-pp/k0.old)*100):0;
-  return `<div class="pc" onclick="location.hash='#/product/${p.id}'">${p.image?`<img src="${p.image}">`:'<div class="ph"></div>'}${p.maint?'<div class="mt"><div style="font-size:30px">🔧</div>UNDER MAINTENANCE<br><small style="font-weight:400">Back soon</small></div>':''}<span class="st ${p.maint?'m':''}">● ${p.maint?'MAINTENANCE':'ONLINE'}</span>${off?`<span class="off">-${off}%</span>`:(p.hot?'<span class="off">HOT</span>':'')}<div class="i"><h3>${esc(p.name)}</h3><div class="price">PRICE - ${k0.price!=null?fmt(pp):'-'}${off?`<s>${fmt(k0.old)}</s>`:''} +</div><a class="btn" href="#/product/${p.id}">Order Now →</a></div></div>`}).join('')}</div>`}
+  return `<div class="pc" onclick="location.hash='#/product/${p.id}'">${p.image?`<img loading="lazy" decoding="async" src="${p.image}">`:'<div class="ph"></div>'}${p.maint?'<div class="mt"><div style="font-size:30px">🔧</div>UNDER MAINTENANCE<br><small style="font-weight:400">Back soon</small></div>':''}<span class="st ${p.maint?'m':''}">● ${p.maint?'MAINTENANCE':'ONLINE'}</span>${off?`<span class="off">-${off}%</span>`:(p.hot?'<span class="off">HOT</span>':'')}<div class="i"><h3>${esc(p.name)}</h3><div class="price">PRICE - ${k0.price!=null?fmt(pp):'-'}${off?`<s>${fmt(k0.old)}</s>`:''} +</div><a class="btn" href="#/product/${p.id}">Order Now →</a></div></div>`}).join('')}</div>`}
  if(lead.length){const mo=new Date().toISOString().slice(0,7),ml=lead.filter(l=>l.month===mo).sort((a,b)=>b.monthSpent-a.monthSpent).slice(0,3),mx=lead[0].spent||1;
   h+=`<div class="sec"><h2 style="margin:0">Top Customers</h2></div><p class="mu" style="margin-top:-6px">Our highest-spending VIP members</p>`;
-  if(ml.length){const [a,...r]=ml;h+=`<div class="top3"><small>👑 TOP CUSTOMERS · ${new Date().toLocaleString('en',{month:'long'}).toUpperCase()}</small><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${avt(a.name,a.photo)}<div style="flex:1"><b style="font-size:18px">${esc(a.name)}</b><div style="opacity:.8">${a.monthOrders||0} orders this month</div></div><div style="text-align:right"><small>SPENT THIS MONTH</small><b style="display:block;font-size:22px;color:#fbbf24">${fmt(a.monthSpent)}</b></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">${r.map((x,i)=>`<div style="background:#ffffff1f;border-radius:12px;padding:10px"><span>${i+2}. ${esc(x.name)}</span><b style="display:block;color:#fbbf24">${fmt(x.monthSpent)}</b></div>`).join('')}</div></div>`}
+  if(ml.length){const [a,...r]=ml;h+=`<div class="top3"><small>👑 TOP CUSTOMERS · ${new Date().toLocaleString('en',{month:'long'}).toUpperCase()}</small><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${avt(a.name,a.photo)}<div style="flex:1"><b style="font-size:18px">${esc(a.name)}</b><div style="opacity:.8">${a.monthOrders||0} orders this month</div></div><div style="text-align:right"><small>SPENT THIS MONTH</small><b style="display:block;font-size:22px;color:#fde68a">${fmt(a.monthSpent)}</b></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">${r.map((x,i)=>`<div style="background:#ffffff26;border-radius:14px;padding:10px"><span>${i+2}. ${esc(x.name)}</span><b style="display:block;color:#fde68a">${fmt(x.monthSpent)}</b></div>`).join('')}</div></div>`}
   h+=`<p class="mu" style="text-align:center;letter-spacing:.15em">ALL-TIME LEADERBOARD</p>${lead.map((l,i)=>`<div class="lb" ${i?'':'style="border-color:#d97706"'}><div class="n">${i+1}</div>${avt(l.name,l.photo)}<div class="x"><b>${esc(l.name)}</b><div class="mu">Total spent</div><div class="bar"><i style="width:${Math.max(4,l.spent/mx*100)}%"></i></div></div><b>${fmt(l.spent)}</b></div>`).join('')}`}
  if(soc()||ST.community)h+=`<div class="card comm" style="margin-top:24px"><div class="eyebrow">— COMMUNITY</div><h2>STAY CONNECTED</h2>${ST.community?`<p class="mu">${esc(ST.community)}</p>`:''}${soc()}</div>`;
  if(ST.about)h+=`<div class="card"><div class="eyebrow">● ABOUT ${esc((ST.name||'').toUpperCase())}</div><p class="mu">${esc(ST.about)}</p></div>`;
@@ -202,14 +210,14 @@ P.home=async()=>{const [sl,cats,prods,lead]=await Promise.all([list('slides'),li
 const CUBE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
 P.product=async(id)=>{const s=await getDoc(doc(db,'products',id));if(!s.exists())return'Not found';const p=s.data();
  const pk=p.packages||[];
- return `<div class="card row2"><div>${p.image?`<img class="ph pimg" style="border-radius:12px" src="${p.image}">`:''}</div><div><h1>${esc(p.name)}</h1><p class="mu" style="white-space:pre-wrap">${esc(p.desc)}</p>
+ return `<div class="card row2"><div>${p.image?`<img class="ph pimg" style="border-radius:18px" src="${p.image}">`:''}</div><div><h1>${esc(p.name)}</h1><p class="mu" style="white-space:pre-wrap">${esc(p.desc)}</p>
  ${p.maint?'<div class="card">Under maintenance. Back soon.</div>':`<label>Select package</label>
  <input type="hidden" id="pk" value="${pk[0]?esc(pk[0].id):''}">
  <div class="pkgs">${pk.map((k,i)=>{const pp=pr(k),off=k.old>pp?Math.round((1-pp/k.old)*100):0;return `<div class="pkc ${i===0?'sel':''}" data-id="${esc(k.id)}" onclick="A.sel('${esc(k.id)}')"><div class="ic">${CUBE}</div>${off?`<span class="of">${off}% OFF</span>`:''}<b>${esc(k.label)}</b>${off?`<s>${fmt(k.old)}</s>`:''}<div class="pp">${fmt(pp)}</div><span class="tg ${k.type==='manual'?'m':''}">● ${k.type==='manual'?'Manual delivery':'Instant delivery'}</span></div>`}).join('')}</div>
  <div class="qrow"><div><label style="display:block">Quantity</label><span class="mu" style="font-size:13px">Max 20 per order</span></div><div class="qs"><button type="button" onclick="A.q(-1)">−</button><input id="qty" type="number" min="1" max="20" value="1"><button type="button" onclick="A.q(1)">+</button></div></div>
- ${UD?`<button class="btn" style="width:100%;padding:14px" onclick="A.buy('${id}',this)">Buy now</button>`:'<a class="btn" style="display:block;padding:14px" href="#/login">Login to buy</a>'}`}
+ ${UD?`<button class="btn" style="width:100%;padding:15px;font-size:16px" onclick="A.buy('${id}',this)">Buy now</button>`:'<a class="btn" style="display:block;padding:15px" href="#/login">Login to buy</a>'}`}
  ${p.tg?`<p><a target="_blank" rel="noopener" href="${esc(p.tg)}">Product support (Telegram)</a></p>`:''}</div></div>`};
-/* ===== login / register panel (with Google sign-in) ===== */
+/* ===== login / register (Google সহ) ===== */
 const GLOGO='<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const authForm=r=>`<div class="auth"><div class="in2"><div class="lg"><div class="ico">${ST.logo?`<img src="${ST.logo}">`:(r?'✨':'🔐')}</div><h2>${r?'Create account':'Welcome back'}</h2><div class="mu">${r?'Join '+esc(ST.name||'us')+' and start shopping instantly':'Login to continue to '+esc(ST.name||'your account')}</div></div>
 <form onsubmit="return A.${r?'reg':'login'}(event)">
@@ -223,20 +231,21 @@ ${r?'<div class="f"><i>🎁</i><input name="ref" placeholder="Referral code (opt
 <div class="sw">${r?'Already have an account? <a href="#/login">Login</a>':'New here? <a href="#/register">Create an account</a>'}</div></div></div>`;
 P.login=async()=>authForm(0);P.register=async()=>authForm(1);
 P.tutorial=async()=>`<div class="card"><h2>Tutorial</h2>${ST.tutorial?`<p><a class="btn" target="_blank" rel="noopener" href="${esc(ST.tutorial)}">▶ Watch tutorial</a></p>`:'<p class="mu">Tutorial coming soon.</p>'}</div>`;
-/* NEW: user panel tabs */
+/* user panel tabs */
 const tabs=a=>`<div class="tabs">${[['account','Overview'],['orders','My orders'],['codes','Purchased codes'],['funds','Wallet']].map(([k,t])=>`<a class="${k===a?'on':''}" href="#/${k}">${t}</a>`).join('')}</div>`;
 P.orders=async()=>{need();const os=(await list('orders',where('userId','==',U.uid))).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
- return tabs('orders')+`<div class="card"><h2 style="margin:0">My orders</h2></div>${os.length?`<div class="card tw"><table><tr><th>Ref</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th></tr>${os.map(o=>{const st=o.status||'completed';return `<tr><td>${esc(o.ref)}<br><span class="mu">${dt(o.created)}</span></td><td>${esc(o.productName)}<br><span class="mu">${esc(o.label)}</span></td><td>${o.qty}</td><td>${fmt(o.price)}</td><td><span class="pill ${st}">${st==='pending'?'processing':st}</span></td></tr>`}).join('')}</table></div>`:'<div class="card" style="text-align:center"><div style="font-size:40px">🛒</div><h3>No orders yet</h3><a class="btn" href="#/home">Order Now</a></div>'}`};
+ return tabs('orders')+`<div class="eyebrow">USER PANEL</div><h1 style="margin:6px 0 16px">My orders</h1>${os.length?`<div class="card tw"><table><tr><th>Ref</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th></tr>${os.map(o=>{const st=o.status||'completed';return `<tr><td>${esc(o.ref)}<br><span class="mu">${dt(o.created)}</span></td><td>${esc(o.productName)}<br><span class="mu">${esc(o.label)}</span></td><td>${o.qty}</td><td>${fmt(o.price)}</td><td><span class="pill ${st}">${st==='pending'?'processing':st}</span></td></tr>`}).join('')}</table></div>`:'<div class="card" style="text-align:center"><div style="font-size:40px">🛒</div><h3>No orders yet</h3><a class="btn" href="#/home">Order Now</a></div>'}`};
 P.codes=async()=>{need();const os=(await list('orders',where('userId','==',U.uid))).sort((a,b)=>(b.created?.seconds||0)-(a.created?.seconds||0));
- return tabs('codes')+`<div class="card"><h2 style="margin:0">My Codes</h2><span class="mu">Your purchased license keys and vouchers.</span></div>${os.length?os.map(o=>{const st=o.status||'completed';return `<div class="card"><b>${esc(o.productName)}</b> · ${esc(o.label)} × ${o.qty} · ${fmt(o.price)} <span class="pill ${st}">${st==='pending'?'processing':st}</span><br><span class="mu">${esc(o.ref)} · ${dt(o.created)}</span>${st==='pending'?'<p class="mu">Your order is being processed. Delivery details will appear here soon.</p>':`<pre class="k">${esc((o.codes||[]).join('\n'))}</pre>${o.instr?`<p style="white-space:pre-wrap">${esc(o.instr)}</p>`:''}${o.tg?`<a href="${esc(o.tg)}" target="_blank" rel="noopener">Product support (Telegram)</a>`:''}`}</div>`}).join(''):'<div class="card" style="text-align:center"><div style="font-size:40px">🔒</div><h3>No code found!</h3><p class="mu">Codes you buy will appear here.</p><a class="btn" href="#/home">Order Now</a></div>'}`};
-P.funds=async()=>{need();const [ms,ds]=await Promise.all([list('methods'),list('deposits',where('userId','==',U.uid))]);const act=ms.filter(m=>m.active!==false);if(!act.find(m=>m.name===METHOD))METHOD=act[0]?.name||'';const cm=act.find(m=>m.name===METHOD)||{};
- return tabs('funds')+`<div class="card"><h2>Add Money</h2><p class="mu">Select Payment Method</p><div class="row2">${act.map(m=>`<div class="card pay ${m.name===METHOD?'sel':''}" style="text-align:center" onclick="A.pm('${esc(m.name)}')">${m.logo?`<img src="${m.logo}">`:''}<b>${esc(m.name)}</b><div class="mu">Min: ${m.min||0} | Max: ${m.max||0}</div>${m.cur==='INR'?`<div style="color:#38bdf8">1 INR = ${ST.inr||1.1} BDT</div>`:m.cur==='USDT'?`<div style="color:#38bdf8">1 USDT = ${ST.usd||125} BDT</div>`:''}</div>`).join('')}</div>
+ return tabs('codes')+`<div class="eyebrow">USER PANEL</div><h1 style="margin:6px 0 4px">My Codes</h1><p class="mu" style="margin-top:0">Your purchased license keys and vouchers.</p>${os.length?os.map(o=>{const st=o.status||'completed';return `<div class="card"><b>${esc(o.productName)}</b> · ${esc(o.label)} × ${o.qty} · ${fmt(o.price)} <span class="pill ${st}">${st==='pending'?'processing':st}</span><br><span class="mu">${esc(o.ref)} · ${dt(o.created)}</span>${st==='pending'?'<p class="mu">Your order is being processed. Delivery details will appear here soon.</p>':`<pre class="k">${esc((o.codes||[]).join('\n'))}</pre>${o.instr?`<p style="white-space:pre-wrap">${esc(o.instr)}</p>`:''}${o.tg?`<a href="${esc(o.tg)}" target="_blank" rel="noopener">Product support (Telegram)</a>`:''}`}</div>`}).join(''):'<div class="card" style="text-align:center"><div style="font-size:40px">🔒</div><h3>No code found!</h3><p class="mu">Codes you buy will appear here.</p><a class="btn" href="#/home">Order Now</a></div>'}`};
+P.funds=async()=>{need();const [ms,ds]=await Promise.all([lc('meth','methods'),list('deposits',where('userId','==',U.uid))]);const act=ms.filter(m=>m.active!==false);if(!act.find(m=>m.name===METHOD))METHOD=act[0]?.name||'';const cm=act.find(m=>m.name===METHOD)||{};
+ return tabs('funds')+`<div class="eyebrow">USER PANEL</div><h1 style="margin:6px 0 16px">Wallet</h1>
+ <div class="whero"><small>Available balance</small><b>${fmt(UD.balance)}</b><small style="letter-spacing:.05em;text-transform:none;font-weight:500">Total spent: ${fmt(UD.spent)} · Orders: ${UD.orders||0}</small></div>
+ <div class="card"><h2 style="margin-top:0">Add Money</h2><p class="mu">Select Payment Method</p><div class="row2">${act.map(m=>`<div class="card pay ${m.name===METHOD?'sel':''}" style="text-align:center" onclick="A.pm('${esc(m.name)}')">${m.logo?`<img src="${m.logo}">`:''}<b>${esc(m.name)}</b><div class="mu">Min: ${m.min||0} | Max: ${m.max||0}</div>${m.cur==='INR'?`<div style="color:#0284c7">1 INR = ${ST.inr||1.1} BDT</div>`:m.cur==='USDT'?`<div style="color:#0284c7">1 USDT = ${ST.usd||125} BDT</div>`:''}</div>`).join('')}</div>
  <p class="mu" style="white-space:pre-wrap">${esc(cm.instr||'')}</p>
- <form onsubmit="return A.dep(event)"><label>Enter the amount (${esc(cm.cur||'BDT')})</label><input id="amt" name="amount" type="number" min="${cm.min||1}" step="0.01" placeholder="Amount" required>${[5,10,50,100,200,500,1000].map(n=>`<span class="chip" onclick="document.getElementById('amt').value=${n}">${n}</span>`).join('')}<br>${cm.trx!==false?'<label>Transaction ID</label><input name="trx" required>':''}<button class="btn red" style="width:100%">Click Here To Add Money</button></form></div>
- <div class="card tw"><h3>Deposit history</h3><table><tr><th>Ref</th><th>Amount</th><th>Status</th></tr>${ds.map(d=>`<tr><td>${esc(d.ref)}</td><td>${fmt(d.amount)}</td><td><span class="pill ${d.status}">${d.status}</span></td></tr>`).join('')}</table></div>`};
-/* NEW: account page — Firex style user panel */
+ <form onsubmit="return A.dep(event)"><label>Enter the amount (${esc(cm.cur||'BDT')})</label><input id="amt" name="amount" type="number" min="${cm.min||1}" step="0.01" placeholder="Amount" required>${[5,10,50,100,200,500,1000].map(n=>`<span class="chip" onclick="document.getElementById('amt').value=${n}">${n}</span>`).join('')}<br>${cm.trx!==false?'<label>Transaction ID</label><input name="trx" required>':''}<button class="btn red" style="width:100%;padding:15px">Click Here To Add Money</button></form></div>
+ <div class="card tw"><h3 style="margin-top:0">Deposit history</h3><table><tr><th>Ref</th><th>Amount</th><th>Status</th></tr>${ds.map(d=>`<tr><td>${esc(d.ref)}</td><td>${fmt(d.amount)}</td><td><span class="pill ${d.status}">${d.status}</span></td></tr>`).join('')}</table></div>`};
 P.account=async()=>{need();let rf=0;try{if(UD.refCode)rf=await count('users',where('referredBy','==',UD.refCode))}catch(e){}
- return tabs('account')+`<div class="eyebrow" style="color:#a78bfa;letter-spacing:.2em;font-weight:800;font-size:14px">USER PANEL</div>
+ return tabs('account')+`<div class="eyebrow" style="font-size:14px">USER PANEL</div>
  <h1 style="font-size:40px;line-height:1.1;margin:8px 0 18px">Hello, ${esc(UD.name)}${UD.premium?' <span class="pill" style="background:#7c3aed;font-size:13px;vertical-align:middle">★ Premium</span>':''}</h1>
  <a class="btn addf" href="#/funds">+ Add funds</a>
  <div class="ust"><small>Wallet</small><b>${fmt(UD.balance)}</b></div>
@@ -245,21 +254,20 @@ P.account=async()=>{need();let rf=0;try{if(UD.refCode)rf=await count('users',whe
  <div class="ust"><small>Referrals</small><b>${rf}</b></div>
  <div class="ust"><small>Referral earned</small><b>${fmt(UD.refEarned||0)}</b></div>
  ${UD.refCode?`<div class="card"><h3 style="margin-top:0">Your referral code</h3><pre class="k">${esc(UD.refCode)}</pre></div>`:''}
- <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label style="text-align:center;cursor:pointer;margin:0">${UD.photo?`<img src="${UD.photo}" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin:auto">`:`<div class="av" style="width:70px;height:70px;font-size:30px;background:#0a7bd1;color:#fff;margin:auto">${esc((UD.name||'?')[0].toUpperCase())}</div>`}<small class="mu" style="text-transform:none">📷 Change photo</small><input type="file" accept="image/*" hidden onchange="A.photo(this)"></label><div><b>${esc(UD.name)}</b><br><span class="mu">${esc(UD.email)}</span>${ADM?'<br><a class="btn sm g" style="margin-top:8px" href="#/admin">Admin panel</a>':''}</div></div>
- <div class="card"><h3>Personal information</h3><form onsubmit="return A.prof(event)"><label>Email</label><input value="${esc(UD.email)}" disabled><label>Name</label><input name="name" value="${esc(UD.name)}"><label>Phone</label><input name="phone" value="${esc(UD.phone)}"><button class="btn">Update</button></form></div>
- <div class="card"><h3>Change password</h3><form onsubmit="return A.pass(event)"><label>Current password</label><input type="password" name="cur" required><label>New password</label><input type="password" name="n1" minlength="6" required><label>Confirm new password</label><input type="password" name="n2" required><button class="btn">Submit</button></form></div>`};
+ <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label style="text-align:center;cursor:pointer;margin:0">${UD.photo?`<img src="${UD.photo}" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin:auto">`:`<div class="av" style="width:70px;height:70px;font-size:30px;background:linear-gradient(135deg,#6d28d9,#9b5cff);color:#fff;margin:auto">${esc((UD.name||'?')[0].toUpperCase())}</div>`}<small class="mu" style="text-transform:none">📷 Change photo</small><input type="file" accept="image/*" hidden onchange="A.photo(this)"></label><div><b>${esc(UD.name)}</b><br><span class="mu">${esc(UD.email)}</span>${ADM?'<br><a class="btn sm g" style="margin-top:8px" href="#/admin">Admin panel</a>':''}</div></div>
+ <div class="card"><h3 style="margin-top:0">Personal information</h3><form onsubmit="return A.prof(event)"><label>Email</label><input value="${esc(UD.email)}" disabled><label>Name</label><input name="name" value="${esc(UD.name)}"><label>Phone</label><input name="phone" value="${esc(UD.phone)}"><button class="btn">Update</button></form></div>
+ <div class="card"><h3 style="margin-top:0">Change password</h3><form onsubmit="return A.pass(event)"><label>Current password</label><input type="password" name="cur" required><label>New password</label><input type="password" name="n1" minlength="6" required><label>Confirm new password</label><input type="password" name="n2" required><button class="btn">Submit</button></form></div>`};
 
 // ---------- admin ----------
 const MENU={'':'Overview',products:'Products',categories:'Categories',admins:'Administrators',customers:'Customers',orders:'Orders',deposits:'Deposits',methods:'Payment methods',slider:'Homepage slider',site:'Site content & logo'};
 const NUM={'':'01',products:'02',categories:'10',admins:'11',customers:'08',orders:'03',deposits:'04',methods:'05',slider:'06',site:'07'};
-const an=on=>`<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><button class="btn g" onclick="document.getElementById('dr').classList.toggle('o')">☰</button><div><small style="color:#a78bfa;letter-spacing:.15em;font-weight:700">ADMIN WORKSPACE</small><div style="font-weight:800;font-size:18px">${esc(on===''?'Dashboard':MENU[on]||'Dashboard')}</div></div><button class="btn g" style="margin-left:auto" onclick="A.theme()">◐</button></div><div class="dr" id="dr">${Object.entries(MENU).map(([k,v])=>`<a class="${k===on?'on':''}" href="#/admin/${k}" onclick="document.getElementById('dr').classList.remove('o')"><i>${NUM[k]}</i>${v}</a>`).join('')}<a href="#/home">Visit storefront ↗</a><a onclick="A.out()" style="color:#ef4444">Logout</a></div>`;
+const an=on=>`<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><button class="btn g" onclick="document.getElementById('dr').classList.toggle('o')">☰</button><div><small style="color:#8b3dff;letter-spacing:.15em;font-weight:700">ADMIN WORKSPACE</small><div style="font-weight:800;font-size:18px">${esc(on===''?'Dashboard':MENU[on]||'Dashboard')}</div></div><button class="btn g" style="margin-left:auto" onclick="A.theme()">◐</button></div><div class="dr" id="dr">${Object.entries(MENU).map(([k,v])=>`<a class="${k===on?'on':''}" href="#/admin/${k}" onclick="document.getElementById('dr').classList.remove('o')"><i>${NUM[k]}</i>${v}</a>`).join('')}<a href="#/home">Visit storefront ↗</a><a onclick="A.out()" style="color:#ef4444">Logout</a></div>`;
 const del=(c,id)=>`<button class="btn r sm" onclick="A.rm('${c}','${id}')">Delete</button>`;
-/* NEW: Regular / Premium — দুটো বাটনই ক্লিক করা যায় */
 const acctBtns=(id,prem,full)=>`<div style="display:flex;gap:8px;${full?'':'flex:2'}"><button class="btn sm ${!prem?'k':'g'}" style="flex:1;padding:10px" onclick="A.prem('${id}',false)">${!prem?'✓ ':''}Regular</button><button class="btn sm ${prem?'k':'g'}" style="flex:1;padding:10px" onclick="A.prem('${id}',true)">${prem?'✓ ':''}★ Premium</button></div>`;
 P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
  if(sub===''){const [u,p,o,po,d]=await Promise.all([count('users'),count('products'),count('orders'),count('orders',where('status','==','pending')),count('deposits',where('status','==','pending'))]);
   const ros=(await list('orders',orderBy('created','desc'),limit(8)));
-  return H+`<p style="color:#a78bfa;letter-spacing:.15em;font-weight:700;margin:0">STORE OVERVIEW</p><h1 style="margin:4px 0">Welcome back, ${esc(UD.name)}.</h1><p><a class="btn" style="background:#7c3aed" href="#/admin/product/new">+ Add product</a></p><div class="stats"><a class="card" style="color:inherit" href="#/admin/customers">Total users<b>${u}</b></a><a class="card" style="color:inherit" href="#/admin/products">Products<b>${p}</b></a><a class="card" style="color:inherit" href="#/admin/orders">Orders<b>${o}</b></a><a class="card" style="color:inherit" href="#/admin/orders">Pending orders<b>${po}</b><span class="mu">Awaiting fulfilment</span></a><a class="card" style="color:inherit" href="#/admin/deposits">Pending deposits<b>${d}</b></a></div><div class="card tw"><h3>Recent orders <a style="float:right;font-size:14px" href="#/admin/orders">View all →</a></h3><table><tr><th>Order</th><th>Customer</th><th>Product</th><th>Amount</th></tr>${ros.map(r=>`<tr><td>${esc(r.ref)}<br><span class="mu">${dt(r.created)}</span></td><td>${esc(r.userName)}</td><td>${esc(r.productName)} · ${esc(r.label)}</td><td>${fmt(r.price)}</td></tr>`).join('')}</table></div>`}
+  return H+`<p style="color:#8b3dff;letter-spacing:.15em;font-weight:700;margin:0">STORE OVERVIEW</p><h1 style="margin:4px 0">Welcome back, ${esc(UD.name)}.</h1><p><a class="btn" href="#/admin/product/new">+ Add product</a></p><div class="stats"><a class="card" style="color:inherit" href="#/admin/customers">Total users<b>${u}</b></a><a class="card" style="color:inherit" href="#/admin/products">Products<b>${p}</b></a><a class="card" style="color:inherit" href="#/admin/orders">Orders<b>${o}</b></a><a class="card" style="color:inherit" href="#/admin/orders">Pending orders<b>${po}</b><span class="mu">Awaiting fulfilment</span></a><a class="card" style="color:inherit" href="#/admin/deposits">Pending deposits<b>${d}</b></a></div><div class="card tw"><h3>Recent orders <a style="float:right;font-size:14px" href="#/admin/orders">View all →</a></h3><table><tr><th>Order</th><th>Customer</th><th>Product</th><th>Amount</th></tr>${ros.map(r=>`<tr><td>${esc(r.ref)}<br><span class="mu">${dt(r.created)}</span></td><td>${esc(r.userName)}</td><td>${esc(r.productName)} · ${esc(r.label)}</td><td>${fmt(r.price)}</td></tr>`).join('')}</table></div>`}
  if(sub==='products'){const ps=await list('products');return H+`<a class="btn" href="#/admin/product/new">+ Add product</a><div class="card tw" style="margin-top:14px"><table><tr><th>Name</th><th>Packages</th><th></th></tr>${ps.map(p=>`<tr><td>${esc(p.name)}${p.active===false?' <span class="mu">(hidden)</span>':''}</td><td>${(p.packages||[]).length}</td><td><a class="btn sm g" href="#/admin/product/${p.id}">Edit</a></td></tr>`).join('')}</table></div>`}
  if(sub==='product'){const cats=await list('categories',orderBy('sort'));const nw=id==='new';const p=nw?{packages:[],active:true}:(await getDoc(doc(db,'products',id))).data();
   const rows=[...(p.packages||[]),{},{},{}].map(k=>`<div class="r3 pkr" data-id="${k.id||''}"><input class="pl" placeholder="e.g. 1 Day" value="${esc(k.label||'')}"><input class="pp" type="number" step="0.01" placeholder="Price" value="${k.price??''}"><input class="po" type="number" step="0.01" placeholder="Old price (optional)" value="${k.old||''}"><input class="pv" type="number" step="0.01" placeholder="Premium price (optional)" value="${k.prem||''}"><select class="pt"><option value="auto">Auto key</option><option value="manual" ${k.type==='manual'?'selected':''}>Manual delivery</option></select></div>`).join('');
@@ -272,15 +280,13 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
   <p><label><input type="checkbox" name="active" ${p.active!==false?'checked':''}>Visible</label> &nbsp;<label><input type="checkbox" name="maint" ${p.maint?'checked':''}>Under maintenance</label> &nbsp;<label><input type="checkbox" name="hot" ${p.hot?'checked':''}>Hot product</label></p>
   <h3>Packages <span class="mu" style="font-size:13px">(label, price, old price, premium price, delivery type · clear a label to remove)</span></h3><p class="mu">Premium price খালি রাখলে regular price প্রযোজ্য হবে। Manual delivery হলে অর্ডার Pending থাকবে, Admin Orders থেকে Complete করতে হবে।</p>${rows}<button class="btn">Save product</button></form>${nw?'':`<p>${del('products',id)}</p>`}</div>${ks}`}
  if(sub==='categories'){const [cs,ps]=await Promise.all([list('categories',orderBy('sort')),list('products')]);const n={};ps.forEach(p=>n[p.catId]=(n[p.catId]||0)+1);return H+`<a class="btn g" style="width:100%" href="#/admin/products">View products</a><div class="card" style="margin-top:14px"><h3>Add new category</h3><form onsubmit="return A.cat(event,'')"><label>Category name</label><input name="name" placeholder="e.g. Mobile Games" required><label>Sort order</label><input type="number" name="sort" value="0"><button class="btn" style="width:100%">+ Add category</button></form></div>${cs.map(c=>`<div class="card"><form onsubmit="return A.cat(event,'${c.id}')"><label>Name</label><input name="name" value="${esc(c.name)}"><p class="mu" style="margin:-6px 0 10px">/${esc(c.name.toLowerCase().replace(/\W+/g,'-'))} · ${n[c.id]||0} products</p><label>Sort order</label><input type="number" name="sort" value="${c.sort||0}"><label><input type="checkbox" name="active" ${c.active!==false?'checked':''}>Active</label> <button class="btn sm">Save</button> ${del('categories',c.id)}</form></div>`).join('')}`}
- if(sub==='admins'){const as=await list('admins');return H+`<span class="pill" style="background:#312e81;padding:8px 14px">${as.length} active admins</span><div class="card" style="margin-top:12px"><h3>Create admin account</h3><form onsubmit="return A.addAdm(event)"><label>Full name</label><input name="name" required><label>Email address</label><input type="email" name="email" required><label>Password</label><input type="password" name="pass" minlength="6" required><label>Confirm password</label><input type="password" name="pass2" required><button class="btn" style="background:#7c3aed;width:100%">+ Create administrator</button></form></div><div class="card tw"><table><tr><th>Email</th><th></th></tr>${as.map(a=>`<tr><td>${esc(a.email||a.id)}</td><td><button class="btn r sm" onclick="A.rmAdm('${a.id}')">Remove</button></td></tr>`).join('')}</table></div>`}
- /* customers list (card style, Edit + Regular/Premium) */
+ if(sub==='admins'){const as=await list('admins');return H+`<span class="pill" style="background:#6d28d9;padding:8px 14px">${as.length} active admins</span><div class="card" style="margin-top:12px"><h3>Create admin account</h3><form onsubmit="return A.addAdm(event)"><label>Full name</label><input name="name" required><label>Email address</label><input type="email" name="email" required><label>Password</label><input type="password" name="pass" minlength="6" required><label>Confirm password</label><input type="password" name="pass2" required><button class="btn" style="width:100%">+ Create administrator</button></form></div><div class="card tw"><table><tr><th>Email</th><th></th></tr>${as.map(a=>`<tr><td>${esc(a.email||a.id)}</td><td><button class="btn r sm" onclick="A.rmAdm('${a.id}')">Remove</button></td></tr>`).join('')}</table></div>`}
  if(sub==='customers'){const q=(sessionStorage.cq||'').toLowerCase();let us=await list('users',limit(300));if(q)us=us.filter(u=>((u.name||'')+(u.email||'')).toLowerCase().includes(q));
   return H+`<form class="card" style="display:flex;gap:8px" onsubmit="return A.search(this)"><input name="q" value="${esc(sessionStorage.cq||'')}" placeholder="Search name or email" style="margin:0"><button class="btn">Search</button></form>
   <p class="mu">${us.length} customers</p>
-  ${us.map(u=>`<div class="card"><div style="display:flex;gap:12px;align-items:center">${avt(u.name,u.photo)}<div style="flex:1;min-width:0"><b>${esc(u.name)}</b> ${u.premium?'<span class="pill" style="background:#7c3aed">★ Premium</span>':'<span class="pill" style="background:#475569">Regular</span>'} ${u.banned?'<span class="pill rejected">Banned</span>':''}<div class="mu" style="word-break:break-all;font-size:13px">${esc(u.email)}</div></div></div>
+  ${us.map(u=>`<div class="card"><div style="display:flex;gap:12px;align-items:center">${avt(u.name,u.photo)}<div style="flex:1;min-width:0"><b>${esc(u.name)}</b> ${u.premium?'<span class="pill" style="background:#7c3aed">★ Premium</span>':'<span class="pill" style="background:#64748b">Regular</span>'} ${u.banned?'<span class="pill rejected">Banned</span>':''}<div class="mu" style="word-break:break-all;font-size:13px">${esc(u.email)}</div></div></div>
   <div class="r3 cuh" style="margin:14px 0"><div><small>Balance</small><b>${fmt(u.balance)}</b></div><div><small>Orders</small><b>${u.orders||0}</b></div><div><small>Spent</small><b>${fmt(u.spent)}</b></div></div>
   <div style="display:flex;gap:8px;align-items:stretch"><a class="btn sm" style="flex:1;padding:10px;display:grid;place-items:center" href="#/admin/customer/${u.id}">✎ Edit</a>${acctBtns(u.id,!!u.premium)}</div></div>`).join('')}`}
- /* customer details page */
  if(sub==='customer'){const us=await getDoc(doc(db,'users',id));if(!us.exists())return an('customers')+'<div class="card">Customer not found.</div>';const u=us.data();
   const srt=a=>a.sort((x,y)=>(y.created?.seconds||0)-(x.created?.seconds||0));
   const [os,ds,ws,rf]=await Promise.all([list('orders',where('userId','==',id)),list('deposits',where('userId','==',id)),list('walletLogs',where('userId','==',id)),u.refCode?count('users',where('referredBy','==',u.refCode)):Promise.resolve(0)]);
@@ -302,7 +308,7 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
    ${row('Referrals',rf)}
   </table><div style="margin-top:14px">${acctBtns(id,!!u.premium,1)}</div></div>
 
-  <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="eyebrow" style="color:#8b5cf6">WALLET CONTROL</div><h2 style="margin:6px 0">Adjust wallet balance</h2></div><span class="pill" style="background:#ede9fe;color:#7c3aed;padding:6px 12px">Admin only</span></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="eyebrow">WALLET CONTROL</div><h2 style="margin:6px 0">Adjust wallet balance</h2></div><span class="pill" style="background:#ede9fe;color:#7c3aed;padding:6px 12px">Admin only</span></div>
    <p>Current balance: <b>${fmt(u.balance)}</b></p>
    <label>Amount (BDT)</label><input id="wamt" type="number" step="0.01" min="0" placeholder="0.00">
    <label>Reason / note (optional)</label><input id="wnote" placeholder="Why is this balance being adjusted?">
@@ -320,7 +326,7 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
    <label>Account status</label><select name="status"><option value="active">Active / Unbanned</option><option value="banned" ${u.banned?'selected':''}>Banned</option></select>
    <label>Message shown to banned customer</label><textarea name="banMsg" rows="3" placeholder="Your account has been banned. Please contact support.">${esc(u.banMsg||'')}</textarea>
    <p class="mu" style="margin:-8px 0 12px">Shown when they log in or next use their account. Leave blank for the default message.</p>
-   <button class="btn" style="background:#7c1fff">Save customer account</button></form></div>
+   <button class="btn">Save customer account</button></form></div>
 
   <div class="card tw"><h3 style="margin-top:0">Order history</h3><table><tr><th>Reference</th><th>Product / package</th><th>Quantity</th><th>Amount</th><th>Status</th><th>Date</th></tr>${os.length?os.map(o=>{const st=o.status||'completed';return `<tr><td>${esc(o.ref)}</td><td>${esc(o.productName)}<br><span class="mu">${esc(o.label)}</span></td><td>${o.qty}</td><td>${fmt(o.price)}</td><td><span class="pill ${st}">${st}</span></td><td>${dtt(o.created)}</td></tr>`}).join(''):'<tr><td colspan="6">No orders found.</td></tr>'}</table></div>
 
@@ -337,7 +343,7 @@ P.admin=async(sub='',id)=>{needAdm();const H=an(sub);
 // ---------- actions ----------
 const A=window.A={
  menu(v){$('#ud').classList.toggle('o',!!v);$('#udo').classList.toggle('o',!!v)},
- theme(){document.body.classList.toggle('light');localStorage.theme=document.body.classList.contains('light')?'light':'dark'},
+ theme(){document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'},
  cur(v){CUR=localStorage.cur=v;render()},pm(n){METHOD=n;render()},
  eye(b){const i=b.parentNode.querySelector('input');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁':'🙈'},
  sel(id){$('#pk').value=id;document.querySelectorAll('.pkc').forEach(x=>x.classList.toggle('sel',x.dataset.id===id))},
@@ -346,7 +352,6 @@ const A=window.A={
  async out(){await signOut(auth);go('#/home')},
  async login(e){const d=fd(e);try{await signInWithEmailAndPassword(auth,d.email,d.pass);go('#/home')}catch(x){err(x)}return false},
  async reg(e){const d=fd(e);BUSY=true;try{const c=await createUserWithEmailAndPassword(auth,d.email,d.pass);await setDoc(doc(db,'users',c.user.uid),{name:d.name,email:d.email.toLowerCase(),phone:d.phone||'',balance:0,spent:0,orders:0,refCode:mkRef(),referredBy:(d.ref||'').trim().toUpperCase(),emailVerified:false,created:serverTimestamp()});U=c.user;await loadUser();BUSY=false;go('#/home');render()}catch(x){BUSY=false;err(x)}return false},
- /* ===== Google sign-in / sign-up (একই বাটন দিয়ে নতুন অ্যাকাউন্টও খোলে, পুরোনোটায় লগইনও করে) ===== */
  async google(b){
   if(b)b.disabled=true;BUSY=true;
   try{
@@ -371,7 +376,7 @@ const A=window.A={
   }
  },
  async buy(pid,b){b.disabled=true;try{const r=await call('buy',{productId:pid,pkgId:$('#pk').value,qty:+$('#qty').value});await loadUser();toast(r.pending?'Order placed! Delivery pending.':'Purchase successful!');go('#/codes')}catch(x){err(x);b.disabled=false}},
- async dep(e){const d=fd(e);try{const m=(await list('methods')).find(x=>x.name===METHOD)||{},a=+d.amount;if(a<(m.min||0)||(m.max&&a>m.max))throw Error('Amount must be '+m.min+' - '+m.max);const r=m.cur==='INR'?(+ST.inr||1.1):m.cur==='USDT'?(+ST.usd||125):1;await addDoc(col('deposits'),{ref:'DEP-'+Math.random().toString(36).slice(2,12).toUpperCase(),userId:U.uid,userName:UD.name,userEmail:UD.email,method:METHOD,cur:m.cur||'BDT',paid:a,amount:+(a*r).toFixed(2),trx:(d.trx||'').trim(),status:'pending',created:serverTimestamp()});toast('Submitted. Waiting for admin approval.');render()}catch(x){err(x)}return false},
+ async dep(e){const d=fd(e);try{const m=(await lc('meth','methods')).find(x=>x.name===METHOD)||{},a=+d.amount;if(a<(m.min||0)||(m.max&&a>m.max))throw Error('Amount must be '+m.min+' - '+m.max);const r=m.cur==='INR'?(+ST.inr||1.1):m.cur==='USDT'?(+ST.usd||125):1;await addDoc(col('deposits'),{ref:'DEP-'+Math.random().toString(36).slice(2,12).toUpperCase(),userId:U.uid,userName:UD.name,userEmail:UD.email,method:METHOD,cur:m.cur||'BDT',paid:a,amount:+(a*r).toFixed(2),trx:(d.trx||'').trim(),status:'pending',created:serverTimestamp()});toast('Submitted. Waiting for admin approval.');render()}catch(x){err(x)}return false},
  async prof(e){const d=fd(e);try{await updateDoc(doc(db,'users',U.uid),{name:d.name,phone:d.phone});await loadUser();toast('Saved');render()}catch(x){err(x)}return false},
  async photo(i){const f=i.files[0];if(!f)return;try{await updateDoc(doc(db,'users',U.uid),{photo:await toData(f,200)});await loadUser();render()}catch(x){err(x)}},
  async pass(e){const d=fd(e);if(d.n1!==d.n2){toast('Passwords do not match');return false}try{await reauthenticateWithCredential(U,EmailAuthProvider.credential(U.email,d.cur));await updatePassword(U,d.n1);toast('Password changed');e.target.reset()}catch(x){err(x)}return false},
@@ -391,16 +396,13 @@ const A=window.A={
    const ur=doc(db,'users',d.userId),us=await getDoc(ur);await updateDoc(ur,{balance:(+us.data().balance||0)+(+d.amount||0)});await updateDoc(r,{status:'approved'})}
   else await updateDoc(r,{status:'rejected'});toast(action==='approve'?'Approved':'Rejected');render()}catch(x){err(x)}},
  async ord(id,action,manual){let delivery='';if(action==='complete'&&manual){delivery=prompt('Delivery details (key / account / link):');if(!delivery)return}try{await updateDoc(doc(db,'orders',id),action==='complete'?(delivery?{status:'completed',codes:[delivery]}:{status:'completed'}):{status:'pending'});render()}catch(x){err(x)}},
- /* Regular / Premium সেট করা (true = Premium, false = Regular) */
  async prem(uid,v){try{await updateDoc(doc(db,'users',uid),{premium:!!v});toast(v?'Premium করা হয়েছে':'Regular করা হয়েছে');render()}catch(x){err(x)}},
- /* wallet add/deduct with history log */
  async wal(uid,sign){const a=+($('#wamt').value);const note=($('#wnote').value||'').trim();if(!a||a<=0){toast('সঠিক amount দিন');return}
   try{const r=doc(db,'users',uid),s=await getDoc(r),before=+s.data().balance||0,after=+(before+sign*a).toFixed(2);
    if(after<0&&!confirm('Balance মাইনাস হয়ে যাবে ('+after.toFixed(2)+'). চালিয়ে যাবেন?'))return;
    await updateDoc(r,{balance:after});
    await addDoc(col('walletLogs'),{userId:uid,action:sign>0?'add':'deduct',amount:a,before,after,note,by:U.uid,created:serverTimestamp()});
    toast(sign>0?'যোগ হয়েছে':'কাটা হয়েছে');render()}catch(x){err(x)}},
- /* save customer account (name, type, status, ban message; email/password need Cloud Function) */
  async cu(e,id){const d=fd(e);try{if(d.pass&&d.pass!==d.pass2)throw Error('Passwords do not match');if(d.pass&&d.pass.length<6)throw Error('Password must be at least 6 characters');
    const r=doc(db,'users',id),old=(await getDoc(r)).data(),em=d.email.trim().toLowerCase();
    await updateDoc(r,{name:d.name.trim(),premium:d.type==='premium',banned:d.status==='banned',banMsg:(d.banMsg||'').trim()});
@@ -409,7 +411,6 @@ const A=window.A={
     catch(x){toast('Name/type/status সেভ হয়েছে। Email/password বদলাতে "adminUpdateUser" Cloud Function লাগবে।');render();return false}
    }
    toast('Customer saved');render()}catch(x){err(x)}return false},
- /* Cloud Function ছাড়াই admin তৈরি (secondary app দিয়ে) */
  async addAdm(e){const d=fd(e);if(d.pass!==d.pass2){toast('Passwords do not match');return false}
   try{
    if(!LIVE){await call('createAdmin',{name:d.name,email:d.email,password:d.pass})}
@@ -458,7 +459,6 @@ function demoShim(){
  const onAuthStateChanged=(a,f)=>{L.push(f);setTimeout(()=>f(U0()),0)};
  const signInWithEmailAndPassword=async(a,e,p)=>{e=e.toLowerCase();const u=Object.keys(D.auth).find(k=>D.auth[k].email===e&&D.auth[k].pass===p);if(!u)throw Error('Wrong email or password');localStorage.pxuid=u;ping();return{user:U0()}};
  const createUserWithEmailAndPassword=async(a,e,p)=>{e=e.toLowerCase();if(Object.values(D.auth).some(x=>x.email===e))throw Error('Email already in use');const u=rid();D.auth[u]={email:e,pass:p};if(!Object.keys(D.admins).length)D.admins[u]={email:e};S();localStorage.pxuid=u;ping();return{user:U0()}};
- /* demo Google sign-in (preview mode only) */
  class GoogleAuthProvider{setCustomParameters(){}}
  const signInWithPopup=async()=>{let e=prompt('Demo Google login — enter a Gmail address:');if(!e)throw Object.assign(Error('cancelled'),{code:'auth/popup-closed-by-user'});e=e.trim().toLowerCase();
   let u=Object.keys(D.auth).find(k=>D.auth[k].email===e);if(!u){u=rid();D.auth[u]={email:e,pass:rid()};if(!Object.keys(D.admins).length)D.admins[u]={email:e};S()}
